@@ -316,7 +316,7 @@ export const SEED_CASE_STUDIES: TmipCaseStudy[] = [
         value: "99.7%",
         label: "Initial Signal Capture",
         delta: "Pan-India delivery tracking",
-        desc: "Seamless activation and tenant binding across multi-state dealer delivery networks."
+        desc: "Smooth activation and tenant binding across multi-state dealer delivery networks."
       }
     ],
     content: `<h3>What changed</h3><p>Over 2,500 commercial vehicles were rolled out with pre-configured TMIP factory intelligence across a 12-month period. Fleet buyers were able to deploy vehicles into commercial operation immediately upon delivery with zero retrofit downtime.</p><p>The OEM's service engineering group reduced warranty claim disputes by 14.2% by utilizing verifiable historical operating logs (inflation pressure, thermal cycles, and axle load patterns) to resolve warranty inquiries objectively.</p><h3>Life on TMIP</h3><p>Dealership sales teams now provide enterprise buyers with instant QR-code vehicle onboarding at delivery. The OEM's engineering headquarters monitors aggregate reliability benchmarks across different geographies, using real-world operational stress telemetry to guide future chassis and powertrain refinements.</p>`

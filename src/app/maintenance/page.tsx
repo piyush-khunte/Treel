@@ -93,7 +93,7 @@ export default function MaintenancePage() {
                 Urgent fleet support during maintenance
               </h2>
               <p className="text-sm text-[#94A3B8]">
-                Vehicle telemetry ingestion continues unaffected. For operational emergency support, our fleet support team remains accessible 24/7.
+                Vehicle telemetry ingestion continues unaffected. For operational emergency support, our team replies 8 AM to 8 PM, and the WhatsApp bot answers anytime.
               </p>
             </div>
 
@@ -113,7 +113,7 @@ export default function MaintenancePage() {
                 </div>
                 <div className="text-xs uppercase font-mono tracking-wider text-[#94A3B8]">WhatsApp Hotline</div>
                 <div className="text-base font-semibold text-[#FAF7F2]">+91 91120 00174</div>
-                <div className="text-xs text-[#94A3B8]">24/7 Emergency Support</div>
+                <div className="text-xs text-[#94A3B8]">Support 8 AM to 8 PM</div>
               </div>
 
               <div className="p-6 rounded-xl border border-white/10 bg-white/[0.02] space-y-2">

@@ -82,7 +82,7 @@ const INITIAL_REVIEWS: ReviewItem[] = [
   {
     id: "init_6",
     stars: 5,
-    title: "Seamless Apple Watch alerts while driving",
+    title: "Apple Watch alerts while driving",
     body: "Having tyre pressure notifications delivered directly as haptic taps on my wrist without glancing at my phone is a game changer for expressway driving. Highly recommended.",
     name: "Ananya Deshmukh",
     date: "Purchased February 2026",

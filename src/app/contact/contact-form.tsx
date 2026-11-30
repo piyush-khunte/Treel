@@ -158,29 +158,29 @@ function CorporateContactFormContent() {
 
     // Calculate routed team and SLA based on selected subject
     let team = "general inquiries";
-    let sla = "at earliest";
+    let sla = "shortly";
 
     if (isExport) {
       team = "International Business & Export Desk";
-      sla = "at earliest";
+      sla = "shortly";
     } else if (formData.subject === "Enterprise sales (TMIP)") {
       team = "enterprise sales";
-      sla = "at earliest";
+      sla = "shortly";
     } else if (formData.subject === "Suraksha Commercial Truck Kit inquiry") {
       team = "Suraksha fleet specialists";
-      sla = "at earliest";
+      sla = "shortly";
     } else if (formData.subject === "OTR TPMS (Mining & Off-The-Road)") {
       team = "OTR industrial & mining applications team";
-      sla = "at earliest";
+      sla = "shortly";
     } else if (formData.subject === "Personal TPMS (Consumer Vehicles)") {
       team = "consumer support team";
-      sla = "at earliest";
+      sla = "shortly";
     } else if (formData.subject === "Media inquiry") {
       team = "media relations";
-      sla = "at earliest";
+      sla = "shortly";
     } else if (formData.subject === "Partnership inquiry") {
       team = "partnerships";
-      sla = "at earliest";
+      sla = "shortly";
     }
 
     try {

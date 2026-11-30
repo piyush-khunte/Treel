@@ -802,7 +802,7 @@ export async function sendTmipLeadConfirmationEmail(
                           ${greeting}
                         </p>
                         <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1; margin: 0 0 24px 0;">
-                          We have successfully received your request for Treel TMIP Tyre &amp; Mobility Intelligence. Our systems engineering and commercial fleet consulting team is reviewing your fleet parameters and will contact you at earliest to schedule your tailored demonstration.
+                          We have successfully received your request for Treel TMIP Tyre &amp; Mobility Intelligence. Our systems engineering and commercial fleet consulting team is reviewing your fleet parameters and will contact you shortly to schedule your tailored demonstration.
                         </p>
 
                         <div style="background-color: #050a17; border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 6px; padding: 20px; margin-bottom: 24px;">
@@ -1304,7 +1304,7 @@ export async function sendWarrantyClaimConfirmationEmail(
                           ${greeting}
                         </p>
                         <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1; margin: 0 0 24px 0;">
-                          We have received your warranty service request. Our technical operations desk will review your claim details and contact you at earliest with troubleshooting steps or replacement processing.
+                          We have received your warranty service request. Our technical operations desk will review your claim details and contact you shortly with troubleshooting steps or replacement processing.
                         </p>
 
                         <div style="background-color: #090d11; border: 1px solid rgba(213, 87, 59, 0.2); border-radius: 6px; padding: 20px; margin-bottom: 24px;">
@@ -1355,7 +1355,7 @@ export async function sendWarrantyClaimConfirmationEmail(
     </html>
   `;
 
-  const text = `Warranty Claim Ticket Received: ${data.claimId}\n\n${greeting}\n\nWe have received your warranty service request.\n\nClaim Ticket ID: ${data.claimId}\nOrder ID: ${data.orderId}\nIssue: ${data.claimIssueType}\nDescription: ${data.claimDescription}\n\nOur support team will contact you at earliest.\n\nHelpline: 1800 833 0233 | hello@treel.in\nTreel Mobility Solutions Pvt. Ltd.`;
+  const text = `Warranty Claim Ticket Received: ${data.claimId}\n\n${greeting}\n\nWe have received your warranty service request.\n\nClaim Ticket ID: ${data.claimId}\nOrder ID: ${data.orderId}\nIssue: ${data.claimIssueType}\nDescription: ${data.claimDescription}\n\nOur support team will contact you shortly.\n\nHelpline: 1800 833 0233 | hello@treel.in\nTreel Mobility Solutions Pvt. Ltd.`;
 
   return sendEmail({
     to: data.customerEmail,

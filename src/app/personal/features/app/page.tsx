@@ -108,7 +108,7 @@ export default function PersonalFeaturesAppPage() {
       name: "Ananya S.",
       role: "Hyundai Creta Owner",
       title: "Zero connection drops on road trips",
-      body: "Seamless Bluetooth 5.0 pairing. The multi-car support makes managing our family sedan and SUV effortless in one app.",
+      body: "Quick Bluetooth 5.0 pairing. The multi-car support makes managing our family sedan and SUV effortless in one app.",
       stars: 5
     },
     {

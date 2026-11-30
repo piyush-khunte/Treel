@@ -74,7 +74,7 @@ const useCases = [
   },
   {
     title: "Predict downtime.",
-    query: "Component wear models flag failure windows 5–30 days in advance.",
+    query: "Component wear models flag suspected behaviour and symptoms 5–30 days in advance.",
     desc: "Fleet operators schedule maintenance during planned depot stops instead of reacting to emergency breakdowns at 3 AM.",
     icon: ShieldCheck,
   },

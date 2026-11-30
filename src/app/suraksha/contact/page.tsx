@@ -189,7 +189,7 @@ export default function SurakshaContactPage() {
                 </div>
 
                 <p className="text-xs sm:text-sm text-[#78350F] font-semibold flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-[#0891B2]" /> 24/7 automated + business hours human
+                  <Clock className="w-4 h-4 text-[#0891B2]" /> Bot anytime · team 8 AM to 8 PM
                 </p>
               </div>
 

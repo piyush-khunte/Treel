@@ -33,7 +33,7 @@ const RESOLUTION_STEPS = [
   },
   {
     title: "Contact Engineering Support",
-    desc: "If the issue persists across sessions, our systems team is on standby 24/7.",
+    desc: "If the issue persists across sessions, contact our support team. We reply 8 AM to 8 PM.",
   },
 ];
 
@@ -112,7 +112,7 @@ export default function ServerErrorPage() {
         <div className="max-w-[1320px] mx-auto px-6 sm:px-10 flex flex-wrap items-center justify-between gap-6">
           <div className="space-y-1">
             <h4 className="font-fraunces text-xl text-[#FAF7F2]">Are you an active TMIP enterprise customer?</h4>
-            <p className="text-xs sm:text-sm text-[#94A3B8]">Contact our 24/7 Dedicated Network Operations Center directly at support@treel.in.</p>
+            <p className="text-xs sm:text-sm text-[#94A3B8]">Contact our support team at support@treel.in. We reply 8 AM to 8 PM.</p>
           </div>
           <Button asChild variant="ghost" className="text-[#D5573B] hover:text-[#FAF7F2] hover:bg-white/[0.05] border border-white/[0.1]">
             <Link href="/contact">

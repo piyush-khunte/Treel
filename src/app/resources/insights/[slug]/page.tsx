@@ -275,7 +275,7 @@ const ARTICLES: Record<string, InsightArticle> = {
         {
           heading: "The Highway Epiphany",
           paragraphs: [
-            "In 2018, while examining commercial tyre failure rates across Maharashtra and Gujarat, one fact was inescapable: over 80% of catastrophic highway tyre failures showed warning signs hours before failure.",
+            "In 2018, while examining commercial tyre failure rates across Maharashtra and Gujarat, one fact was inescapable: tyre failures cause roughly 2% to 2.5% of road accidents in India, rising to around 10% on high-speed highways (Source: MoRTH), and most blowouts give warning signs hours before they happen.",
             "The industry had plenty of GPS units tracking vehicle coordinates, but zero intelligence understanding vehicle physical health at the wheel level."
           ]
         },

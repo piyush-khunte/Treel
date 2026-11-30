@@ -36,7 +36,7 @@ const articles: InsightArticle[] = [
     title: "Deploying 1,000 Heavy Commercial Assets on the Western Logistics Corridor",
     excerpt:
       "Field engineering takeaways from equipping linehaul tractor-trailers across seven depot hubs under operational delivery schedules.",
-    author: "Vikram Sengupta",
+    author: "Treel Team",
     date: "September 2026",
     readTime: "8 min read",
   },

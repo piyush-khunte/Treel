@@ -272,7 +272,7 @@ export const HIGHWAY_CENTRES: HighwayCentre[] = [
     lat: 13.0982,
     lng: 77.3892,
     isOpen24h: true,
-    services: ["Suraksha 15-Min Fitment", "24x7 Highway Assistance", "EMI Documentation"]
+    services: ["Suraksha 15-Min Fitment", "Highway Assistance", "EMI Documentation"]
   },
   {
     id: "ctr-05",

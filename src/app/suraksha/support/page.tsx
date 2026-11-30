@@ -102,7 +102,7 @@ const FAQS = [
     id: "faq-1",
     question: "How do I contact customer support?",
     answer:
-      "There are three easy options: WhatsApp us at +91 91120 00174 (24/7 automated assistance with live specialist support during business hours), Call our toll-free helpline at 1800 833 0233 (Monday to Friday, 8:00 AM - 8:00 PM IST), or request a callback directly through our contact page."
+      "There are three easy options: WhatsApp us at +91 91120 00174 (WhatsApp bot answers anytime; our team replies 8 AM to 8 PM), Call our toll-free helpline at 1800 833 0233 (Monday to Friday, 8:00 AM - 8:00 PM IST), or request a callback directly through our contact page."
   },
   {
     id: "faq-2",
@@ -272,7 +272,7 @@ export default function SurakshaSupportPage() {
 
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#78350F]">
                   <Clock className="w-4 h-4 text-[#0891B2] shrink-0" />
-                  <span>24/7 automated + business hours human</span>
+                  <span>Bot anytime · team 8 AM to 8 PM</span>
                 </div>
 
                 <p className="text-xs text-[#78350F] leading-relaxed pt-2 border-t border-[#451A03]/10 font-medium">

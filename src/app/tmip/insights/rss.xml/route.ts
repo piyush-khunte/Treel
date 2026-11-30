@@ -26,7 +26,7 @@ export async function GET() {
       url: `${baseUrl}/tmip/insights`,
       description:
         "Field engineering takeaways from equipping linehaul tractor-trailers across seven depot hubs under operational delivery schedules.",
-      author: "hello@treel.in (Vikram Sengupta)",
+      author: "hello@treel.in (Treel Team)",
       pubDate: new Date("2026-09-15T09:00:00Z").toUTCString(),
     },
     {

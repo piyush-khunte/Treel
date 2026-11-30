@@ -481,7 +481,7 @@ export default function OtrTpmsPage() {
                     </span>
                     <div>
                       <h3 className="font-space-grotesk text-lg font-semibold text-white mb-1.5 flex items-center gap-2">
-                        <span>Digital Tire Management</span>
+                        <span>Digital Tyre Management</span>
                         <span className="text-[10px] font-jetbrains uppercase px-2 py-0.5 rounded bg-[#3B82F6]/20 text-[#3B82F6] border border-[#3B82F6]/30">Inspection Tools</span>
                       </h3>
                       <p className="text-[15.5px] text-[#94A3B8] leading-relaxed">

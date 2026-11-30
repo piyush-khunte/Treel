@@ -186,7 +186,7 @@ export default function TmipPage() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-jetbrains text-xs font-bold text-[#F59E0B]">24–48h ALERT</div>
+                      <div className="font-jetbrains text-xs font-bold text-[#F59E0B]">EARLY ALERT</div>
                       <div className="font-jetbrains text-[10px] text-[#94A3B8]">Zero blowouts</div>
                     </div>
                   </div>

@@ -441,7 +441,7 @@ export default function SurakshaHowItWorksPage() {
                   Is support available on WhatsApp?
                 </div>
                 <p className="text-sm text-[#78350F] leading-relaxed">
-                  Yes. WhatsApp support provides 24/7 automated assistance, with human specialists available during business hours. Toll-free phone support is also available.
+                  Yes. The WhatsApp bot answers anytime, and our team replies 8 AM to 8 PM. Toll-free phone support is also available.
                 </p>
               </div>
 

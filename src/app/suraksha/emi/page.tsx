@@ -66,7 +66,7 @@ const steps = [
   {
     num: "4",
     title: "Finance Verification",
-    desc: "Approval decision in 24–48 hours.",
+    desc: "Most applications are reviewed within 2 working days.",
   },
   {
     num: "5",

@@ -6,7 +6,7 @@ import { SurakshaEmiSuccessView } from "./success-view";
 export const metadata: Metadata = {
   title: "Application Received · Suraksha EMI",
   description:
-    "Your Suraksha EMI application has been received. Reference number generated. Our NBFC financing partner will verify your details in 24–48 hours.",
+    "Your Suraksha EMI application has been received. Reference number generated. Our NBFC financing partner will review your application, usually within 2 working days.",
   alternates: {
     canonical: "https://treel.in/suraksha/emi/apply/success",
   },
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     images: DEFAULT_OG_IMAGES,
     title: "Application Received · Suraksha EMI",
     description:
-      "Your Suraksha EMI application has been received. Reference number generated. Our NBFC financing partner will verify your details in 24–48 hours.",
+      "Your Suraksha EMI application has been received. Reference number generated. Our NBFC financing partner will review your application, usually within 2 working days.",
     url: "https://treel.in/suraksha/emi/apply/success",
   },
   robots: {

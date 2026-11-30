@@ -38,7 +38,7 @@ const predictions = [
     title: "Tyre replacement windows",
     horizon: "15–45 days in advance",
     confidence: "±3–5 day confidence intervals",
-    desc: "Predicts remaining tread life and casing fatigue based on route thermal profiles, axle load variance, and real-time pressure histories.",
+    desc: "Predicts remaining tread life and casing fatigue based on route thermal profiles, dual or axle pressure / temp variance, and real-time pressure histories.",
     icon: Gauge,
   },
   {
@@ -169,7 +169,7 @@ export default function TmipPlatformPredictiveMaintenancePage() {
               </span>
             </div>
             <p className="text-[#F1F5F9] text-base sm:text-[17px] leading-relaxed font-ibm-plex">
-              TMIP&apos;s predictive maintenance models flag component failures 5–30 days in advance based on longitudinal Vehicle Digital Twin data. Fleet operators reduce unscheduled downtime by 30–40% and extend maintenance intervals safely.
+              TMIP&apos;s predictive maintenance models flag suspected behaviour and symptoms 5–30 days in advance based on longitudinal Vehicle Digital Twin data. Fleet operators reduce unscheduled downtime by 30–40% and extend maintenance intervals safely.
             </p>
           </div>
         </div>

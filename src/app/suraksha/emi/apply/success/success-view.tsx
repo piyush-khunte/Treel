@@ -273,7 +273,7 @@ export function SurakshaEmiSuccessView() {
                   2
                 </span>
                 <p className="text-[#451A03] text-base sm:text-lg leading-relaxed font-rubik pt-0.5">
-                  <strong>Finance verification (24–48 hours)</strong> — Our partner finance team will verify your submitted documents and assess eligibility.
+                  <strong>Finance verification (usually within 2 working days)</strong>: Our partner finance team will verify your submitted documents and assess eligibility.
                 </p>
               </div>
 

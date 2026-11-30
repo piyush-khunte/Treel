@@ -222,7 +222,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* Digital Tire Management Spotlight */}
+      {/* Digital Tyre Management Spotlight */}
       <section className="py-16 border-b border-white/10 bg-[#0A0F1A]">
         <div className="max-w-[1320px] mx-auto px-6 sm:px-10">
           <div className="p-8 sm:p-10 rounded-xl border border-blue-500/30 bg-gradient-to-r from-blue-950/40 via-[#0B1220] to-[#0A0F1A] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
@@ -232,7 +232,7 @@ export default function ProductsPage() {
                 WORKSHOP &amp; DEPOT TOOLING
               </div>
               <h2 className="font-fraunces text-2xl sm:text-3xl lg:text-4xl font-medium text-white tracking-tight">
-                Digital Tire Management (DTM)
+                Digital Tyre Management (DTM)
               </h2>
               <p className="text-sm sm:text-base text-[#94A3B8] font-inter leading-relaxed">
                 Transform manual yard audits into automated telematics data points with Bluetooth-enabled tread depth and digital pressure inspection tools. Technicians capture millimeter-precise groove measurements and calibrated cold pressures in under 3 minutes per truck, synchronizing directly with TMIP Vehicle Digital Twins.

@@ -21,7 +21,7 @@ import { SurakshaRotator } from "@/components/suraksha/suraksha-rotator";
 export const metadata: Metadata = {
   title: "WhatsApp Suraksha · Direct Chat with Support",
   description:
-    "Chat with Suraksha on WhatsApp. 24/7 automated assistance and human support. Get configuration quotes, EMI approval, installation hubs, and warranty info.",
+    "Chat with Suraksha on WhatsApp. WhatsApp bot answers anytime. Our team replies 8 AM to 8 PM. Get configuration quotes, EMI approval, installation hubs, and warranty info.",
   alternates: {
     canonical: "https://treel.in/suraksha/whatsapp",
   },
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     images: DEFAULT_OG_IMAGES,
     title: "WhatsApp Suraksha · Direct Chat with Support",
     description:
-      "Chat with Suraksha on WhatsApp. 24/7 automated assistance and human support. Get configuration quotes, EMI approval, installation hubs, and warranty info.",
+      "Chat with Suraksha on WhatsApp. WhatsApp bot answers anytime. Our team replies 8 AM to 8 PM. Get configuration quotes, EMI approval, installation hubs, and warranty info.",
     url: "https://treel.in/suraksha/whatsapp",
   },
 };
@@ -133,7 +133,7 @@ export default function SurakshaWhatsappPage() {
             </SurakshaRotator>
 
             <p className="text-[#78350F] text-base sm:text-lg leading-relaxed font-medium max-w-2xl mx-auto">
-              Ask about the product, price, EMI, installation or warranty. You get instant automated replies 24/7, and our team responds during business hours.
+              Ask about the product, price, EMI, installation or warranty. You get instant automated replies 24/7, and our team replies 8 AM to 8 PM.
             </p>
 
             {/* Huge WhatsApp Primary CTA */}
