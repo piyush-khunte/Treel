@@ -217,7 +217,7 @@ export default function AboutPage() {
               </span>
             </div>
             <h2 className="font-fraunces text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-[#FAF7F2] leading-[1.12]">
-              A JK Tyre technology company.
+              Treel a JK Tyre technology company.
             </h2>
             <p className="text-[#94A3B8] text-base sm:text-lg leading-relaxed font-inter">
               Treel is JK Tyre&apos;s technology arm for mobility intelligence. JK Tyre backs Treel with five decades of tyre engineering, national distribution reach, and the operational credibility that comes with one of India&apos;s most trusted commercial tyre brands. Treel operates independently on product, platform, and go-to-market decisions.

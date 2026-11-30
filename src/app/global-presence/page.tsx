@@ -16,7 +16,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Our Global Presence",
   description:
-    "Explore Treel's global footprint: Truck TPMS, TMIP, OTR Mining, and OEM vehicle telemetry across Europe, South America, Africa, Middle East, and Asia.",
+    "Explore Treel's global footprint: Truck TPMS, TMIP, OTR Mining, and OEM vehicle telemetry delivered across international markets.",
   alternates: {
     canonical: "https://treel.in/global-presence",
   },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     images: DEFAULT_OG_IMAGES,
     title: "Our Global Presence",
     description:
-      "Explore Treel's global footprint: Truck TPMS, TMIP, OTR Mining, and OEM vehicle telemetry across Europe, South America, Africa, Middle East, and Asia.",
+      "Explore Treel's global footprint: Truck TPMS, TMIP, OTR Mining, and OEM vehicle telemetry delivered across international markets.",
     url: "https://treel.in/global-presence",
   },
 };
@@ -70,7 +70,7 @@ export default function GlobalPresencePage() {
               Our Global Presence
             </h1>
             <p className="text-[#94A3B8] text-lg sm:text-xl leading-relaxed font-inter max-w-3xl">
-              From high-capacity European commercial linehauls to African open-cast mines, South American agribusiness corridors, and tactical defense fleets in the Middle East — discover how Treel delivers real-time tyre intelligence and specialized telematics hardware across international markets.
+              Now Treel delivers real-time tyre intelligence and specialized telematics hardware across international markets.
             </p>
           </div>
 
