@@ -137,7 +137,7 @@ export default function FounderNotePage() {
             </p>
 
             <p>
-              Treel is an official partner of JK Tyre. That partnership gives us five decades of tyre engineering, national distribution reach, and the operational credibility that only a real industrial partner can lend a young platform company. We operate independently on product, platform, and go-to-market. The relationship works because both sides are clear about what each does best.
+              Treel is a JK Tyre technology company and its technology arm for mobility intelligence. JK Tyre gives us five decades of tyre engineering, national distribution reach, and the operational credibility that only a real industrial parent can lend a young platform company. We operate independently on product, platform, and go-to-market. The relationship works because both sides are clear about what each does best.
             </p>
 
             <div className="space-y-4 pt-4">
