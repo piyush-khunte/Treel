@@ -101,7 +101,7 @@ export const SEED_INSIGHTS: TreelInsightArticle[] = [
       ],
       pullQuote: {
         quote: "Tyre pressure is not a maintenance checklist item; it is an active thermodynamic variable directly controlling fleet fuel burn.",
-        attribution: "- Pradnya Choudhari, Hardware Lead"
+        attribution: "- Pradnya Chaudhari, Hardware Lead"
       }
     },
     relatedSlugs: [

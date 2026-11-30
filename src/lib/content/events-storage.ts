@@ -39,13 +39,13 @@ export const SEED_EVENTS: EventItemRecord[] = [
     agenda: [
       {
         time: "09:30 AM – 10:30 AM",
-        title: "Keynote: Beyond GPS: Transforming Commercial Haulage with Wheel Telemetry",
+        title: "Keynote: Beyond GPS, Transforming Commercial Haulage with Wheel Telemetry",
         speaker: "Manish Ingale (Founder, Treel Mobility)",
         desc: "An architectural deep-dive into how real-time edge sensor ingestion decodes tyre degradation, axle balance, and fuel drag before physical breakdown occurs."
       },
       {
         time: "11:00 AM – 12:30 PM",
-        title: "Panel: The CFO Dilemma: Fleet Payback and Real-World ROI in 2026",
+        title: "Panel: The CFO Dilemma, Fleet Payback and Real-World ROI in 2026",
         speaker: "Executive Fleet Directors & Treel Analytics Team",
         desc: "Case studies from 500+ vehicle fleet operators demonstrating how sub-second telemetry achieves median payback in 9 to 12 months."
       },
@@ -135,7 +135,7 @@ export const SEED_EVENTS: EventItemRecord[] = [
     dateTime: "4 December 2026 · 05:00 PM IST",
     startDate: "2026-12-04T17:00:00+05:30",
     endDate: "2026-12-04T20:00:00+05:30",
-    location: "Treel R&D Centre, Baner Tech Park, Pune, Maharashtra",
+    location: "Treel Office, Village Shivane, NDA Road, Pune, Maharashtra 411023",
     isOnline: false,
     excerpt: "Engineering deep-dive with Treel hardware architects on IP67 sensor telemetry and high-vibration off-highway durability.",
     about: [
