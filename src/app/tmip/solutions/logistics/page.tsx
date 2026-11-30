@@ -237,10 +237,6 @@ export default function TmipSolutionsLogisticsPage() {
                   <span className="text-sm font-jetbrains font-bold text-[#10B981]">+0.52% Avg Gain</span>
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-[3px] bg-white/[0.02] border border-slate-400/10">
-                  <span className="text-sm text-[#94A3B8] font-ibm-plex">Casing Retread Life</span>
-                  <span className="text-sm font-jetbrains font-bold text-[#3B82F6]">+14,000 km</span>
-                </div>
-                <div className="flex items-center justify-between p-3 rounded-[3px] bg-white/[0.02] border border-slate-400/10">
                   <span className="text-sm text-[#94A3B8] font-ibm-plex">Roadside Tyre Blowouts</span>
                   <span className="text-sm font-jetbrains font-bold text-[#F59E0B]">-84% Incidents</span>
                 </div>

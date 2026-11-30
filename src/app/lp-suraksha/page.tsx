@@ -104,7 +104,7 @@ const ORG_JSON_LD = {
     },
     {
       "@type": "ContactPoint",
-      telephone: "+91-1800-258-4567",
+      telephone: "+91-1800-833-0233",
       contactType: "customer support",
       areaServed: "IN",
     },

@@ -49,7 +49,7 @@ export const SEED_CASE_STUDIES: TmipCaseStudy[] = [
         value: "6.8%",
         label: "Tyre-Life Extension",
         delta: "Fleet median improvement",
-        desc: "Average steer and drive axle casing life extended by 14,000+ kilometres before first retread."
+        desc: "Average steer and drive axle casing life extended before first retread."
       },
       {
         value: "34%",

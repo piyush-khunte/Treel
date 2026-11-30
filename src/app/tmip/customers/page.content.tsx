@@ -252,9 +252,7 @@ export default function TmipCustomersPage() {
               Retention rate that speaks for itself.
             </h2>
             <p className="text-base text-[#94A3B8] leading-relaxed font-ibm-plex">
-              TMIP customer retention holds where category peers see churn. Our net revenue retention across the
-              trailing 12 months exceeds industry benchmarks for enterprise fleet software. The reason is simple: we
-              sell only when the payback math works.
+              We sell only when the payback math works. If it does not, we do not sell into it.
             </p>
           </div>
         </div>

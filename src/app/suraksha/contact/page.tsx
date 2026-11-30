@@ -224,7 +224,7 @@ export default function SurakshaContactPage() {
                     Thank you! Message received.
                   </h2>
                   <p className="text-[#78350F] text-base leading-relaxed font-medium max-w-lg mx-auto">
-                    Your message has reached our support team. We will call or message you on WhatsApp within 4 business hours. For urgent highway assistance, call toll-free at 1800 833 0233.
+                    Your message has reached our support team. We will reply within 2 hours, 8 AM to 8 PM, by call or WhatsApp. For urgent highway assistance, call toll-free at 1800 833 0233.
                   </p>
                 </div>
 

@@ -125,7 +125,7 @@ export default function SurakshaFAQsPage() {
                   Still have questions?
                 </h2>
                 <p className="text-xs text-[#FEF3C7]/80 mt-1 font-rubik">
-                  Speak with our Suraksha support team: 1800 258 4567 (Toll-Free)
+                  Speak with our Suraksha support team: 1800 833 0233 (Toll-Free)
                 </p>
               </div>
 

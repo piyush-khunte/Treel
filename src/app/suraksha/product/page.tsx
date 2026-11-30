@@ -81,7 +81,7 @@ const technicalSpecs = [
   { spec: "Wireless protocol", value: "Sub-GHz RF (works better than Bluetooth for truck use)" },
   { spec: "Range", value: "Cabin to farthest tyre (up to 15 meters)" },
   { spec: "Operating temperature", value: "-20°C to +85°C" },
-  { spec: "Sensor waterproof rating", value: "IP68" },
+  { spec: "Sensor waterproof rating", value: "IP65" },
   { spec: "Display waterproof rating", value: "IP54 (splash-resistant)" },
   { spec: "Certifications", value: "ARAI, BIS Registration" },
   { spec: "Compatible with", value: "Any truck, any tyre brand" },
