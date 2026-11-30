@@ -27,7 +27,7 @@ const studies: CaseStudy[] = [
     headline: "1,000 trucks. 12 months. What changed.",
     excerpt:
       "The full operational story of a large logistics fleet running TMIP for one year. Deployment timeline, operating changes, measured outcomes, and what the operator does differently now.",
-    metricValue: "0.5–0.6% Fuel · 6.8% Tyre Life",
+    metricValue: "0.5–1% Fuel · 6.8% Tyre Life",
     metricLabel: "34% downtime drop across 1,000 linehaul units",
     isFeatured: true,
   },
@@ -213,7 +213,7 @@ export function CaseStudiesClient({ initialStudies }: CaseStudiesClientProps = {
 
             <div className="lg:col-span-4 p-6 rounded-[4px] bg-[#050A17]/80 border border-slate-400/10 space-y-4">
               <div>
-                <div className="font-space-grotesk text-3xl font-bold text-[#10B981]">0.5–0.6% Fuel</div>
+                <div className="font-space-grotesk text-3xl font-bold text-[#10B981]">0.5–1% Fuel</div>
                 <div className="text-xs text-[#94A3B8] font-ibm-plex">Fleetwide Fuel Consumption Reduction</div>
               </div>
               <div className="border-t border-slate-400/10 pt-3">

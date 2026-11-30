@@ -42,7 +42,7 @@ const pillars = [
   {
     number: "02 · Savings",
     title: "9 to 12 months. Full payback.",
-    desc: "0.5 to 0.6 percent fuel savings. Five to seven percent tyre-life extension. Zero roadside towing fees. The kit pays for itself in nine to twelve months.",
+    desc: "0.5 to 1 percent fuel savings. Five to seven percent tyre-life extension. Zero roadside towing fees. The kit pays for itself in nine to twelve months.",
     accent: "FULL PAYBACK",
     color: "#EA580C",
     badgeBg: "bg-[#EA580C]/10 text-[#9A3412] border-[#EA580C]/30",

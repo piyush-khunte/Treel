@@ -2116,7 +2116,7 @@ export function TmipLandingPage() {
               <span>Longer tyre life, fleet median</span>
             </div>
             <div>
-              <strong>0.5–0.6%</strong>
+              <strong>0.5–1%</strong>
               <span>Additional fuel savings</span>
             </div>
             <div>

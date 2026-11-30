@@ -137,7 +137,7 @@ export default function TMIPROICalculatorPage() {
   const [fuelPrice, setFuelPrice] = useState<number>(currency.defaultFuelPrice);
   const [costPerTyre, setCostPerTyre] = useState<number>(currency.defaultTyreCost);
 
-  // Calibrated Baseline Assumptions (Mandated: 7% Tyre Life & 0.4%-0.5% Fuel)
+  // Calibrated Baseline Assumptions (Mandated: 7% Tyre Life & 0.5%–1% Fuel)
   const [tyreLifeExtension, setTyreLifeExtension] = useState<number>(7.0); // Default 7.0%
   const [fuelSavingsPercent, setFuelSavingsPercent] = useState<number>(0.55); // Default 0.55% (0.5% - 1.0%)
 
@@ -637,7 +637,7 @@ export default function TMIPROICalculatorPage() {
                 </div>
               </div>
 
-              {/* Card 3: Calibrated Baseline Assumptions (Mandated: 7% Tyre Life & 0.4%-0.5% Fuel) */}
+              {/* Card 3: Calibrated Baseline Assumptions (Mandated: 7% Tyre Life & 0.5%–1% Fuel) */}
               <div className="bg-[#0B1220]/80 border border-blue-500/20 p-6 sm:p-8 rounded-[4px] shadow-xl space-y-6">
                 <div className="flex items-center justify-between border-b border-slate-400/10 pb-4">
                   <div className="flex items-center gap-2.5">
@@ -705,7 +705,7 @@ export default function TMIPROICalculatorPage() {
                     </p>
                   </div>
 
-                  {/* Fuel Savings (Baseline: 0.4% - 0.5%) */}
+                  {/* Fuel Savings (Baseline: 0.5%–1%) */}
                   <div className="p-4 rounded-[4px] bg-[#050A17] border border-slate-400/15 space-y-3">
                     <div className="flex justify-between items-center">
                       <span className="text-xs font-jetbrains uppercase tracking-wider text-[#94A3B8]">
@@ -719,8 +719,8 @@ export default function TMIPROICalculatorPage() {
                     <div className="flex items-center gap-3">
                       <input
                         type="range"
-                        min="0.30"
-                        max="0.65"
+                        min="0.50"
+                        max="1.00"
                         step="0.05"
                         value={fuelSavingsPercent}
                         onChange={(e) => setFuelSavingsPercent(Number(e.target.value))}
@@ -891,7 +891,7 @@ export default function TMIPROICalculatorPage() {
                   Telemetry Validation Standard
                 </div>
                 <p className="leading-relaxed">
-                  All baseline defaults (7% tyre extension and 0.4%–0.5% fuel saving) are derived from median commercial fleet operational telematics. Payback model incorporates hardware installation amortization and ongoing cloud analytics.
+                  All baseline defaults (7% tyre extension and 0.5%–1% fuel saving) are derived from median commercial fleet operational telematics. Payback model incorporates hardware installation amortization and ongoing cloud analytics.
                 </p>
               </div>
 

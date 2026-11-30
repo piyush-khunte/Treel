@@ -18,7 +18,7 @@ export function CaseStudyDetailView({ study }: CaseStudyDetailViewProps) {
     ? study.results
     : [
         {
-          value: study.metricValue || "0.5–0.6%",
+          value: study.metricValue || "0.5–1%",
           label: study.metricLabel || "Operating advantage",
           delta: "Measured outcome",
           desc: study.excerpt || "Observed improvement under active TMIP telemetry.",

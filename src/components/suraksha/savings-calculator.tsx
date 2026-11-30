@@ -91,7 +91,7 @@ export function SavingsCalculator() {
   };
 
   // Calculations
-  // 1. Fuel savings: 0.5–0.6% average savings from properly inflated tyres
+  // 1. Fuel savings: 0.5–1% average savings from properly inflated tyres
   const monthlyFuelSavings = Math.round(fuelExpense * 0.0055);
 
   // 2. Tyre savings: 6% extended life of annual tyre expense / 12
@@ -205,7 +205,7 @@ export function SavingsCalculator() {
               />
             </div>
             <p className="text-[11px] text-[#78350F]">
-              Suraksha delivers 0.5%–0.6% diesel savings via accurate pressure.
+              Suraksha delivers 0.5%–1% diesel savings via accurate pressure.
             </p>
           </div>
 
@@ -307,7 +307,7 @@ export function SavingsCalculator() {
                 Estimated Fuel Savings
               </span>
               <h4 className="font-anton uppercase tracking-wide text-xl text-[#451A03] mt-1">
-                0.5–0.6% Monthly Fuel Cut
+                0.5–1% Monthly Fuel Cut
               </h4>
             </div>
             <p className="font-anton text-2xl text-[#DC2626]">

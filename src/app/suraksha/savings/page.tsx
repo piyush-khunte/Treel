@@ -73,15 +73,15 @@ export default function SurakshaSavingsPage() {
               {/* Bucket 1 */}
               <div className="p-6 rounded-lg bg-[#FFFBEB] border-2 border-[#451A03]/15 hover:border-[#DC2626] transition-all shadow-sm space-y-4">
                 <div className="font-anton text-xl uppercase text-[#DC2626]">
-                  Bucket 1 · Fuel savings (0.5–0.6%)
+                  Bucket 1 · Fuel savings (0.5–1%)
                 </div>
                 <p className="text-[#451A03] text-sm leading-relaxed">
-                  Underinflated tyres burn 0.5–0.6% extra fuel. Most drivers never notice this, because judging tyre pressure by eye is nearly impossible—especially under heavy loads.
+                  Underinflated tyres burn 0.5–1% extra fuel. Most drivers never notice this, because judging tyre pressure by eye is nearly impossible—especially under heavy loads.
                 </p>
                 <div className="pt-3 border-t border-[#451A03]/10 space-y-2 text-xs text-[#78350F]">
                   <div className="font-bold text-[#451A03]">Numbers:</div>
                   <div>• 10-wheeler monthly fuel expense: ₹80,000-₹1,20,000 (typical, varies by route)</div>
-                  <div>• 0.5–0.6% savings = ₹400-₹720 per month</div>
+                  <div>• 0.5–1% savings = ₹400–₹1,200 per month</div>
                   <div className="font-bold text-[#DC2626]">• Annual savings = ₹4,800-₹8,640</div>
                   <div className="pt-1 text-[#451A03]">Explanation: With Suraksha, you get confirmed correct pressure on every single trip. In the long run, this is the single largest savings contributor.</div>
                 </div>

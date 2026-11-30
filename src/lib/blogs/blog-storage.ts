@@ -78,7 +78,7 @@ export const INITIAL_SEED_BLOGS: MongoBlog[] = [
     status: "Published",
     image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=80",
     description: "How a 4 PSI pressure drop costs an Indian car owner up to ₹14,000 in premature tread wear and wasted fuel efficiency every single year.",
-    blogContent: `<p>Every 3 PSI drop below recommended pressure increases rolling resistance by approximately 6%, which directly translates to a 0.5–0.6% penalty on fuel economy.</p>
+    blogContent: `<p>Every 3 PSI drop below recommended pressure increases rolling resistance by approximately 6%, which directly translates to a 0.5–1% penalty on fuel economy.</p>
 <p>For a typical Indian commuter driving 15,000 km annually with fuel costs of ₹1,00,000, under-inflation quietly wastes hard-earned money in excess petrol or diesel.</p>
 <p>Even more substantial is tyre lifespan reduction: shoulder wear accelerates drastically on underinflated tyres, reducing tyre life from 50,000 km to under 35,000 km. Replacing a set of four premium passenger tyres prematurely adds ₹20,000 to ₹40,000 in unexpected ownership expenses.</p>`,
     metatitle: "The Cost of Underinflated Tyres in India · Treel",

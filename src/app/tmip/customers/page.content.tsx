@@ -59,7 +59,7 @@ const featuredCaseStudies = [
   {
     tag: "LOGISTICS",
     headline: "1,000 trucks. 12 months. What changed.",
-    metric: "0.5–0.6% Fuel Savings · 6.8% Tyre Life Extension",
+    metric: "0.5–1% Fuel Savings · 6.8% Tyre Life Extension",
     body: "The full operational story of a large logistics fleet running TMIP for one year. Deployment timeline, operating changes, measured outcomes, and what the operator does differently now.",
     href: "/tmip/customers/case-studies/1000-truck-case-study",
   },

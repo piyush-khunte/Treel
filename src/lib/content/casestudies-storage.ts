@@ -23,7 +23,7 @@ export const SEED_CASE_STUDIES: TmipCaseStudy[] = [
     headline: "1,000 trucks. 12 months. What changed.",
     excerpt:
       "The full operational story of a large logistics fleet running TMIP for one year. Deployment timeline, operating changes, measured outcomes, and what the operator does differently now.",
-    metricValue: "0.5–0.6% Fuel · 6.8% Tyre Life",
+    metricValue: "0.5–1% Fuel · 6.8% Tyre Life",
     metricLabel: "34% downtime drop across 1,000 linehaul units",
     isFeatured: true,
     status: "Published",
@@ -40,7 +40,7 @@ export const SEED_CASE_STUDIES: TmipCaseStudy[] = [
     },
     results: [
       {
-        value: "0.5–0.6%",
+        value: "0.5–1%",
         label: "Fuel Savings",
         delta: "vs. pre-deployment baseline",
         desc: "Measured across 18 million cumulative fleet kilometres on NH-48 and NH-44 corridors."
@@ -64,7 +64,7 @@ export const SEED_CASE_STUDIES: TmipCaseStudy[] = [
         desc: "Hardware fitment, cloud subscriptions, and integration costs fully amortized by operational savings."
       }
     ],
-    content: `<h3>What we built together</h3><p>Treel executed a phased 90-day rollout across seven major maintenance hubs: Stage 01 (Days 1–30) retrofitted ARAI-certified valve-stem sensors to all 18 tyre positions per tractor-trailer unit. Stage 02 (Days 31–60) integrated native bi-directional enterprise connectors into the client's custom enterprise dispatch ERP. Stage 03 (Days 61–90) activated digital twin predictive degradation models trained on live corridor telemetry.</p><h3>What changed</h3><p>Today, the operator's central control tower monitors 18,000+ active tyre nodes in real time. Yard inspection shifts no longer waste hours checking 1,000 healthy vehicles; instead, workshop dispatch queues are automatically generated, directing mechanics only to assets displaying active pressure or thermal variances.</p><p>By eliminating running on under-inflated tyres and preventing heat-induced blowouts, the fleet achieved a documented 0.5–0.6% fuel savings and extended median casing life by 6.8%, reaching full project capital payback in 8.6 months.</p>`
+    content: `<h3>What we built together</h3><p>Treel executed a phased 90-day rollout across seven major maintenance hubs: Stage 01 (Days 1–30) retrofitted ARAI-certified valve-stem sensors to all 18 tyre positions per tractor-trailer unit. Stage 02 (Days 31–60) integrated native bi-directional enterprise connectors into the client's custom enterprise dispatch ERP. Stage 03 (Days 61–90) activated digital twin predictive degradation models trained on live corridor telemetry.</p><h3>What changed</h3><p>Today, the operator's central control tower monitors 18,000+ active tyre nodes in real time. Yard inspection shifts no longer waste hours checking 1,000 healthy vehicles; instead, workshop dispatch queues are automatically generated, directing mechanics only to assets displaying active pressure or thermal variances.</p><p>By eliminating running on under-inflated tyres and preventing heat-induced blowouts, the fleet achieved a documented 0.5–1% fuel savings and extended median casing life by 6.8%, reaching full project capital payback in 8.6 months.</p>`
   },
   {
     _id: "cs_2",
@@ -454,7 +454,7 @@ export async function saveCaseStudy(cs: Partial<TmipCaseStudy>): Promise<TmipCas
     fleetSize: cs.fleetSize || existing?.fleetSize || "100-500",
     headline: cs.headline || existing?.headline || "Untitled Case Study",
     excerpt: cs.excerpt !== undefined ? cs.excerpt : (existing?.excerpt || ""),
-    metricValue: cs.metricValue || existing?.metricValue || "0.5–0.6% Fuel Savings",
+    metricValue: cs.metricValue || existing?.metricValue || "0.5–1% Fuel Savings",
     metricLabel: cs.metricLabel || existing?.metricLabel || "Operating advantage",
     isFeatured: cs.isFeatured !== undefined ? !!cs.isFeatured : (existing?.isFeatured ?? false),
     status: cs.status ? (cs.status === "Draft" ? "Draft" : "Published") : (existing?.status || "Published"),

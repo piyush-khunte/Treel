@@ -36,7 +36,7 @@
           "heading": "From Reactive Downtime to Financial Predictability",
           "paragraphs": [
             "When vehicle digital twins operate across an entire fleet, the financial dynamics of maintenance undergo a fundamental shift. Unplanned roadside tyre failures—which historically account for the single largest cause of unplanned commercial vehicle downtime—are virtually eliminated.",
-            "Fuel efficiency gains between 0.5% and 0.6% are realized purely by maintaining optimal rolling resistance, while tyre carcass life is extended by 15% to 20%. By turning the physical state of every wheel into a deterministic digital asset, mobility intelligence delivers hard, measurable capital return."
+            "Fuel efficiency gains between 0.5% and 1% are realized purely by maintaining optimal rolling resistance, while tyre carcass life is extended by 15% to 20%. By turning the physical state of every wheel into a deterministic digital asset, mobility intelligence delivers hard, measurable capital return."
           ]
         }
       ],
@@ -67,7 +67,7 @@
     "publishIsoDate": "2026-08-15",
     "readTime": "5 min read",
     "status": "Published",
-    "tldr": "Under-inflation creates excessive tyre contact patch deflection, exponentially increasing hysteretic energy loss and rolling resistance. Correcting inflation in real-time yields immediate diesel savings between 0.5% and 0.6% across long-haul freight operations.",
+    "tldr": "Under-inflation creates excessive tyre contact patch deflection, exponentially increasing hysteretic energy loss and rolling resistance. Correcting inflation in real-time yields immediate diesel savings between 0.5% and 1% across long-haul freight operations.",
     "body": {
       "sections": [
         {
@@ -80,7 +80,7 @@
         {
           "heading": "Empirical Fleet Findings",
           "paragraphs": [
-            "Analyzing 100,000 km of telematics data across 16-wheel tippers and highway trailers showed that active pressure regulation consistently saved 0.5–0.6% on bulk fuel expenditures.",
+            "Analyzing 100,000 km of telematics data across 16-wheel tippers and highway trailers showed that active pressure regulation consistently saved 0.5–1% on bulk fuel expenditures.",
             "Furthermore, internal carcass temperatures remained within safe structural limits, preventing premature tread separation and extending casing life for multiple retread cycles."
           ]
         }

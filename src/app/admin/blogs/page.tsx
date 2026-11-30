@@ -701,7 +701,7 @@ export default function AdminBlogsPage() {
         industry: "Logistics",
         fleetSize: "100-500",
         excerpt: "",
-        metricValue: "0.5–0.6% Fuel · 6.8% Tyre Life",
+        metricValue: "0.5–1% Fuel · 6.8% Tyre Life",
         metricLabel: "34% downtime drop across fleet units",
         author: "Treel Research",
         authorRole: "Mobility Intelligence Research Group",
@@ -715,7 +715,7 @@ export default function AdminBlogsPage() {
         },
         results: [
           {
-            value: "0.5–0.6%",
+            value: "0.5–1%",
             label: "Fuel Savings",
             delta: "vs. pre-deployment baseline",
             desc: "Measured across active linehaul corridor operations."
@@ -805,7 +805,7 @@ export default function AdminBlogsPage() {
       if (!Array.isArray(cloned.results) || cloned.results.length === 0) {
         cloned.results = [
           {
-            value: cloned.metricValue || "0.5–0.6%",
+            value: cloned.metricValue || "0.5–1%",
             label: cloned.metricLabel || "Operating advantage",
             delta: "Measured outcome",
             desc: cloned.excerpt || "Observed improvement under active TMIP telemetry."
@@ -1843,7 +1843,7 @@ export default function AdminBlogsPage() {
                       <Input
                         value={editingItem.metricValue || ""}
                         onChange={(e) => setEditingItem({ ...editingItem, metricValue: e.target.value })}
-                        placeholder="e.g. 0.5–0.6% Fuel · 6.8% Tyre Life"
+                        placeholder="e.g. 0.5–1% Fuel · 6.8% Tyre Life"
                         className="bg-slate-950 border-white/10 text-white font-mono"
                       />
                     </div>
@@ -1975,7 +1975,7 @@ export default function AdminBlogsPage() {
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                             <div>
                               <label className="block text-[11px] font-mono text-emerald-400 mb-1">
-                                Stat Value (e.g. 0.5–0.6%, 6.8%, 34%)
+                                Stat Value (e.g. 0.5–1%, 6.8%, 34%)
                               </label>
                               <Input
                                 value={res.value || ""}
@@ -1984,7 +1984,7 @@ export default function AdminBlogsPage() {
                                   nextResults[rIdx] = { ...nextResults[rIdx], value: e.target.value };
                                   setEditingItem({ ...editingItem, results: nextResults });
                                 }}
-                                placeholder="e.g. 0.5–0.6%"
+                                placeholder="e.g. 0.5–1%"
                                 className="bg-slate-950 border-white/10 text-emerald-400 font-mono font-bold text-sm"
                               />
                             </div>
