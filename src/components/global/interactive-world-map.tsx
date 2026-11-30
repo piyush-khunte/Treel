@@ -124,9 +124,9 @@ export default function InteractiveWorldMap() {
             International Standards
           </div>
           <div className="font-fraunces text-2xl sm:text-3xl font-medium text-[#FAF7F2]">
-            ECE R141 <span className="text-sm font-sans text-[#94A3B8]">&amp; IP67</span>
+            IP67 <span className="text-sm font-sans text-[#94A3B8]">&amp; ARAI</span>
           </div>
-          <p className="text-xs text-[#94A3B8] mt-1">Global automotive compliance</p>
+          <p className="text-xs text-[#94A3B8] mt-1">Environmental sealing and certification</p>
         </div>
       </div>
 

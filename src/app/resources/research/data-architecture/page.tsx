@@ -132,7 +132,7 @@ export default async function ResearchDataArchitecturePage() {
                   What this paper covers
                 </h2>
                 <p className="text-[#94A3B8] text-base sm:text-lg leading-relaxed font-inter">
-                  An architectural deep dive into the engineering foundations powering India&apos;s largest connected commercial vehicle dataset. Based on longitudinal empirical telemetry across 70,000+ vehicles under active management, this paper details the distributed pipeline required to ingest, validate, and reason over sub-second sensor signals in real time.
+                  An architectural deep dive into the engineering foundations powering one of the largest connected commercial vehicle datasets in India. Based on longitudinal empirical telemetry across 70,000+ vehicles under active management, this paper details the distributed pipeline required to ingest, validate, and reason over sub-second sensor signals in real time.
                 </p>
                 <p className="text-[#94A3B8] text-base sm:text-lg leading-relaxed font-inter">
                   We explore edge store-and-forward resilience across cellular dead zones on Indian freight highways, dual-state database persistence separating queryable hot digital twins from immutable append-only telemetry history, tenant cryptographic isolation, and regulatory compliance under the India DPDP Act 2023.

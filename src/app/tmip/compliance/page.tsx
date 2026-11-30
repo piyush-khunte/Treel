@@ -6,14 +6,14 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Certifications & Compliance · TMIP",
-  description: "TMIP enterprise compliance: IATF 16949, ISO 27001, GDPR, India DPDP Act 2023, FCC & CE telematics certifications, and IP65/IP67 environmental ratings.",
+  description: "TMIP compliance: ARAI certified sensors, India DPDP Act 2023, GDPR, IP65/IP67 environmental ratings, and certifications in progress.",
   alternates: {
     canonical: "https://treel.in/tmip/compliance",
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
     title: "Certifications & Compliance · TMIP",
-    description: "TMIP enterprise compliance: IATF 16949, ISO 27001, GDPR, India DPDP Act 2023, FCC & CE telematics certifications, and IP65/IP67 environmental ratings.",
+    description: "TMIP compliance: ARAI certified sensors, India DPDP Act 2023, GDPR, IP65/IP67 environmental ratings, and certifications in progress.",
     url: "https://treel.in/tmip/compliance",
   },
 };
@@ -51,7 +51,7 @@ export default function TmipCompliancePage() {
               Compliance is a floor, not a ceiling.
             </h1>
             <p className="text-[#94A3B8] text-lg sm:text-xl leading-relaxed font-ibm-plex max-w-3xl">
-              From automotive manufacturing quality (IATF 16949) to ruggedised environmental sealing (IP65 / IP67) and global enterprise data governance (ISO 27001, GDPR), Treel engineering adheres to the strictest tier-1 standards.
+              From ARAI certified sensors and ruggedised environmental sealing (IP65 / IP67) to data governance under GDPR and India&apos;s DPDP Act, Treel builds to recognised automotive and data standards. Further certifications are in progress.
             </p>
           </div>
         </div>
@@ -63,16 +63,16 @@ export default function TmipCompliancePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             <div className="p-5 sm:p-6 rounded-xl border border-white/10 bg-[#0E1626]/80 space-y-2.5">
               <ShieldCheck className="w-6 h-6 text-emerald-400" />
-              <h2 className="font-space-grotesk text-lg font-bold text-white">IATF 16949</h2>
+              <h2 className="font-space-grotesk text-lg font-bold text-white">IATF 16949 · In progress</h2>
               <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
-                Automotive Quality Management System aligned for OEM and tier-1 assembly lines.
+                Automotive quality management system certification in progress.
               </p>
             </div>
             <div className="p-5 sm:p-6 rounded-xl border border-white/10 bg-[#0E1626]/80 space-y-2.5">
               <Lock className="w-6 h-6 text-blue-400" />
-              <h2 className="font-space-grotesk text-lg font-bold text-white">ISO 27001</h2>
+              <h2 className="font-space-grotesk text-lg font-bold text-white">ISO 27001 · In progress</h2>
               <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
-                Information Security Management System ensuring end-to-end cloud and telematics data integrity.
+                Information security management system certification in progress.
               </p>
             </div>
             <div className="p-5 sm:p-6 rounded-xl border border-white/10 bg-[#0E1626]/80 space-y-2.5">
@@ -84,9 +84,9 @@ export default function TmipCompliancePage() {
             </div>
             <div className="p-5 sm:p-6 rounded-xl border border-white/10 bg-[#0E1626]/80 space-y-2.5">
               <Cpu className="w-6 h-6 text-purple-400" />
-              <h2 className="font-space-grotesk text-lg font-bold text-white">FCC &amp; CE</h2>
+              <h2 className="font-space-grotesk text-lg font-bold text-white">FCC &amp; CE · In progress</h2>
               <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
-                Radio frequency and electromagnetic compatibility certifications for global exports.
+                Radio frequency and electromagnetic compatibility certification for export markets in progress.
               </p>
             </div>
           </div>
@@ -101,10 +101,10 @@ export default function TmipCompliancePage() {
               AUTOMOTIVE MANUFACTURING STANDARD
             </div>
             <h2 className="font-space-grotesk text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F1F5F9]">
-              IATF 16949 Automotive Quality Certification
+              IATF 16949 Automotive Quality (In progress)
             </h2>
             <p className="text-[#94A3B8] text-base leading-relaxed font-ibm-plex">
-              Treel hardware production facilities operate under IATF 16949 standards, the global technical specification and quality management standard for the automotive industry. This ensures zero-defect manufacturing, continuous improvement, and supply chain consistency required by leading commercial vehicle manufacturers.
+              Treel is working towards IATF 16949, the global quality management standard for the automotive industry. Our production processes focus on defect prevention, continuous improvement, and supply chain consistency required by commercial vehicle manufacturers.
             </p>
             <ul className="space-y-2.5 pt-1">
               <li className="text-[#94A3B8] text-sm sm:text-base leading-relaxed font-ibm-plex flex items-start gap-3">
@@ -163,19 +163,19 @@ export default function TmipCompliancePage() {
               GLOBAL TELECOMMUNICATIONS &amp; EMC
             </div>
             <h2 className="font-space-grotesk text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F1F5F9]">
-              FCC &amp; CE Telematics Certifications
+              FCC &amp; CE Telematics Certifications (In progress)
             </h2>
             <p className="text-[#94A3B8] text-base leading-relaxed font-ibm-plex">
-              To support global fleet export and international cross-border logistics, Treel telemetry hubs and wireless sensor transmissions are certified under North American FCC standards and European CE conformity directives.
+              To support export markets and cross-border logistics, Treel is working towards North American FCC and European CE certification for its telemetry hubs and wireless sensors. In India, Treel sensors are ARAI certified.
             </p>
             <ul className="space-y-2.5 pt-1">
               <li className="text-[#94A3B8] text-sm sm:text-base leading-relaxed font-ibm-plex flex items-start gap-3">
                 <span className="text-[#3B82F6] mt-0.5 font-bold">•</span>
-                <span><strong className="text-white">FCC Part 15 Certified:</strong> Validated electromagnetic emissions and radio frequency immunity for commercial vehicle electronics in North America.</span>
+                <span><strong className="text-white">FCC Part 15 (In progress):</strong> Electromagnetic emissions and radio frequency requirements for commercial vehicle electronics in North America.</span>
               </li>
               <li className="text-[#94A3B8] text-sm sm:text-base leading-relaxed font-ibm-plex flex items-start gap-3">
                 <span className="text-[#3B82F6] mt-0.5 font-bold">•</span>
-                <span><strong className="text-white">CE RED (Radio Equipment Directive):</strong> Full conformity with European health, electromagnetic compatibility (EMC), and radio spectrum efficiency directives.</span>
+                <span><strong className="text-white">CE RED (In progress):</strong> European Radio Equipment Directive requirements for health, electromagnetic compatibility (EMC), and radio spectrum efficiency.</span>
               </li>
               <li className="text-[#94A3B8] text-sm sm:text-base leading-relaxed font-ibm-plex flex items-start gap-3">
                 <span className="text-[#3B82F6] mt-0.5 font-bold">•</span>
@@ -194,10 +194,10 @@ export default function TmipCompliancePage() {
               INFORMATION SECURITY MANAGEMENT
             </div>
             <h2 className="font-space-grotesk text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F1F5F9]">
-              ISO/IEC 27001 Information Security
+              ISO/IEC 27001 Information Security (In progress)
             </h2>
             <p className="text-[#94A3B8] text-base leading-relaxed font-ibm-plex">
-              Treel cloud infrastructure and software development lifecycle are governed by ISO/IEC 27001 controls. We safeguard fleet telemetry, driver analytics, and ERP integration endpoints against unauthorized access, service disruptions, and data tampering.
+              Treel is working towards ISO/IEC 27001 certification, and our cloud infrastructure and software development lifecycle follow ISO/IEC 27001-aligned controls. We safeguard fleet telemetry, driver analytics, and ERP integration endpoints against unauthorized access, service disruptions, and data tampering.
             </p>
             <ul className="space-y-2.5 pt-1">
               <li className="text-[#94A3B8] text-sm sm:text-base leading-relaxed font-ibm-plex flex items-start gap-3">
@@ -302,7 +302,7 @@ export default function TmipCompliancePage() {
               Third-Party Audits &amp; Certifications
             </h2>
             <p className="text-[#94A3B8] text-base leading-relaxed font-ibm-plex">
-              TMIP compliance posture, hardware reliability, and cybersecurity controls are audited annually by independent accredited registrars. Full compliance certificates and SOC2/ISO audit executive summaries are available to enterprise customers under NDA.
+              Copies of Treel&apos;s current certificates, including ARAI, and details of certifications in progress are available to enterprise customers on request.
             </p>
             <div className="pt-2">
               <Link 

@@ -145,10 +145,7 @@ export function Footer({ variant, className }: FooterProps) {
               The mobility intelligence company. Every vehicle a signal, every signal an insight.
             </p>
             <p className={theme.certified || "text-xs text-[#94A3B8]"}>
-              ARAI &amp; ISO 9001:2015 Certified · Patents in India, US &amp; EU
-            </p>
-            <p className={theme.certified || "text-xs text-[#94A3B8]"}>
-              IATF 16949 Certified
+              ARAI Certified · Made in India
             </p>
             <div className="flex items-center gap-3 text-xs text-[#94A3B8]">
               <span>© {new Date().getFullYear()} Treel Mobility Solutions Private Limited. All rights reserved.</span>

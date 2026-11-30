@@ -92,7 +92,7 @@ export default function OurStoryPage() {
               Built in India. Defining a category.
             </h1>
             <p className="text-[#94A3B8] text-lg sm:text-xl leading-relaxed font-inter max-w-3xl">
-              From our founding in 2018 to India&apos;s largest connected commercial vehicle dataset. The milestones that got us here.
+              From our founding in 2018 to one of the largest connected commercial vehicle datasets in India. The milestones that got us here.
             </p>
           </div>
         </div>

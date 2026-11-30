@@ -101,11 +101,11 @@ export function ScheduledClientView() {
       <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs sm:text-sm font-medium text-[#94A3B8] mb-8">
         <span className="inline-flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-[#3B82F6]" />
-          <span>ARAI &amp; ISO 9001:2015 certified</span>
+          <span>ARAI certified</span>
         </span>
         <span className="inline-flex items-center gap-2">
           <FileText className="w-4 h-4 text-[#3B82F6]" />
-          <span>Patents in India, US &amp; EU</span>
+          <span>Made in India</span>
         </span>
       </div>
 

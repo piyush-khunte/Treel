@@ -23,10 +23,7 @@ export function SurakshaLandingFooter({ className = "" }: { className?: string }
               The mobility intelligence company. Every vehicle a signal, every signal an insight.
             </p>
             <p className="text-xs text-[#94A3B8] font-manrope pt-2">
-              ARAI &amp; ISO 9001:2015 Certified · Patents in India, US &amp; EU
-            </p>
-            <p className="text-xs text-[#94A3B8] font-manrope">
-              IATF 16949 Certified
+              ARAI Certified · Made in India
             </p>
             <div className="flex items-center gap-3 text-xs text-[#94A3B8]">
               <span>© {new Date().getFullYear()} Treel Mobility Solutions Private Limited. All rights reserved.</span>

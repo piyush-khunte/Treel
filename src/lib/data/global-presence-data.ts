@@ -61,7 +61,7 @@ export const GLOBAL_COUNTRIES: CountryPresence[] = [
     products: [
       "Smart Tyre TBR Telemetry",
       "Truck Bus Radial In-Tyre Sensors",
-      "ECE R141 Compliant TPMS",
+      "Truck & Bus TPMS",
     ],
     description:
       "Smart Tyre TBR (Truck Bus Radial) sensor integration for heavy haulage and bus transit operators, compliant with European commercial vehicle safety and emissions standards.",

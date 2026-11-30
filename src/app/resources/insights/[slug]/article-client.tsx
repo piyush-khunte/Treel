@@ -127,7 +127,7 @@ export function ArticleNewsletterForm() {
           Mobility intelligence in your inbox.
         </h3>
         <p className="text-sm text-[#94A3B8] leading-relaxed font-inter max-w-xl">
-          A monthly note on what we&apos;re seeing across India&apos;s largest connected commercial vehicle dataset. No spam. Unsubscribe anytime.
+          A monthly note on what we&apos;re seeing across one of the largest connected commercial vehicle datasets in India. No spam. Unsubscribe anytime.
         </p>
       </div>
 

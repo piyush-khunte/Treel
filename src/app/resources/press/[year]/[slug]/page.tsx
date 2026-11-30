@@ -179,7 +179,7 @@ export default async function PressReleasePage({
                 About Treel Mobility Solutions
               </h2>
               <p className="text-sm text-[#94A3B8] leading-relaxed">
-                Treel Mobility Solutions Private Limited is the mobility intelligence company operating India&apos;s largest connected commercial vehicle dataset. Founded in 2018, Treel serves two hundred enterprise customers with 70,000+ vehicles under active management. Its three product families — TMIP for enterprise fleets, Project Suraksha for owner-drivers, and Personal TPMS for consumers — operate on a shared Vehicle Digital Twin architecture. Headquartered in Pune. Learn more at{" "}
+                Treel Mobility Solutions Private Limited is the mobility intelligence company operating one of the largest connected commercial vehicle datasets in India. Founded in 2018, Treel serves two hundred enterprise customers with 70,000+ vehicles under active management. Its three product families — TMIP for enterprise fleets, Project Suraksha for owner-drivers, and Personal TPMS for consumers — operate on a shared Vehicle Digital Twin architecture. Headquartered in Pune. Learn more at{" "}
                 <Link href="/" className="text-[#D5573B] underline hover:text-[#FAF7F2]">
                   treel.in
                 </Link>.

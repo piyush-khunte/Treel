@@ -90,7 +90,7 @@ export default function DataInfrastructurePage() {
               </span>
             </div>
             <h1 className="font-fraunces text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-[#FAF7F2] leading-[1.08]">
-              India&apos;s largest connected commercial vehicle dataset.
+              One of the largest connected commercial vehicle datasets in India.
             </h1>
             <p className="text-[#94A3B8] text-lg sm:text-xl leading-relaxed font-inter max-w-3xl">
               70,000+ vehicles under active management. Sub-second telemetry from each. Data from over 2 million tyres. This is the foundation Treel&apos;s mobility intelligence platform runs on.

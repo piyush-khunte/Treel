@@ -1986,7 +1986,7 @@ export function PersonalGenericCampaignPage() {
               <div className="why-item"><b>ARAI certified</b><span>Tested and certified in India.</span></div>
               <div className="why-item"><b>Made in India</b><span>Tested against international benchmarks.</span></div>
               <div className="why-item"><b>Up to 5-year warranty</b><span>5 years on car sensors, 3 years on bike.</span></div>
-              <div className="why-item"><b>Patented technology</b><span>Patents in India, US &amp; EU.</span></div>
+              <div className="why-item"><b>Treel Care app</b><span>Live pressure and temperature on your phone.</span></div>
             </div>
             <div className="rgrid three">
               <figure className="quote">

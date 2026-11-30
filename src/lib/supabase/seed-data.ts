@@ -7,7 +7,7 @@ export const SEED_PRODUCTS: (Product & { variants: ProductVariant[] })[] = [
     slug: "treel-personal-tpms-car-internal",
     name: "Treel Smart Tyre Sensor · 4-Wheeler Internal Kit",
     tagline: "Precision internal TPMS with solar cockpit display & smartphone Bluetooth sync.",
-    description: "Military-grade internal tyre pressure and temperature monitoring sensors engineered for Indian road conditions. Alerts you instantly to slow punctures, high temperatures, and pressure drops before blowouts occur.",
+    description: "Internal tyre pressure and temperature monitoring sensors engineered for Indian road conditions. Alerts you instantly to slow punctures, high temperatures, and pressure drops before blowouts occur.",
     category: "Personal TPMS",
     status: "active",
     base_price_inr: 4499,

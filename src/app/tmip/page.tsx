@@ -13,6 +13,8 @@ import {
   CheckCircle2,
   Gauge,
   Thermometer,
+  Workflow,
+  Cloud,
 } from "lucide-react";
 import { TwinInteractive } from "./twin-interactive";
 
@@ -372,53 +374,99 @@ export default function TmipPage() {
               ENTERPRISE TELEMATICS &amp; ERP INTEGRATIONS
             </div>
             <h2 className="font-space-grotesk text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#F1F5F9] tracking-[-0.02em]">
-              Connects natively into your existing fleet stack.
+              Connects into your existing fleet stack.
             </h2>
             <p className="font-ibm-plex text-sm sm:text-base text-[#94A3B8] leading-[1.6]">
               TMIP ingests real-time CAN bus telemetry and exports enriched tyre, fuel, and trip intelligence directly into enterprise ERPs, TMS platforms, and government-mandated tracking systems.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
               {
                 protocol: "CAN Bus J1939",
                 category: "Vehicle Telematics",
-                desc: "Direct ECU and gateway integration for engine RPM, speed, brake events, and fuel rate telemetry.",
+                desc: "Integrates with vehicle ECUs and telematics gateways to process real-time vehicle data.",
+                points: [
+                  "Engine RPM and vehicle speed",
+                  "Brake and driving events",
+                  "Fuel rate and engine telemetry",
+                ],
+                footer: "Integration capability",
+                Icon: CheckCircle2,
+                highlight: true,
               },
               {
-                protocol: "SAP & Oracle ERP",
+                protocol: "Leading ERP Platforms",
                 category: "Enterprise Systems",
-                desc: "Automated work orders, scrap tyre accounting, inventory management, and CPKM audit trails.",
+                desc: "Connects fleet operations and tyre intelligence with enterprise resource planning workflows.",
+                points: [
+                  "Automated maintenance work orders",
+                  "Tyre inventory and scrap management",
+                  "Operational cost and CPKM reporting",
+                ],
+                footer: "Enterprise integration",
+                Icon: Workflow,
+                highlight: false,
               },
               {
                 protocol: "AIS-140 FMS",
                 category: "Regulatory Compliance",
-                desc: "Certified panic button, GPS, and SOS tracking feed for national highway compliance.",
+                desc: "Supports integration with vehicle tracking and fleet monitoring systems aligned with AIS-140 requirements.",
+                points: [
+                  "GPS-based vehicle tracking",
+                  "Panic and SOS event data",
+                  "Fleet monitoring and tracking feeds",
+                ],
+                footer: "Compliance integration",
+                Icon: ShieldCheck,
+                highlight: false,
               },
               {
-                protocol: "Cloud & Data Lakes",
-                category: "AWS / Azure / GCP",
-                desc: "Direct Parquet or Kafka streams ingest into your proprietary data warehouse.",
+                protocol: "Cloud & Data Platforms",
+                category: "Cloud & Data Infrastructure",
+                desc: "Enables fleet telemetry and analytics data exchange with cloud-based storage and data processing environments.",
+                points: [
+                  "Structured telemetry data exports",
+                  "Parquet-based data exchange",
+                  "Kafka-based data streaming",
+                ],
+                footer: "Cloud integration capability",
+                Icon: Cloud,
+                highlight: false,
               },
             ].map((integ) => (
               <div
                 key={integ.protocol}
-                className="p-5 rounded-lg bg-[#080E1E] border border-blue-900/30 hover:border-[#3B82F6]/50 transition-all flex flex-col justify-between space-y-3 group"
+                className="p-5 sm:p-6 rounded-lg bg-[#080E1E] border border-blue-900/30 hover:border-[#3B82F6]/50 transition-all flex flex-col justify-between gap-5 group"
               >
-                <div className="space-y-1.5">
-                  <div className="font-jetbrains text-[10px] uppercase tracking-wider text-[#3B82F6] font-semibold">
+                <div className="space-y-2.5">
+                  <div className="font-jetbrains text-[10px] sm:text-[11px] uppercase tracking-wider text-[#3B82F6] font-semibold">
                     {integ.category}
                   </div>
-                  <h3 className="font-space-grotesk font-semibold text-base text-[#F1F5F9] group-hover:text-[#3B82F6] transition-colors">
+                  <h3 className="font-space-grotesk font-semibold text-base sm:text-lg text-[#F1F5F9] group-hover:text-[#3B82F6] transition-colors">
                     {integ.protocol}
                   </h3>
-                  <p className="font-ibm-plex text-xs text-[#94A3B8] leading-relaxed">
+                  <p className="font-ibm-plex text-sm text-[#94A3B8] leading-relaxed">
                     {integ.desc}
                   </p>
+                  <ul className="space-y-1.5 pt-1">
+                    {integ.points.map((point) => (
+                      <li key={point} className="font-ibm-plex text-xs sm:text-[13px] text-[#94A3B8]">
+                        • {point}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <div className="pt-2 border-t border-slate-800/80 flex items-center gap-1.5 font-jetbrains text-[11px] text-emerald-400">
-                  <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" /> Ready to deploy
+                <div
+                  className={`pt-4 border-t border-slate-800/80 flex items-center gap-2 font-jetbrains text-[11px] sm:text-xs font-semibold ${
+                    integ.highlight ? "text-emerald-400" : "text-[#CBD5E1]"
+                  }`}
+                >
+                  <integ.Icon
+                    className={`w-3.5 h-3.5 flex-shrink-0 ${integ.highlight ? "" : "text-[#3B82F6]"}`}
+                  />{" "}
+                  {integ.footer}
                 </div>
               </div>
             ))}
@@ -479,7 +527,7 @@ export default function TmipPage() {
             </h2>
             <p className="font-ibm-plex text-base sm:text-lg text-[#94A3B8] leading-[1.6]">
               A 30-minute demo with a Treel solutions engineer. If
-              the payback math does not work for you, we do not sell into it.
+              the payback math does not work for you.
             </p>
             <div className="pt-2">
               <Link

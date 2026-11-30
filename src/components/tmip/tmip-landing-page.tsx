@@ -1193,7 +1193,7 @@ export function TmipLandingPage() {
 
                 <p className="consent">
                   By submitting, you agree to receive product updates and demo
-                  coordination from Treel. Privacy protected under ISO 27001.
+                  coordination from Treel. Your details are kept private.
                 </p>
               </form>
             </div>
@@ -1308,8 +1308,6 @@ export function TmipLandingPage() {
           <p>Built by Treel</p>
           <ul>
             <li>ARAI certified</li>
-            <li>ISO 9001:2015</li>
-            <li>Patents in India, US &amp; EU</li>
             <li>Made in India</li>
           </ul>
         </div>
@@ -2447,8 +2445,7 @@ export function TmipLandingPage() {
               <summary>Who is behind TMIP?</summary>
               <p>
                 TMIP is built by Treel Mobility Solutions.
-                Treel is ARAI and ISO 9001:2015 certified, holds patents in
-                India, the US and the EU, and has 70,000+ vehicles under active management.
+                Treel is ARAI certified and has 70,000+ vehicles under active management.
               </p>
             </details>
           </div>
@@ -2657,7 +2654,7 @@ export function TmipLandingPage() {
               </button>
 
               <p className="consent">
-                By submitting, you agree to receive product updates and demo coordination from Treel. Privacy protected under ISO 27001.
+                By submitting, you agree to receive product updates and demo coordination from Treel. Your details are kept private.
               </p>
             </form>
           </div>

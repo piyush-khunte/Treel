@@ -78,7 +78,7 @@ export default function AboutPage() {
               We are building a category.
             </h1>
             <p className="text-[#94A3B8] text-lg sm:text-xl leading-relaxed font-inter max-w-3xl">
-              Treel is the mobility intelligence company. What began in 2018 as a tyre pressure sensor is now the Vehicle Digital Twin architecture that operates across India&apos;s largest connected commercial vehicle dataset.
+              Treel is the mobility intelligence company. What began in 2018 as a tyre pressure sensor is now the Vehicle Digital Twin architecture that operates across one of the largest connected commercial vehicle datasets in India.
             </p>
           </div>
         </div>

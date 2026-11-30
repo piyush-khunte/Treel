@@ -319,7 +319,7 @@ export function InsightsClientView({ initialArticles }: InsightsClientViewProps 
                 Mobility intelligence in your inbox.
               </h2>
               <p className="text-sm sm:text-base text-[#94A3B8] max-w-xl mx-auto leading-relaxed">
-                A monthly note on what we&apos;re seeing across India&apos;s largest connected commercial vehicle dataset. No spam. Unsubscribe anytime.
+                A monthly note on what we&apos;re seeing across one of the largest connected commercial vehicle datasets in India. No spam. Unsubscribe anytime.
               </p>
             </div>
 

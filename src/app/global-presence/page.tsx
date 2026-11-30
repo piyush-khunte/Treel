@@ -118,7 +118,7 @@ export default function GlobalPresencePage() {
                   Automotive &amp; Data Compliance Standards
                 </h3>
                 <p className="text-sm text-[#94A3B8] leading-relaxed">
-                  Engineered in strict conformity with <strong className="text-white font-medium">IATF 16949</strong> (automotive quality standard), <strong className="text-white font-medium">GDPR</strong> data privacy, <strong className="text-white font-medium">ISO 27001</strong> information security, <strong className="text-white font-medium">FCC</strong> and <strong className="text-white font-medium">CE</strong> radio/EMC certifications, alongside ECE R141 and <strong className="text-white font-medium">IP65 / IP67</strong> environmental sealing specifications.
+                  Built on <strong className="text-white font-medium">ARAI</strong> certified sensors with <strong className="text-white font-medium">IP65 / IP67</strong> environmental sealing and <strong className="text-white font-medium">GDPR</strong>-aligned data privacy. International certifications for export markets are in progress.
                 </p>
               </div>
 

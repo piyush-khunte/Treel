@@ -9,14 +9,14 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Security  ·  TMIP",
-  description: "TMIP enterprise security: ISO 27001 certifications, infrastructure and cloud data protection, application security, and incident response governance.",
+  description: "TMIP enterprise security: certifications in progress, infrastructure and cloud data protection, application security, and incident response governance.",
   alternates: {
     canonical: "https://treel.in/tmip/security",
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
     title: "Security  ·  TMIP",
-    description: "TMIP enterprise security: ISO 27001 certifications, infrastructure and cloud data protection, application security, and incident response governance.",
+    description: "TMIP enterprise security: certifications in progress, infrastructure and cloud data protection, application security, and incident response governance.",
     url: "https://treel.in/tmip/security",
   },
 };
@@ -362,7 +362,7 @@ export default function TmipSecurityPage() {
                 Full vendor assessment package
               </h2>
               <p className="text-base text-[#94A3B8] leading-relaxed font-ibm-plex max-w-2xl">
-                Enterprise buyers evaluating TMIP often need to complete vendor security assessments. We provide a full security documentation package including SOC 2 reports, penetration test summaries, network diagrams, data flow diagrams, and business continuity documentation to prospects under NDA.
+                Enterprise buyers evaluating TMIP often need to complete vendor security assessments. We provide a full security documentation package including penetration test summaries, network diagrams, data flow diagrams, and business continuity documentation to prospects under NDA.
               </p>
             </div>
 
