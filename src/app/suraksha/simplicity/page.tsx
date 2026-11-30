@@ -74,7 +74,7 @@ export default function SurakshaSimplicityPage() {
                   Item 1: Smartphone app
                 </div>
                 <p className="text-sm text-[#451A03] leading-relaxed">
-                  The in-cab display is completely standalone. No smartphone is required—making it effortless for every driver.
+                  The in-cab display is completely standalone. No smartphone is required, making it effortless for every driver.
                 </p>
               </div>
 
@@ -251,7 +251,7 @@ export default function SurakshaSimplicityPage() {
                   Is there really no mobile app to download?
                 </div>
                 <p className="text-sm text-[#78350F] leading-relaxed">
-                  Yes, none at all. The in-cab display is completely standalone—everything you need is clearly visible right on your dashboard.
+                  Yes, none at all. The in-cab display is completely standalone, everything you need is clearly visible right on your dashboard.
                 </p>
               </div>
 

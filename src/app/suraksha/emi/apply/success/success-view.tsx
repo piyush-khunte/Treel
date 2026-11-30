@@ -264,7 +264,7 @@ export function SurakshaEmiSuccessView() {
                   1
                 </span>
                 <p className="text-[#451A03] text-base sm:text-lg leading-relaxed font-rubik pt-0.5">
-                  <strong>Confirmation SMS &amp; WhatsApp update</strong> — Sent to your registered mobile number shortly with your reference ID.
+                  <strong>Confirmation SMS &amp; WhatsApp update</strong>: Sent to your registered mobile number shortly with your reference ID.
                 </p>
               </div>
 
@@ -282,7 +282,7 @@ export function SurakshaEmiSuccessView() {
                   3
                 </span>
                 <p className="text-[#451A03] text-base sm:text-lg leading-relaxed font-rubik pt-0.5">
-                  <strong>Approval decision &amp; agreement</strong> — You will receive an SMS update regarding approval along with loan agreement details.
+                  <strong>Approval decision &amp; agreement</strong>: You will receive an SMS update regarding approval along with loan agreement details.
                 </p>
               </div>
 
@@ -291,7 +291,7 @@ export function SurakshaEmiSuccessView() {
                   4
                 </span>
                 <p className="text-[#451A03] text-base sm:text-lg leading-relaxed font-rubik pt-0.5">
-                  <strong>Kit collection</strong> — Upon approval, collect your kit from your nearest Truck Wheels centre or coordinate delivery via WhatsApp.
+                  <strong>Kit collection</strong>: Upon approval, collect your kit from your nearest Truck Wheels centre or coordinate delivery via WhatsApp.
                 </p>
               </div>
 
@@ -300,7 +300,7 @@ export function SurakshaEmiSuccessView() {
                   5
                 </span>
                 <p className="text-[#451A03] text-base sm:text-lg leading-relaxed font-rubik pt-0.5">
-                  <strong>15-Minute installation</strong> — Visit any authorized partner centre or certified installer for quick fitment.
+                  <strong>15-Minute installation</strong>: Visit any authorized partner centre or certified installer for quick fitment.
                 </p>
               </div>
             </div>

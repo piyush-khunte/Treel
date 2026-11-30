@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!event || event.publicationStatus === "Draft") {
     return {
-      title: "Event Not Found — Events",
+      title: "Event Not Found: Events",
       description: "The requested event could not be found.",
     };
   }

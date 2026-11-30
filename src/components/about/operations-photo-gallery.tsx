@@ -99,7 +99,7 @@ export function OperationsPhotoGallery() {
               Inside our manufacturing &amp; field premises.
             </h2>
             <p className="text-[#94A3B8] text-sm sm:text-base leading-relaxed font-inter">
-              A look at where Treel hardware is built, qualified, and deployed — cleanroom SMT production, environmental endurance testing, and on-the-job telemetry deployments across commercial fleet yards.
+              A look at where Treel hardware is built, qualified, and deployed, cleanroom SMT production, environmental endurance testing, and on-the-job telemetry deployments across commercial fleet yards.
             </p>
           </div>
 

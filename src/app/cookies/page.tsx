@@ -247,19 +247,19 @@ export default function CookiesPage() {
                 <li className="p-4 rounded-lg bg-white/[0.03] border border-white/[0.08] flex items-start gap-3">
                   <span className="text-[#D5573B] mt-1 font-bold">•</span>
                   <div className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
-                    <strong className="text-[#FAF7F2]">Through our cookie consent banner</strong> — click the &quot;Configure&quot; button when it appears, or use the &quot;Cookie preferences&quot; link in the footer
+                    <strong className="text-[#FAF7F2]">Through our cookie consent banner</strong>: click the &quot;Configure&quot; button when it appears, or use the &quot;Cookie preferences&quot; link in the footer
                   </div>
                 </li>
                 <li className="p-4 rounded-lg bg-white/[0.03] border border-white/[0.08] flex items-start gap-3">
                   <span className="text-[#D5573B] mt-1 font-bold">•</span>
                   <div className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
-                    <strong className="text-[#FAF7F2]">Through your browser settings</strong> — most browsers allow you to block or delete cookies; instructions vary by browser
+                    <strong className="text-[#FAF7F2]">Through your browser settings</strong>: most browsers allow you to block or delete cookies; instructions vary by browser
                   </div>
                 </li>
                 <li className="p-4 rounded-lg bg-white/[0.03] border border-white/[0.08] flex items-start gap-3">
                   <span className="text-[#D5573B] mt-1 font-bold">•</span>
                   <div className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
-                    <strong className="text-[#FAF7F2]">Through platform-specific opt-outs</strong> — Google Analytics opt-out browser add-on; Google&apos;s My Ad Center (ad personalisation settings)
+                    <strong className="text-[#FAF7F2]">Through platform-specific opt-outs</strong>: Google Analytics opt-out browser add-on; Google&apos;s My Ad Center (ad personalisation settings)
                   </div>
                 </li>
               </ul>

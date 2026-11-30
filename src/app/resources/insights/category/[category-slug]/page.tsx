@@ -31,7 +31,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { "category-slug": categorySlug } = await params;
   const categoryName = await resolveCategoryName(categorySlug);
-  const title = `${categoryName} Articles — Insights`;
+  const title = `${categoryName} Articles: Insights`;
   const description = `${categoryName} articles and analysis from Treel: field-tested perspectives on fleet telemetry, tyre intelligence and Vehicle Digital Twins.`;
   const url = `${SITE_URL}/resources/insights/category/${categorySlug}`;
 

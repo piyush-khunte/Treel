@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Shopping Cart — Personal TPMS",
+  title: "Shopping Cart: Personal TPMS",
   description:
     "Review your selected Treel TPMS sensors, car kits, and accessories before proceeding to secure checkout.",
   alternates: {

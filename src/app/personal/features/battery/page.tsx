@@ -90,7 +90,7 @@ export default function PersonalFeaturesBatteryPage() {
                 The number you actually want to know.
               </h2>
               <p className="text-[#4B5563] text-base sm:text-lg leading-relaxed">
-                A tyre sensor that runs out of battery mid-drive is worse than no tyre sensor at all — because you have stopped monitoring, but you have also stopped paying attention. Personal TPMS is engineered for two-year battery life so you can pay attention every day for two years, with a clear warning window before replacement.
+                A tyre sensor that runs out of battery mid-drive is worse than no tyre sensor at all, because you have stopped monitoring, but you have also stopped paying attention. Personal TPMS is engineered for two-year battery life so you can pay attention every day for two years, with a clear warning window before replacement.
               </p>
             </div>
 

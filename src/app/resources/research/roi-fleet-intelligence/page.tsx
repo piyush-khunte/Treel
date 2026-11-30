@@ -14,14 +14,14 @@ import { notFound } from "next/navigation";
 import { WhitepaperGatedForm } from "./whitepaper-form";
 
 export const metadata: Metadata = {
-  title: "The Fleet ROI and Fuel Savings Paper — Research",
+  title: "The Fleet ROI and Fuel Savings Paper: Research",
   description: "Financial and operational analysis of mobility intelligence and real-time tyre telemetry across commercial vehicle fleets in India. 24-page whitepaper.",
   alternates: {
     canonical: "https://treel.in/resources/research/roi-fleet-intelligence",
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "The Fleet ROI and Fuel Savings Paper — Research",
+    title: "The Fleet ROI and Fuel Savings Paper: Research",
     description: "Financial and operational analysis of mobility intelligence and real-time tyre telemetry across commercial vehicle fleets in India. 24-page whitepaper.",
     url: "https://treel.in/resources/research/roi-fleet-intelligence",
   },

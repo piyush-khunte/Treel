@@ -274,7 +274,7 @@ export default function RegionalIndiaMap() {
                       onMouseLeave={() => setHoveredClusterId(null)}
                       tabIndex={-1}
                     >
-                      <title>{`${st.name} — ${cluster.name} Cluster (${cluster.languages})`}</title>
+                      <title>{`${st.name}: ${cluster.name} Cluster (${cluster.languages})`}</title>
                     </path>
                   );
                 })}

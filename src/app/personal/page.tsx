@@ -13,7 +13,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Personal TPMS — Bluetooth Tyre Pressure Monitoring",
+  title: "Personal TPMS: Bluetooth Tyre Pressure Monitoring",
   description:
     "Real-time tyre pressure on your phone. Alerts before a puncture. ±0.5 PSI accuracy, 2-year battery, 10-minute setup. Two sensors for two-wheelers, four or five for cars.",
   alternates: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Personal TPMS — Bluetooth Tyre Pressure Monitoring",
+    title: "Personal TPMS: Bluetooth Tyre Pressure Monitoring",
     description:
       "Real-time tyre pressure on your phone. Alerts before a puncture. ±0.5 PSI accuracy, 2-year battery, 10-minute setup. Two sensors for two-wheelers, four or five for cars.",
     url: "https://treel.in/personal",

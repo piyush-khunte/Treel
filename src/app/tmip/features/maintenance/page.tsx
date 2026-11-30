@@ -206,7 +206,7 @@ export default function TmipFeaturesMaintenancePage() {
             </div>
 
             <p className="text-[#94A3B8] text-base sm:text-lg leading-relaxed font-ibm-plex">
-              Every Vehicle Digital Twin carries years of state history. Component wear follows patterns — patterns that vary by vehicle class, load, route, climate, and driver. TMIP&apos;s machine learning models study those patterns across 70,000+ vehicles under active management and apply the learning back to each individual Twin.
+              Every Vehicle Digital Twin carries years of state history. Component wear follows patterns, patterns that vary by vehicle class, load, route, climate, and driver. TMIP&apos;s machine learning models study those patterns across 70,000+ vehicles under active management and apply the learning back to each individual Twin.
             </p>
 
             <div className="p-5 sm:p-6 rounded-[4px] bg-[#080E1E] border border-blue-500/20 space-y-3">
@@ -215,7 +215,7 @@ export default function TmipFeaturesMaintenancePage() {
                 <span>Thresholds vs Predictions</span>
               </div>
               <p className="text-[#F1F5F9] text-base sm:text-[17px] leading-relaxed font-ibm-plex">
-                Predictions are not thresholds. A tyre reaching 4mm tread depth is a threshold. A tyre with a specific wear signature, on a specific route, at a specific load, at a specific ambient temperature, expected to reach service threshold in 14 days ± 3 days at 85% confidence — that is a prediction.
+                Predictions are not thresholds. A tyre reaching 4mm tread depth is a threshold. A tyre with a specific wear signature, on a specific route, at a specific load, at a specific ambient temperature, expected to reach service threshold in 14 days ± 3 days at 85% confidence, that is a prediction.
               </p>
             </div>
           </div>

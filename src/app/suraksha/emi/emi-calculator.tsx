@@ -76,7 +76,7 @@ export function SurakshaEmiCalculator() {
             >
               {CONFIGURATIONS.map((config, idx) => (
                 <option key={config.label} value={idx}>
-                  {config.label} — {config.desc}
+                  {config.label}, {config.desc}
                 </option>
               ))}
             </select>

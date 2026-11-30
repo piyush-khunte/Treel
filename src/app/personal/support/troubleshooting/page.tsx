@@ -18,7 +18,7 @@ export default function PersonalSupportTroubleshootingPage() {
       cause: "The sensor may not be waking from low-power mode, or Bluetooth connection is intermittent.",
       steps: [
         "Confirm the sensor is properly installed on the valve stem (finger-tight).",
-        "Drive the car forward and backward for 30 seconds — motion wakes the sensor.",
+        "Drive the car forward and backward for 30 seconds, motion wakes the sensor.",
         "In the app, tap \"Retry pairing\" for the specific position.",
         "Ensure your phone's Bluetooth is on and Bluetooth permission is granted to the app.",
         "If still failing, remove the sensor, inspect for damage, and reinstall."

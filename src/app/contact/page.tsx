@@ -14,13 +14,13 @@ import Link from "next/link";
 import { CorporateContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Get in Touch",
+  title: "Contact Us: Get in Touch",
   description: "Contact Treel Mobility Solutions. Enterprise sales, media inquiries, partnerships, general questions. Toll-free 1800 833 0233 or email hello@treel.in.",
   alternates: {
     canonical: "https://treel.in/contact",
   },
   openGraph: {
-    title: "Contact Us — Get in Touch",
+    title: "Contact Us: Get in Touch",
     description: "Contact Treel Mobility Solutions. Enterprise sales, media inquiries, partnerships, general questions. Toll-free 1800 833 0233 or email hello@treel.in.",
     url: "https://treel.in/contact",
     images: DEFAULT_OG_IMAGES,
@@ -55,7 +55,7 @@ export default function ContactPage() {
               Get in touch.
             </h1>
             <p className="text-[#94A3B8] text-lg sm:text-xl leading-relaxed font-inter max-w-3xl">
-              Whether you&apos;re evaluating TMIP for your fleet, planning coverage of Treel, exploring a partnership, or just want to reach us — start here.
+              Whether you&apos;re evaluating TMIP for your fleet, planning coverage of Treel, exploring a partnership, or just want to reach us, start here.
             </p>
           </div>
         </div>

@@ -90,7 +90,7 @@ export default async function TmipWhitepapersSlugPage({ params }: { params: Prom
                   <span className="text-xs font-jetbrains text-[#94A3B8]">28 Pages</span>
                 </div>
                 <h2 className="font-space-grotesk text-xl font-bold text-[#F1F5F9] group-hover:text-[#3B82F6] transition-colors">
-                  The Fleet ROI Paper — How TMIP customers reach payback in 9 to 12 months
+                  The Fleet ROI Paper, How TMIP customers reach payback in 9 to 12 months
                 </h2>
                 <p className="text-sm text-[#94A3B8] font-ibm-plex leading-relaxed">
                   The economics of mobility intelligence deployment across 200+ enterprise fleets. Payback drivers and
@@ -115,7 +115,7 @@ export default async function TmipWhitepapersSlugPage({ params }: { params: Prom
                   <span className="text-xs font-jetbrains text-[#94A3B8]">24 Pages</span>
                 </div>
                 <h2 className="font-space-grotesk text-xl font-bold text-[#F1F5F9] group-hover:text-[#3B82F6] transition-colors">
-                  The Vehicle Digital Twin — Architecture and Applications
+                  The Vehicle Digital Twin, Architecture and Applications
                 </h2>
                 <p className="text-sm text-[#94A3B8] font-ibm-plex leading-relaxed">
                   The technical paper behind TMIP&apos;s Vehicle Digital Twin architecture: data model, state layers, and

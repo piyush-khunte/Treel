@@ -39,7 +39,7 @@ const videoTestimonials: TestimonialVideo[] = [
     region: "North",
     truck: "14-wheeler",
     storyType: "Safety stories",
-    quote: "Highway drive from Pune to Mumbai, mujhe slow leak warning aayi front-right tyre par. Warning aate hi maine dhaba pe truck roki aur check kiya — slow nail puncture tha. Agar Suraksha nahi hota, toh ghat section mein front tyre blowout ho sakta tha.",
+    quote: "Highway drive from Pune to Mumbai, mujhe slow leak warning aayi front-right tyre par. Warning aate hi maine dhaba pe truck roki aur check kiya, slow nail puncture tha. Agar Suraksha nahi hota, toh ghat section mein front tyre blowout ho sakta tha.",
     watchTime: "2:40 min",
     isSample: false,
     accent: "#DC2626"
@@ -561,7 +561,7 @@ export default function SurakshaTestimonialsPage() {
                   Driver Testimonial · {activeModalVideo.truck}
                 </span>
                 <h3 className="font-anton text-2xl uppercase tracking-normal text-white">
-                  {activeModalVideo.driver} &mdash; {activeModalVideo.route}
+                  {activeModalVideo.driver}, {activeModalVideo.route}
                 </h3>
               </div>
               <button

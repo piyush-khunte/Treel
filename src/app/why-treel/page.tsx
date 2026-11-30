@@ -5,14 +5,14 @@ import { ArrowRight, Database, Award, ShieldCheck, Cpu, TrendingUp, DollarSign, 
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 
 export const metadata: Metadata = {
-  title: "Why Choose Us — The Mobility Intelligence Choice",
+  title: "Why Choose Us: The Mobility Intelligence Choice",
   description: "Six reasons fleet operators, drivers, and consumers choose Treel: data scale, category authority, industrial backing, proof, and financial rigour.",
   alternates: {
     canonical: "https://treel.in/why-treel",
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Why Choose Us — The Mobility Intelligence Choice",
+    title: "Why Choose Us: The Mobility Intelligence Choice",
     description: "Six reasons fleet operators, drivers, and consumers choose Treel: data scale, category authority, industrial backing, proof, and financial rigour.",
     url: "https://treel.in/why-treel",
   },

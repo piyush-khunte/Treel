@@ -14,14 +14,14 @@ import Link from "next/link";
 import { CareersInteractiveRoster } from "./careers-client";
 
 export const metadata: Metadata = {
-  title: "Careers — Build Mobility Intelligence",
+  title: "Careers: Build Mobility Intelligence",
   description: "Explore open engineering, product, and growth roles at Treel Mobility Solutions in Pune. Help build mobility intelligence for Indian roads.",
   alternates: {
     canonical: "https://treel.in/careers",
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Careers — Build Mobility Intelligence",
+    title: "Careers: Build Mobility Intelligence",
     description: "Explore open engineering, product, and growth roles at Treel Mobility Solutions in Pune. Help build mobility intelligence for Indian roads.",
     url: "https://treel.in/careers",
   },
@@ -36,7 +36,7 @@ export default async function CareersPage() {
     {
       title: "Craft",
       icon: Compass,
-      body: "We build for the long horizon. The sensor, the platform, the dashboard, the docs — every surface is engineered, not slapped together. Ship things you would put your name on."
+      body: "We build for the long horizon. The sensor, the platform, the dashboard, the docs, every surface is engineered, not slapped together. Ship things you would put your name on."
     },
     {
       title: "Ownership",

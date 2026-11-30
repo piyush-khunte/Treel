@@ -1202,7 +1202,7 @@ export function TmipLandingPage() {
       </section>
 
       {/* =========================================================================
-          SECTION 5: HERO SCREEN BAND — APPROVED IMAGE SLIDER
+          SECTION 5: HERO SCREEN BAND, APPROVED IMAGE SLIDER
           ========================================================================= */}
       <section aria-label="TMIP dashboard gallery" className="screen-band">
         <div className="wrap">

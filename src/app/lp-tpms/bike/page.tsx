@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: DEFAULT_OG_IMAGES,
     type: "website",
-    title: "Smart TPMS for Bikes & Two-Wheelers — Tyre Sensors",
+    title: "Smart TPMS for Bikes & Two-Wheelers: Tyre Sensors",
     description:
       "Treel TPMS for bikes and scooters: live tyre pressure and temperature on your phone, early leak alerts and a 3-year sensor warranty. ARAI certified.",
     url: "https://treel.in/lp-tpms/bike",

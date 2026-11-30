@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Payment Pending — Personal TPMS",
+  title: "Payment Pending: Personal TPMS",
   description: "Payment status for your Treel Personal TPMS order.",
   robots: {
     index: false,

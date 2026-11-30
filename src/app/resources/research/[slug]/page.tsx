@@ -110,7 +110,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description = clampDescription(rawDescription);
   // Alias slugs (e.g. case-study-1000-truck) intentionally canonicalise to the primary paper URL.
   const canonicalSlug = dbPaper?.slug || PAPERS[slug]?.slug || slug;
-  const pageTitle = title.length <= 45 ? `${title} — Research` : clampTitle(title);
+  const pageTitle = title.length <= 45 ? `${title} | Research` : clampTitle(title);
 
   return {
     title: pageTitle,
@@ -120,7 +120,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     openGraph: {
       images: DEFAULT_OG_IMAGES,
-      title: `${title} — Research`,
+      title: `${title} | Research`,
       description,
       url: `https://treel.in/resources/research/${canonicalSlug}`,
     },

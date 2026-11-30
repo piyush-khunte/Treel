@@ -107,7 +107,7 @@ export default function SurakshaSafetyPage() {
                 </div>
                 <div className="space-y-2 text-sm text-[#78350F]">
                   <div><strong className="text-[#451A03]">What:</strong> Tyre temperature rises abnormally (overloading, prolonged high-speed driving, internal damage, brake dragging)</div>
-                  <div><strong className="text-[#451A03]">Warning window:</strong> Immediate — as temperature rises, display shows warning</div>
+                  <div><strong className="text-[#451A03]">Warning window:</strong> Immediate, as temperature rises, display shows warning</div>
                   <div><strong className="text-[#451A03]">Display shows:</strong> Orange or red temperature indicator, high-temp beep</div>
                 </div>
               </div>
@@ -120,7 +120,7 @@ export default function SurakshaSafetyPage() {
                 <div className="space-y-2 text-sm text-[#78350F]">
                   <div><strong className="text-[#451A03]">What:</strong> Sudden pressure drop (large puncture, valve failure, sidewall cut)</div>
                   <div><strong className="text-[#451A03]">Warning window:</strong> Seconds to minutes before complete tyre failure</div>
-                  <div><strong className="text-[#451A03]">Display shows:</strong> Red flashing alert, continuous alarm — pull over immediately</div>
+                  <div><strong className="text-[#451A03]">Display shows:</strong> Red flashing alert, continuous alarm, pull over immediately</div>
                 </div>
               </div>
             </div>
@@ -155,7 +155,7 @@ export default function SurakshaSafetyPage() {
               <div className="p-6 rounded-lg bg-[#FEF3C7] border-2 border-[#DC2626]/20 shadow-sm space-y-2">
                 <div className="font-anton text-4xl text-[#DC2626]">10%+</div>
                 <p className="text-sm text-[#451A03] font-medium leading-relaxed">
-                  of highway crashes on expressways involve tyre failures — where high speeds make blowouts far deadlier (Source: MoRTH)
+                  of highway crashes on expressways involve tyre failures, where high speeds make blowouts far deadlier (Source: MoRTH)
                 </p>
               </div>
 
@@ -190,7 +190,7 @@ export default function SurakshaSafetyPage() {
             </h2>
 
             <p className="text-[#451A03] text-lg sm:text-xl leading-relaxed font-medium">
-              Every truck driver has family waiting at home—spouses, children, and parents. The true measure of every highway journey is returning home safely. That is the core mission of Suraksha: ensuring you get home safely every time.
+              Every truck driver has family waiting at home, spouses, children, and parents. The true measure of every highway journey is returning home safely. That is the core mission of Suraksha: ensuring you get home safely every time.
             </p>
 
             <p className="text-[#78350F] text-base leading-relaxed">

@@ -225,7 +225,7 @@ export function SurakshaCallbackSuccessView() {
                   1
                 </span>
                 <p className="text-[#451A03] text-base sm:text-lg leading-relaxed font-rubik pt-0.5">
-                  <strong>Confirmation SMS aayega</strong> — abhi thodi der mein aap ke number pe
+                  <strong>Confirmation SMS aayega</strong>: abhi thodi der mein aap ke number pe
                 </p>
               </div>
 
@@ -234,7 +234,7 @@ export function SurakshaCallbackSuccessView() {
                   2
                 </span>
                 <p className="text-[#451A03] text-base sm:text-lg leading-relaxed font-rubik pt-0.5">
-                  <strong>Callback in preferred time slot</strong> — humari team preferred time pe call karegi
+                  <strong>Callback in preferred time slot</strong>: humari team preferred time pe call karegi
                 </p>
               </div>
 
@@ -243,7 +243,7 @@ export function SurakshaCallbackSuccessView() {
                   3
                 </span>
                 <p className="text-[#451A03] text-base sm:text-lg leading-relaxed font-rubik pt-0.5">
-                  <strong>Language preference honor</strong> — aap ki preferred language mein hi baat hogi
+                  <strong>Language preference honor</strong>: aap ki preferred language mein hi baat hogi
                 </p>
               </div>
 
@@ -252,7 +252,7 @@ export function SurakshaCallbackSuccessView() {
                   4
                 </span>
                 <p className="text-[#451A03] text-base sm:text-lg leading-relaxed font-rubik pt-0.5">
-                  <strong>Full assistance</strong> — jo topic select kiya, us par complete information milegi
+                  <strong>Full assistance</strong>: jo topic select kiya, us par complete information milegi
                 </p>
               </div>
             </div>

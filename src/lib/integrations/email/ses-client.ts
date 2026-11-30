@@ -175,7 +175,7 @@ export async function sendContactLeadEmail(
       <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 20px;">
         <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
           <div style="background: #111827; padding: 20px; color: #ffffff;">
-            <h2 style="margin: 0; font-size: 20px;">Treel Mobility Solutions — New Inquiry</h2>
+            <h2 style="margin: 0; font-size: 20px;">Treel Mobility Solutions, New Inquiry</h2>
           </div>
           <div style="padding: 24px;">
             <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
@@ -396,7 +396,7 @@ export async function sendOrderConfirmationEmail(
 
   return sendEmail({
     to: data.customerEmail,
-    subject: `Order Confirmation #${data.orderId} — Treel`,
+    subject: `Order Confirmation #${data.orderId} | Treel`,
     html,
     text,
   });
@@ -629,7 +629,7 @@ export async function sendPaymentReceiptEmail(
 
   return sendEmail({
     to: data.customerEmail,
-    subject: `Payment Receipt for Order #${data.orderId} — Treel`,
+    subject: `Payment Receipt for Order #${data.orderId} | Treel`,
     html,
     text: `Payment Receipt:\nAmount: ${data.currency} ${data.amount / 100}\nPayment ID: ${data.paymentId}\nOrder ID: ${data.orderId}\nStatus: ${data.status}`,
   });

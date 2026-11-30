@@ -290,7 +290,7 @@ export default function TermsPage() {
                   <li>Loss of telemetry data or corruption of electronic records caused by external telecom carrier outages.</li>
                 </ul>
                 <p className="pt-2">
-                  Treel&apos;s aggregate liability for all claims arising out of or relating to your use of our products, website, or services—whether in contract, tort (including negligence), or otherwise—shall not exceed the total amount actually paid by you to Treel for the specific product or service giving rise to the claim in the twelve (12) months preceding the incident.
+                  Treel&apos;s aggregate liability for all claims arising out of or relating to your use of our products, website, or services, whether in contract, tort (including negligence), or otherwise, shall not exceed the total amount actually paid by you to Treel for the specific product or service giving rise to the claim in the twelve (12) months preceding the incident.
                 </p>
                 <p>
                   Nothing in these Terms limits or excludes liability that cannot be legally limited under Indian law, including liability for death or personal injury resulting from proven gross negligence, or willful misconduct.

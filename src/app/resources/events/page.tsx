@@ -13,14 +13,14 @@ import { EventSubscribeForm } from "./event-subscribe-form";
 import { getPublishedEvents } from "@/lib/content/events-storage";
 
 export const metadata: Metadata = {
-  title: "Events & Summits — Conferences & Industry Expos",
+  title: "Events & Summits: Conferences & Industry Expos",
   description: "Upcoming conferences, webinars, product demos, and industry meetups. If we're in your city, come by.",
   alternates: {
     canonical: "https://treel.in/resources/events",
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Events & Summits — Conferences & Industry Expos",
+    title: "Events & Summits: Conferences & Industry Expos",
     description: "Upcoming conferences, webinars, product demos, and industry meetups. If we're in your city, come by.",
     url: "https://treel.in/resources/events",
   },

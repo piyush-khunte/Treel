@@ -279,7 +279,7 @@ export async function persistOrderToSupabase(params: {
 
       if (payError && !isDuplicateKeyError(payError)) {
         // The order itself is saved; flag loudly so the payment row can be reconciled.
-        console.error('[CRITICAL] Supabase payment insert error — order saved without payment row:', {
+        console.error('[CRITICAL] Supabase payment insert error, order saved without payment row:', {
           orderRef,
           payment_id: paymentInfo.payment_id,
           error: payError,

@@ -81,7 +81,7 @@ export default function TmipSolutionsOemFleetPage() {
             </h1>
 
             <p className="text-[#94A3B8] text-lg sm:text-xl leading-relaxed max-w-3xl font-ibm-plex">
-              For commercial vehicle OEMs — TMIP integrates at the point of vehicle delivery.
+              For commercial vehicle OEMs, TMIP integrates at the point of vehicle delivery.
               Fleet buyers receive mobility intelligence as part of the vehicle, co-branded, ready to run.
             </p>
           </div>

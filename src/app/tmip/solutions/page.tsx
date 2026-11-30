@@ -138,7 +138,7 @@ export default function TmipSolutionsPage() {
             <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed font-ibm-plex">
               Regardless of industry, TMIP customers see the same fundamentals: reduced cost per kilometre, extended
               component life, fewer unscheduled downtime events, and better data for capital allocation. The industry
-              tuning is in the alert thresholds, the maintenance patterns, and the integrations — not in the platform
+              tuning is in the alert thresholds, the maintenance patterns, and the integrations, not in the platform
               architecture.
             </p>
           </div>

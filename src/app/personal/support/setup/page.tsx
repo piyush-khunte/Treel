@@ -34,7 +34,7 @@ export default function PersonalSupportSetupPage() {
       num: "01",
       icon: Smartphone,
       title: "Download the app",
-      body: "Install the Personal TPMS app from the App Store or Google Play. Open the app and create your profile (name and email — used only for warranty).",
+      body: "Install the Personal TPMS app from the App Store or Google Play. Open the app and create your profile (name and email, used only for warranty).",
       detail: "iOS 15+ / Android 10+"
     },
     {

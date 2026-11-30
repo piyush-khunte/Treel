@@ -18,14 +18,14 @@ const KNOWN_SECTIONS: Record<string, SectionConfig> = {
   "tmip-europe": {
     title: "TMIP Europe",
     subtitle: "Enterprise Fleet Telematics for European Corridors",
-    teaser: "TMIP for European fleet operators — featuring UNECE R141 compliance, pan-European multi-IMSI cellular roaming, and localized telemetry cloud endpoints.",
+    teaser: "TMIP for European fleet operators, featuring UNECE R141 compliance, pan-European multi-IMSI cellular roaming, and localized telemetry cloud endpoints.",
     timeline: "Targeted Launch: Q3 2026",
     badge: "Enterprise Pipeline",
   },
   "personal-tpms-international": {
     title: "Personal TPMS International",
     subtitle: "Global Consumer Hardware Distribution",
-    teaser: "Personal TPMS direct shipping outside India — certified across regional automotive RF bands (433.92 MHz and BLE) with multi-currency localized fulfillment.",
+    teaser: "Personal TPMS direct shipping outside India, certified across regional automotive RF bands (433.92 MHz and BLE) with multi-currency localized fulfillment.",
     timeline: "Targeted Launch: 2027",
     badge: "Consumer Hardware",
   },
@@ -63,7 +63,7 @@ export async function generateMetadata({
   const title = config ? config.title : formatSectionTitle(section);
 
   return {
-    title: `${title} — Coming Soon`,
+    title: `${title} | Coming Soon`,
     description: config
       ? config.teaser
       : `${title} is currently under development on the Treel roadmap. Subscribe for release updates.`,
@@ -72,7 +72,7 @@ export async function generateMetadata({
     },
     openGraph: {
       images: DEFAULT_OG_IMAGES,
-      title: `${title} — Coming Soon`,
+      title: `${title} | Coming Soon`,
       description: config
         ? config.teaser
         : `${title} is currently under development on the Treel roadmap. Subscribe for release updates.`,

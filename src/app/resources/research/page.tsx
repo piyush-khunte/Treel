@@ -73,7 +73,7 @@ export default async function ResearchPage() {
               Suggest a research topic.
             </h2>
             <p className="text-[#94A3B8] text-base sm:text-lg leading-relaxed font-inter">
-              If there&apos;s a topic you&apos;d want us to research — a fleet operation question, a category analysis, a market study — let us know. Our research topics are driven by what operators actually need to know.
+              If there&apos;s a topic you&apos;d want us to research, a fleet operation question, a category analysis, a market study, let us know. Our research topics are driven by what operators actually need to know.
             </p>
             <div className="pt-2">
               <Link

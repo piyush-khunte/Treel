@@ -5,14 +5,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Products — TMIP, Suraksha & Personal TPMS",
+  title: "Products: TMIP, Suraksha & Personal TPMS",
   description: "Three products from Treel: TMIP for enterprise fleets, Suraksha for truck owner-drivers, Personal TPMS for consumers. One architecture, three audiences.",
   alternates: {
     canonical: "https://treel.in/products",
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Products — TMIP, Suraksha & Personal TPMS",
+    title: "Products: TMIP, Suraksha & Personal TPMS",
     description: "Three products from Treel: TMIP for enterprise fleets, Suraksha for truck owner-drivers, Personal TPMS for consumers. One architecture, three audiences.",
     url: "https://treel.in/products",
   },

@@ -5,14 +5,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Founder's Note — The Origin of Vehicle Digital Twins",
+  title: "Founder's Note: The Origin of Vehicle Digital Twins",
   description: "Why Manish Ingale founded Treel: from watching highway tyre checks with a stick to operating Vehicle Digital Twins for 70,000+ vehicles under management.",
   alternates: {
     canonical: "https://treel.in/founder-note",
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Founder's Note — The Origin of Vehicle Digital Twins",
+    title: "Founder's Note: The Origin of Vehicle Digital Twins",
     description: "Why Manish Ingale founded Treel: from watching highway tyre checks with a stick to operating Vehicle Digital Twins for 70,000+ vehicles under management.",
     url: "https://treel.in/founder-note",
     type: "article",

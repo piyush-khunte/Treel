@@ -183,31 +183,31 @@ export default function PrivacyPage() {
                 <ul className="space-y-3 text-base">
                   <li className="flex items-start gap-3">
                     <span className="text-[#D5573B] font-bold mt-1">•</span>
-                    <span><strong className="text-[#FAF7F2]">To provide our products and services</strong> — fulfilling orders, delivering Vehicle Digital Twin functionality, generating alerts, running the ROI calculator, providing customer support.</span>
+                    <span><strong className="text-[#FAF7F2]">To provide our products and services</strong>: fulfilling orders, delivering Vehicle Digital Twin functionality, generating alerts, running the ROI calculator, providing customer support.</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-[#D5573B] font-bold mt-1">•</span>
-                    <span><strong className="text-[#FAF7F2]">To process transactions</strong> — payment processing, EMI applications, shipment coordination, warranty claims, refunds.</span>
+                    <span><strong className="text-[#FAF7F2]">To process transactions</strong>: payment processing, EMI applications, shipment coordination, warranty claims, refunds.</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-[#D5573B] font-bold mt-1">•</span>
-                    <span><strong className="text-[#FAF7F2]">To communicate with you</strong> — order confirmations, tracking updates, warranty notifications, support responses, service updates.</span>
+                    <span><strong className="text-[#FAF7F2]">To communicate with you</strong>: order confirmations, tracking updates, warranty notifications, support responses, service updates.</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-[#D5573B] font-bold mt-1">•</span>
-                    <span><strong className="text-[#FAF7F2]">To improve our products and services</strong> — analysing aggregated usage patterns, identifying product issues, training predictive models on operational data (within customer boundaries).</span>
+                    <span><strong className="text-[#FAF7F2]">To improve our products and services</strong>: analysing aggregated usage patterns, identifying product issues, training predictive models on operational data (within customer boundaries).</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-[#D5573B] font-bold mt-1">•</span>
-                    <span><strong className="text-[#FAF7F2]">To market our products</strong> — with your consent, sending you information about new features, whitepapers, events, and product updates.</span>
+                    <span><strong className="text-[#FAF7F2]">To market our products</strong>: with your consent, sending you information about new features, whitepapers, events, and product updates.</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-[#D5573B] font-bold mt-1">•</span>
-                    <span><strong className="text-[#FAF7F2]">To comply with legal obligations</strong> — statutory reporting, regulatory compliance, responding to lawful requests from government authorities.</span>
+                    <span><strong className="text-[#FAF7F2]">To comply with legal obligations</strong>: statutory reporting, regulatory compliance, responding to lawful requests from government authorities.</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-[#D5573B] font-bold mt-1">•</span>
-                    <span><strong className="text-[#FAF7F2]">To protect our rights and safety</strong> — preventing fraud, enforcing our terms of service, protecting our intellectual property.</span>
+                    <span><strong className="text-[#FAF7F2]">To protect our rights and safety</strong>: preventing fraud, enforcing our terms of service, protecting our intellectual property.</span>
                   </li>
                 </ul>
               </section>
@@ -292,23 +292,23 @@ export default function PrivacyPage() {
                 <ul className="space-y-2 text-base">
                   <li className="flex items-start gap-2.5">
                     <span className="text-[#D5573B] font-bold">•</span>
-                    <span><strong className="text-[#FAF7F2]">Transactional records</strong> (orders, invoices, warranty registrations) — 8 years, per statutory requirement</span>
+                    <span><strong className="text-[#FAF7F2]">Transactional records</strong> (orders, invoices, warranty registrations), 8 years, per statutory requirement</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-[#D5573B] font-bold">•</span>
-                    <span><strong className="text-[#FAF7F2]">Customer support records</strong> — 3 years from case closure</span>
+                    <span><strong className="text-[#FAF7F2]">Customer support records</strong>: 3 years from case closure</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-[#D5573B] font-bold">•</span>
-                    <span><strong className="text-[#FAF7F2]">Marketing preferences</strong> — until you unsubscribe or object</span>
+                    <span><strong className="text-[#FAF7F2]">Marketing preferences</strong>: until you unsubscribe or object</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-[#D5573B] font-bold">•</span>
-                    <span><strong className="text-[#FAF7F2]">Website analytics</strong> — 26 months (Google Analytics default; longer if required for legitimate business analysis)</span>
+                    <span><strong className="text-[#FAF7F2]">Website analytics</strong>: 26 months (Google Analytics default; longer if required for legitimate business analysis)</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-[#D5573B] font-bold">•</span>
-                    <span><strong className="text-[#FAF7F2]">Vehicle Digital Twin operational data</strong> — as long as the vehicle is under active Treel platform management, plus 12 months post-termination for statutory or dispute purposes</span>
+                    <span><strong className="text-[#FAF7F2]">Vehicle Digital Twin operational data</strong>: as long as the vehicle is under active Treel platform management, plus 12 months post-termination for statutory or dispute purposes</span>
                   </li>
                 </ul>
                 <p className="text-sm pt-2">

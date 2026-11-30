@@ -93,7 +93,7 @@ export default function SurakshaTestimonialsSlugPage() {
             <div className="space-y-4">
               <div className="bg-[#FFFBEB] border-2 border-[#451A03]/15 rounded-lg p-6 shadow-sm space-y-2">
                 <p className="text-[#451A03] text-base sm:text-lg leading-relaxed font-rubik font-bold">Sub-section 1 · Driver background</p>
-                <p className="text-[#78350F] text-base leading-relaxed font-rubik">[Driver's story — how many years driving, truck type, typical routes, family. 150-300 words.]</p>
+                <p className="text-[#78350F] text-base leading-relaxed font-rubik">[Driver's story, how many years driving, truck type, typical routes, family. 150-300 words.]</p>
               </div>
               <div className="bg-[#FFFBEB] border-2 border-[#451A03]/15 rounded-lg p-6 shadow-sm space-y-2">
                 <p className="text-[#451A03] text-base sm:text-lg leading-relaxed font-rubik font-bold">Sub-section 2 · The moment</p>

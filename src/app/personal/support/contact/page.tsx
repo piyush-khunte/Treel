@@ -17,7 +17,7 @@ export default function PersonalSupportContactPage() {
   const [orderNumber, setOrderNumber] = useState("");
   const [category, setCategory] = useState("Setup / installation");
   const [description, setDescription] = useState("");
-  const [priority, setPriority] = useState("Standard — 2 business days");
+  const [priority, setPriority] = useState("Standard, 2 business days");
   const [consent, setConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -274,8 +274,8 @@ export default function PersonalSupportContactPage() {
                     onChange={(e) => setPriority(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl border border-black/[0.12] text-sm font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white"
                   >
-                    <option value="Not urgent — reply when you can">Not urgent — reply when you can</option>
-                    <option value="Standard — 2 business days">Standard — 2 business days</option>
+                    <option value="Not urgent, reply when you can">Not urgent, reply when you can</option>
+                    <option value="Standard, 2 business days">Standard, 2 business days</option>
                   </select>
                 </div>
 

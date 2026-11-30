@@ -168,7 +168,7 @@ export default function TmipPlatformVehicleDigitalTwinPage() {
             </h1>
 
             <p className="font-ibm-plex text-lg sm:text-xl leading-[1.55] text-[#94A3B8] max-w-3xl">
-              The Vehicle Digital Twin is TMIP&apos;s architectural core. It turns each vehicle in your fleet into a live software model — one that responds to state changes in real time and answers business questions in structured queries.
+              The Vehicle Digital Twin is TMIP&apos;s architectural core. It turns each vehicle in your fleet into a live software model, one that responds to state changes in real time and answers business questions in structured queries.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">

@@ -57,7 +57,7 @@ export default function TmipInsightsPage() {
             </div>
 
             <h1 className="font-space-grotesk text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F1F5F9] leading-[1.12]">
-              The Fleet ROI Paper — How TMIP customers reach payback in 9 to 12 months
+              The Fleet ROI Paper, How TMIP customers reach payback in 9 to 12 months
             </h1>
 
             <p className="text-base sm:text-xl text-[#94A3B8] leading-relaxed font-ibm-plex max-w-3xl">

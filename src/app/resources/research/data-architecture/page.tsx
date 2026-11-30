@@ -14,14 +14,14 @@ import { notFound } from "next/navigation";
 import { DataArchWhitepaperGatedForm } from "./whitepaper-form";
 
 export const metadata: Metadata = {
-  title: "Data Architecture & Telemetry Ingestion — Research",
+  title: "Data Architecture & Telemetry Ingestion: Research",
   description: "Technical whitepaper on Treel's distributed IoT data architecture, sub-second telemetry ingestion, dual-state persistence, and Vehicle Digital Twin engine.",
   alternates: {
     canonical: "https://treel.in/resources/research/data-architecture",
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Data Architecture & Telemetry Ingestion — Research",
+    title: "Data Architecture & Telemetry Ingestion: Research",
     description: "Technical whitepaper on Treel's distributed IoT data architecture, sub-second telemetry ingestion, dual-state persistence, and Vehicle Digital Twin engine.",
     url: "https://treel.in/resources/research/data-architecture",
   },

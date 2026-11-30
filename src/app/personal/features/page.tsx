@@ -188,7 +188,7 @@ export default function PersonalFeaturesPage() {
               What makes Personal TPMS different.
             </h2>
             <p className="text-[#4B5563] text-base sm:text-lg leading-relaxed font-medium">
-              We built Personal TPMS on the same sensor family, cloud infrastructure, and engineering team that powers TMIP — Treel&apos;s enterprise fleet intelligence platform. When you buy Personal TPMS, you are getting consumer packaging on enterprise-grade technology.
+              We built Personal TPMS on the same sensor family, cloud infrastructure, and engineering team that powers TMIP, Treel&apos;s enterprise fleet intelligence platform. When you buy Personal TPMS, you are getting consumer packaging on enterprise-grade technology.
             </p>
           </div>
 

@@ -464,7 +464,7 @@ export default function SurakshaCheckoutPage() {
 
                   <div className="sm:col-span-2 space-y-1.5">
                     <label className="text-xs font-bold uppercase text-[#78350F]">
-                      Email Address (Optional — for digital GST tax invoice &amp; warranty card)
+                      Email Address (Optional, for digital GST tax invoice &amp; warranty card)
                     </label>
                     <input
                       type="email"

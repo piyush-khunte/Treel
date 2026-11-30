@@ -47,14 +47,14 @@ export async function generateMetadata({
   const canonicalUrl = `https://treel.in/authors/${canonicalAuthorSlug(profile)}`;
 
   return {
-    title: `${profile.name} — Author Profile`,
+    title: `${profile.name} | Author Profile`,
     description,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
       images: DEFAULT_OG_IMAGES,
-      title: `${profile.name} — Author Profile`,
+      title: `${profile.name} | Author Profile`,
       description,
       url: canonicalUrl,
       type: "profile",

@@ -35,7 +35,7 @@ export const SEED_INSIGHTS: TreelInsightArticle[] = [
         {
           heading: "The Limits of Raw Telemetry",
           paragraphs: [
-            "For the past decade, commercial fleet telematics has operated under a single premise: ingest as many raw GPS coordinates and CAN bus metrics as possible and display them on a map. But for an enterprise running 500 multi-axle trailers across national freight corridors, a stream of isolated temperature and pressure numbers is not actionable intelligence—it is noise.",
+            "For the past decade, commercial fleet telematics has operated under a single premise: ingest as many raw GPS coordinates and CAN bus metrics as possible and display them on a map. But for an enterprise running 500 multi-axle trailers across national freight corridors, a stream of isolated temperature and pressure numbers is not actionable intelligence, it is noise.",
             "When a tyre heats up on Highway 48 during peak summer haulage, the critical operational question is not simply 'what is the current temperature?' The question is: 'Given this tyre's pressure decay history, current axle load, ambient road heat, and remaining tread depth, what is the probability of structural carcass failure before the vehicle reaches its destination depot?'"
           ]
         },
@@ -51,14 +51,14 @@ export const SEED_INSIGHTS: TreelInsightArticle[] = [
         {
           heading: "From Reactive Downtime to Financial Predictability",
           paragraphs: [
-            "When vehicle digital twins operate across an entire fleet, the financial dynamics of maintenance undergo a fundamental shift. Unplanned roadside tyre failures—which historically account for the single largest cause of unplanned commercial vehicle downtime—are virtually eliminated.",
+            "When vehicle digital twins operate across an entire fleet, the financial dynamics of maintenance undergo a fundamental shift. Unplanned roadside tyre failures, which historically account for the single largest cause of unplanned commercial vehicle downtime, are virtually eliminated.",
             "Fuel efficiency gains between 0.5% and 1% are realized purely by maintaining optimal rolling resistance, while tyre carcass life is extended by 15% to 20%. By turning the physical state of every wheel into a deterministic digital asset, mobility intelligence delivers hard, measurable capital return."
           ]
         }
       ],
       pullQuote: {
         quote: "The vehicle is the fundamental unit of economic intelligence in road logistics, not the individual component or the GPS coordinate.",
-        attribution: "— Manish Ingale, Founder"
+        attribution: "- Manish Ingale, Founder"
       }
     },
     relatedSlugs: [
@@ -101,7 +101,7 @@ export const SEED_INSIGHTS: TreelInsightArticle[] = [
       ],
       pullQuote: {
         quote: "Tyre pressure is not a maintenance checklist item; it is an active thermodynamic variable directly controlling fleet fuel burn.",
-        attribution: "— Pradnya Choudhari, Hardware Lead"
+        attribution: "- Pradnya Choudhari, Hardware Lead"
       }
     },
     relatedSlugs: [
@@ -144,7 +144,7 @@ export const SEED_INSIGHTS: TreelInsightArticle[] = [
       ],
       pullQuote: {
         quote: "An IoT architecture is only as good as its offline resilience. In commercial transport, local autonomy is paramount.",
-        attribution: "— Nithin, Engineering Manager"
+        attribution: "- Nithin, Engineering Manager"
       }
     },
     relatedSlugs: [
@@ -187,7 +187,7 @@ export const SEED_INSIGHTS: TreelInsightArticle[] = [
       ],
       pullQuote: {
         quote: "Suraksha is built on a simple conviction: the single-truck driver deserves the same predictive safety tools as a 1,000-vehicle fleet.",
-        attribution: "— Atharv, Product Management"
+        attribution: "- Atharv, Product Management"
       }
     },
     relatedSlugs: [
@@ -230,7 +230,7 @@ export const SEED_INSIGHTS: TreelInsightArticle[] = [
       ],
       pullQuote: {
         quote: "When tyre data turns into predictive lifecycle models, fleet maintenance transforms from an unpredictable cost center to a high-ROI capital efficiency driver.",
-        attribution: "— Imran Khan, CFO"
+        attribution: "- Imran Khan, CFO"
       }
     },
     relatedSlugs: [
@@ -273,7 +273,7 @@ export const SEED_INSIGHTS: TreelInsightArticle[] = [
       ],
       pullQuote: {
         quote: "We did not set out to build a telematics company. We set out to make commercial vehicles intelligent, self-aware, and safe.",
-        attribution: "— Manish Ingale, Founder"
+        attribution: "- Manish Ingale, Founder"
       }
     },
     relatedSlugs: [

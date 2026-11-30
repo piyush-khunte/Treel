@@ -72,7 +72,7 @@ export default async function RoiFleetIntelligencePage() {
             </div>
 
             <h1 className="font-space-grotesk text-3xl sm:text-5xl font-bold tracking-tight text-[#F1F5F9] leading-[1.15]">
-              The Fleet ROI Paper — How TMIP customers reach payback in 9 to 12 months
+              The Fleet ROI Paper, How TMIP customers reach payback in 9 to 12 months
             </h1>
 
             <p className="text-sm font-jetbrains text-[#94A3B8]">
@@ -225,7 +225,7 @@ export default async function RoiFleetIntelligencePage() {
                   ARCHITECTURE
                 </span>
                 <h3 className="font-space-grotesk text-lg font-bold text-[#F1F5F9]">
-                  The Vehicle Digital Twin — Architecture &amp; Applications
+                  The Vehicle Digital Twin, Architecture &amp; Applications
                 </h3>
                 <p className="text-xs text-[#94A3B8] font-ibm-plex leading-relaxed">
                   The technical paper behind TMIP&apos;s Vehicle Digital Twin architecture: data model, state layers,

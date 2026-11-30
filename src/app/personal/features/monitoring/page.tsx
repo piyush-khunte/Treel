@@ -95,7 +95,7 @@ export default function PersonalFeaturesMonitoringPage() {
               Continuous visibility. Not just alerts.
             </h1>
             <p className="text-[#4B5563] text-lg sm:text-xl leading-relaxed font-manrope font-medium max-w-3xl">
-              Personal TPMS updates every tyre reading every three seconds when you're driving. You see what your tyres are doing in real time — not just when something is wrong.
+              Personal TPMS updates every tyre reading every three seconds when you're driving. You see what your tyres are doing in real time, not just when something is wrong.
             </p>
           </div>
         </div>

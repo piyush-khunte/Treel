@@ -187,11 +187,11 @@ export default function PersonalSupportWarrantyPage() {
             fullName: claimEmail.split("@")[0] || "Warranty Claimant",
             email: claimEmail.trim(),
             orderNumber: claimOrderId.trim(),
-            category: `Warranty Claim — ${claimIssueType}`,
+            category: `Warranty Claim, ${claimIssueType}`,
             subject: `[Warranty Claim: ${claimId}] ${claimIssueType} (${claimResolution})`,
             message: `${claimDesc.trim()}\n\nResolution requested: ${claimResolution}\nClaim ID: ${claimId}`,
             description: claimDesc.trim(),
-            priority: "High — Warranty Claim",
+            priority: "High, Warranty Claim",
             consent: true,
             lead_source: "Personal Support",
             campaign_type: "personal_warranty_claim",
@@ -278,25 +278,25 @@ export default function PersonalSupportWarrantyPage() {
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5" />
                   <div>
-                    <strong>Sensor manufacturing defects</strong> — Full replacement of affected sensor(s).
+                    <strong>Sensor manufacturing defects</strong>: Full replacement of affected sensor(s).
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5" />
                   <div>
-                    <strong>App connectivity issues</strong> — Free updates and priority support to resolve.
+                    <strong>App connectivity issues</strong>: Free updates and priority support to resolve.
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5" />
                   <div>
-                    <strong>Sensor housing integrity</strong> — Full replacement if IP67 seal fails under normal driving conditions.
+                    <strong>Sensor housing integrity</strong>: Full replacement if IP67 seal fails under normal driving conditions.
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5" />
                   <div>
-                    <strong>Coverage duration</strong> — 12 months from the date of purchase.
+                    <strong>Coverage duration</strong>: 12 months from the date of purchase.
                   </div>
                 </li>
               </ul>

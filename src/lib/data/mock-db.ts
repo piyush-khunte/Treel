@@ -37,10 +37,10 @@ export const PRODUCTS_CATALOGUE: ProductVariant[] = [
     features: [
       "Sub-second 0.1 PSI accuracy MEMS sensors",
       "Bluetooth 5.0 BLE instant smartphone sync",
-      "Internal rim mounting — 100% theft-proof & weatherproof",
+      "Internal rim mounting, 100% theft-proof & weatherproof",
       "Instant audio-visual alarm on rapid pressure drop or high heat",
       "Treel Care iOS & Android app connectivity",
-      "Pre-calibrated in factory — ready to pair in 10 minutes"
+      "Pre-calibrated in factory, ready to pair in 10 minutes"
     ],
     specs: {
       "Pressure Range": "0 - 99 PSI (0 - 6.8 Bar)",
@@ -112,7 +112,7 @@ export const PRODUCTS_CATALOGUE: ProductVariant[] = [
     stock: 890,
     image: "/images/product-2w.png",
     features: [
-      "Direct screw-on external valve cap fitment — no tyre opening needed",
+      "Direct screw-on external valve cap fitment, no tyre opening needed",
       "Includes hex anti-theft locking nuts and micro-wrench",
       "Treel Care app phone handlebar display mode with voice alerts",
       "IP67 water & monsoon mud immersion proof",
@@ -220,7 +220,7 @@ export interface HighwayCentre {
 export const HIGHWAY_CENTRES: HighwayCentre[] = [
   {
     id: "ctr-01",
-    name: "Truck Wheels — Sanjay Gandhi Transport Nagar",
+    name: "Truck Wheels, Sanjay Gandhi Transport Nagar",
     city: "New Delhi",
     state: "Delhi NCR",
     highway: "NH-44 (GT Road)",
@@ -234,7 +234,7 @@ export const HIGHWAY_CENTRES: HighwayCentre[] = [
   },
   {
     id: "ctr-02",
-    name: "Treel Highway Express Care — Kalamboli Transport Hub",
+    name: "Treel Highway Express Care, Kalamboli Transport Hub",
     city: "Navi Mumbai",
     state: "Maharashtra",
     highway: "NH-48 (Mumbai-Pune Expressway Start)",
@@ -248,7 +248,7 @@ export const HIGHWAY_CENTRES: HighwayCentre[] = [
   },
   {
     id: "ctr-03",
-    name: "JK Retread & Safety Hub — Chakan Industrial Area",
+    name: "JK Retread & Safety Hub, Chakan Industrial Area",
     city: "Pune",
     state: "Maharashtra",
     highway: "NH-60 (Pune-Nashik Corridor)",
@@ -262,7 +262,7 @@ export const HIGHWAY_CENTRES: HighwayCentre[] = [
   },
   {
     id: "ctr-04",
-    name: "National Highway Safety Point — Nelamangala Toll Plaza",
+    name: "National Highway Safety Point, Nelamangala Toll Plaza",
     city: "Bengaluru",
     state: "Karnataka",
     highway: "NH-48 (Bengaluru-Tumkur Road)",
@@ -290,7 +290,7 @@ export const HIGHWAY_CENTRES: HighwayCentre[] = [
   },
   {
     id: "ctr-06",
-    name: "Autobahn Fleet Care — Dankuni Interchange",
+    name: "Autobahn Fleet Care, Dankuni Interchange",
     city: "Kolkata",
     state: "West Bengal",
     highway: "NH-19 (Delhi-Kolkata Corridor)",
@@ -304,7 +304,7 @@ export const HIGHWAY_CENTRES: HighwayCentre[] = [
   },
   {
     id: "ctr-07",
-    name: "Truck Wheels & Safety — Transport Nagar Jaipur",
+    name: "Truck Wheels & Safety, Transport Nagar Jaipur",
     city: "Jaipur",
     state: "Rajasthan",
     highway: "NH-21 / NH-48",
@@ -318,7 +318,7 @@ export const HIGHWAY_CENTRES: HighwayCentre[] = [
   },
   {
     id: "ctr-08",
-    name: "Shree Ganesh Truck Hub — Aslali Ring Road",
+    name: "Shree Ganesh Truck Hub, Aslali Ring Road",
     city: "Ahmedabad",
     state: "Gujarat",
     highway: "NH-48 (Ahmedabad-Surat Expressway)",

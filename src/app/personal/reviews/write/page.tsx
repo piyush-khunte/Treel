@@ -17,11 +17,11 @@ import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 
 const RATING_LABELS: Record<number, string> = {
-  1: "Poor — Did not meet expectations",
-  2: "Fair — Below expectations",
-  3: "Average — Acceptable",
-  4: "Good — Liked it",
-  5: "Great — Loved it! Life-saving safety",
+  1: "Poor, Did not meet expectations",
+  2: "Fair, Below expectations",
+  3: "Average, Acceptable",
+  4: "Good, Liked it",
+  5: "Great, Loved it! Life-saving safety",
 };
 
 const USER_NAME_KEY = "treel_review_user_name_v1";
@@ -331,7 +331,7 @@ export default function WriteReviewPage() {
                   How was the item?
                 </h1>
                 <p className="text-sm text-gray-700 leading-snug">
-                  Treel Personal TPMS — Smart Tyre Pressure &amp; Temperature Monitoring System (Car Kit - 4 BLE Sensors, Real-time Bluetooth App Alerts)
+                  Treel Personal TPMS, Smart Tyre Pressure &amp; Temperature Monitoring System (Car Kit - 4 BLE Sensors, Real-time Bluetooth App Alerts)
                 </p>
               </div>
             </div>

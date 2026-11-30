@@ -71,7 +71,7 @@ const fallbackArticlesData: Article[] = [
   // Safety
   {
     id: "safety-monsoon",
-    title: "Monsoon Truck Safety — Essential Tips for Highway Drivers",
+    title: "Monsoon Truck Safety: Essential Tips for Highway Drivers",
     category: "Safety",
     excerpt: "Wet road surfaces increase braking distance by up to 40%. Checking tread depth and tyre pressure is critical.",
     author: "Safety Operations",
@@ -82,7 +82,7 @@ const fallbackArticlesData: Article[] = [
   },
   {
     id: "safety-highway-rules",
-    title: "Highway Driving — 7 Essential Safety Rules That Save Lives",
+    title: "Highway Driving: 7 Essential Safety Rules That Save Lives",
     category: "Safety",
     excerpt: "Proven fatigue-management guidelines, night driving precautions, and roadside emergency protocols for long-haul routes.",
     author: "Driver Welfare Cell",
@@ -93,7 +93,7 @@ const fallbackArticlesData: Article[] = [
   },
   {
     id: "safety-front-blowout",
-    title: "How to Prevent Front Tyre Blowouts — A Highway Survival Guide",
+    title: "How to Prevent Front Tyre Blowouts: A Highway Survival Guide",
     category: "Safety",
     excerpt: "Step-by-step steering control and emergency deceleration techniques if a front tyre loses pressure at highway speed.",
     author: "Accident Prevention Unit",
@@ -106,7 +106,7 @@ const fallbackArticlesData: Article[] = [
   // Business & GST
   {
     id: "business-gst-basics",
-    title: "GST Basics for Owner-Drivers — 2026 Guide",
+    title: "GST Basics for Owner-Drivers: 2026 Guide",
     category: "Business & GST",
     excerpt: "Reverse Charge Mechanism (RCM), e-way bill compliance, and GTA rules simplified for single-truck operators.",
     author: "Transport Legal Advisor",
@@ -117,7 +117,7 @@ const fallbackArticlesData: Article[] = [
   },
   {
     id: "business-truck-insurance",
-    title: "Commercial Truck Insurance — What Is Covered and What Isn't",
+    title: "Commercial Truck Insurance: What Is Covered and What Isn't",
     category: "Business & GST",
     excerpt: "Third-party vs comprehensive insurance, tyre damage riders, and how to file accident claims without delays.",
     author: "Insurance Guidance Desk",
@@ -128,7 +128,7 @@ const fallbackArticlesData: Article[] = [
   },
   {
     id: "business-fastag-toll",
-    title: "FASTag and Toll Management — A Complete Guide",
+    title: "FASTag and Toll Management: A Complete Guide",
     category: "Business & GST",
     excerpt: "Resolving blacklisted tag disputes, toll charge reconciliation, and monthly pass benefits on commercial freight routes.",
     author: "Highway Logistics Desk",
@@ -141,7 +141,7 @@ const fallbackArticlesData: Article[] = [
   // Route Planning
   {
     id: "route-truck-stops",
-    title: "Best Truck Stops Across India — Corridor Guide",
+    title: "Best Truck Stops Across India: Corridor Guide",
     category: "Route planning",
     excerpt: "Verified secure parking, hygienic dhabas, and clean rest facilities along NH44, NH48, and the Golden Quadrilateral.",
     author: "Corridor Survey Team",
@@ -152,7 +152,7 @@ const fallbackArticlesData: Article[] = [
   },
   {
     id: "route-trip-planning",
-    title: "Long-Haul Trip Planning — Driver Fatigue Management",
+    title: "Long-Haul Trip Planning: Driver Fatigue Management",
     category: "Route planning",
     excerpt: "A structured 3-step micro-rest schedule for 12-hour shifts to prevent highway hypnosis and sleep deprivation.",
     author: "Driver Health Cell",
@@ -165,7 +165,7 @@ const fallbackArticlesData: Article[] = [
   // Industry News & Maintenance
   {
     id: "industry-scrappage",
-    title: "New Vehicle Scrappage Policy — What It Means for Owner-Drivers",
+    title: "New Vehicle Scrappage Policy: What It Means for Owner-Drivers",
     category: "Industry news",
     excerpt: "15-year fitness test rules, renewal fees, and how green tax regulations affect commercial fleet economics.",
     author: "Policy Research Group",
@@ -187,7 +187,7 @@ const fallbackArticlesData: Article[] = [
   },
   {
     id: "maint-seasonal-calibration",
-    title: "Tyre Pressure in Summer Heat — Highway Maintenance Guide",
+    title: "Tyre Pressure in Summer Heat: Highway Maintenance Guide",
     category: "Maintenance",
     excerpt: "How hot tarmac temperatures above 60°C affect tyre pressure, and the golden rules of cold vs hot inflation.",
     author: "Tyre Technical Team",

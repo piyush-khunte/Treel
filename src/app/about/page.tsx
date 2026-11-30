@@ -13,14 +13,14 @@ import Link from "next/link";
 import { OperationsPhotoGallery } from "@/components/about/operations-photo-gallery";
 
 export const metadata: Metadata = {
-  title: "About Us — Building the Mobility Intelligence Category",
+  title: "About Us: Building the Mobility Intelligence Category",
   description: "India's mobility intelligence leader, founded in 2018 by Manish Ingale and backed by JK Tyre. Powering 70,000+ commercial vehicles across 200+ fleets.",
   alternates: {
     canonical: "https://treel.in/about",
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "About Us — Building the Mobility Intelligence Category",
+    title: "About Us: Building the Mobility Intelligence Category",
     description: "India's mobility intelligence leader, founded in 2018 by Manish Ingale and backed by JK Tyre. Powering 70,000+ commercial vehicles across 200+ fleets.",
     url: "https://treel.in/about",
   },
@@ -98,7 +98,7 @@ export default function AboutPage() {
               Treel was founded to resolve that lack of clarity. We started at the tyre because it is the vehicle&apos;s most talkative component, and because JK Tyre had spent five decades understanding what tyres try to tell you. The tyre was the entry point. The vehicle was always the destination.
             </p>
             <p className="text-[#FAF7F2] text-base sm:text-lg leading-relaxed font-inter font-medium">
-              Today, our core purpose is framed around 360-degree vehicle visibility and emotional safety. By transforming commercial vehicles into queryable intelligence surfaces, we replace operational fear and highway vulnerability with absolute certainty—giving drivers peace of mind in the cabin, fleet managers predictable control, and families the emotional reassurance of a safe return.
+              Today, our core purpose is framed around 360-degree vehicle visibility and emotional safety. By transforming commercial vehicles into queryable intelligence surfaces, we replace operational fear and highway vulnerability with absolute certainty, giving drivers peace of mind in the cabin, fleet managers predictable control, and families the emotional reassurance of a safe return.
             </p>
           </div>
         </div>

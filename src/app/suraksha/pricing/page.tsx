@@ -130,7 +130,7 @@ const includedList = [
 
 const notIncludedList = [
   "Installation labour at puncture shop (paid to installer directly)",
-  "GST (applicable at checkout — will be shown transparently)",
+  "GST (applicable at checkout, will be shown transparently)",
   "Delivery charges for home delivery (free at Truck Wheels centres)",
 ];
 

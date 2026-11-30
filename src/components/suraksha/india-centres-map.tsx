@@ -109,7 +109,7 @@ export default function IndiaCentresMap({
               NATIONWIDE FITMENT NETWORK
             </div>
             <h2 className="font-anton uppercase tracking-normal text-3xl sm:text-4xl text-[#451A03] leading-[1.1]">
-              India Network Map — <span className="text-[#DC2626]">{SURAKSHA_CENTRES.length} Listed Centres</span>
+              India Network Map, <span className="text-[#DC2626]">{SURAKSHA_CENTRES.length} Listed Centres</span>
             </h2>
             <p className="text-[#78350F] text-sm sm:text-base font-rubik font-medium mt-2 max-w-2xl">
               Map of India showing {SURAKSHA_CENTRES.length} listed JK Truck Wheels centres from our 600+ centre network, with calibrated GPS coordinates. Click any pin or cluster to view location specifications and contact details.
@@ -299,7 +299,7 @@ export default function IndiaCentresMap({
                   Record #{activeCentre.srNo} • Hub Code: {activeCentre.hubcode}
                 </div>
                 <h3 className="font-anton text-2xl sm:text-3xl text-[#451A03] uppercase tracking-normal leading-tight">
-                  JK Truck Wheels — {activeCentre.city}
+                  JK Truck Wheels, {activeCentre.city}
                 </h3>
                 <div className="flex items-center gap-2 mt-2 text-sm font-bold text-[#EA580C] uppercase tracking-wider">
                   <MapPin className="w-4 h-4 text-[#DC2626] shrink-0" />

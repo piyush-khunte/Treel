@@ -72,7 +72,7 @@ export default function SurakshaWhySurakshaPage() {
             </p>
 
             <p className="text-[#78350F] text-base leading-relaxed">
-              Suraksha is engineered around human safety, time saved on the road, and protecting driver livelihoods. By continuously streaming real-time tyre pressure and temperature directly to an in-cab display, Suraksha warns drivers the moment pressure anomalies or thermal stress appear — before they escalate into blowouts. You eliminate roadside downtime, prevent dangerous night repairs, and guarantee safe arrival home to your family.
+              Suraksha is engineered around human safety, time saved on the road, and protecting driver livelihoods. By continuously streaming real-time tyre pressure and temperature directly to an in-cab display, Suraksha warns drivers the moment pressure anomalies or thermal stress appear, before they escalate into blowouts. You eliminate roadside downtime, prevent dangerous night repairs, and guarantee safe arrival home to your family.
             </p>
 
             <div className="pt-2 border-t border-[#451A03]/10">
@@ -82,7 +82,7 @@ export default function SurakshaWhySurakshaPage() {
               <ul className="space-y-2.5 text-sm text-[#451A03]">
                 <li className="flex items-start gap-2">
                   <span className="text-[#DC2626] font-bold">•</span>
-                  <span><strong>~1.83–1.9 Lakh annual road fatalities in India:</strong> Official national transport data indicates that roughly 2% to 2.5% of all road accidents in India are directly tied to tyre failures, burst tyres, and catastrophic blowouts — rising to roughly 10% on high-speed highways and expressways. Source: MoRTH Annual Report.</span>
+                  <span><strong>~1.83–1.9 Lakh annual road fatalities in India:</strong> Official national transport data indicates that roughly 2% to 2.5% of all road accidents in India are directly tied to tyre failures, burst tyres, and catastrophic blowouts, rising to roughly 10% on high-speed highways and expressways. Source: MoRTH Annual Report.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#DC2626] font-bold">•</span>
@@ -90,7 +90,7 @@ export default function SurakshaWhySurakshaPage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#DC2626] font-bold">•</span>
-                  <span><strong>Early Warning:</strong> Many tyre failures begin with invisible thermal spikes or subtle pressure leaks detectable only through precision sensor telemetry — Suraksha alerts you as soon as these patterns appear.</span>
+                  <span><strong>Early Warning:</strong> Many tyre failures begin with invisible thermal spikes or subtle pressure leaks detectable only through precision sensor telemetry, Suraksha alerts you as soon as these patterns appear.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#DC2626] font-bold">•</span>
@@ -101,7 +101,7 @@ export default function SurakshaWhySurakshaPage() {
 
             <div className="pt-2">
               <p className="text-[#451A03] text-sm font-semibold">
-                The Suraksha promise: You receive early warning the moment your tyres show signs of pressure loss or thermal stress — before failure occurs.
+                The Suraksha promise: You receive early warning the moment your tyres show signs of pressure loss or thermal stress, before failure occurs.
               </p>
             </div>
 
@@ -224,23 +224,23 @@ export default function SurakshaWhySurakshaPage() {
               <ul className="space-y-2 text-sm text-[#451A03]">
                 <li className="flex items-start gap-2">
                   <span className="text-[#0891B2] font-bold">•</span>
-                  <span><strong>No app to download</strong> — the in-cabin display is fully standalone</span>
+                  <span><strong>No app to download</strong>: the in-cabin display is fully standalone</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#0891B2] font-bold">•</span>
-                  <span><strong>No WiFi or mobile data needed</strong> — sensors communicate directly via wireless RF</span>
+                  <span><strong>No WiFi or mobile data needed</strong>: sensors communicate directly via wireless RF</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#0891B2] font-bold">•</span>
-                  <span><strong>No mechanic needed</strong> — any roadside puncture shop can complete the fitment</span>
+                  <span><strong>No mechanic needed</strong>: any roadside puncture shop can complete the fitment</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#0891B2] font-bold">•</span>
-                  <span><strong>No tyre brand restrictions</strong> — works with any tyre brand</span>
+                  <span><strong>No tyre brand restrictions</strong>: works with any tyre brand</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#0891B2] font-bold">•</span>
-                  <span><strong>No monthly fees</strong> — one-time purchase with zero recurring cost</span>
+                  <span><strong>No monthly fees</strong>: one-time purchase with zero recurring cost</span>
                 </li>
               </ul>
             </div>

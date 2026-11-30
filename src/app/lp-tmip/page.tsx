@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { TmipLandingPage } from "@/components/tmip/tmip-landing-page";
 
 export const metadata: Metadata = {
-  title: "Predict Fleet Breakdowns Before They Happen — TMIP",
+  title: "Predict Fleet Breakdowns Before They Happen: TMIP",
   description:
     "Predict breakdowns before they stop your fleet. Real-time tyre intelligence, digital twins, and predictive maintenance. Book a 30-minute TMIP demo.",
   robots: {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Predict Fleet Breakdowns Before They Happen — TMIP",
+    title: "Predict Fleet Breakdowns Before They Happen: TMIP",
     description:
       "Predict breakdowns before they stop your fleet. Real-time tyre intelligence, vehicle digital twins, and predictive maintenance for commercial fleets.",
     url: "https://treel.in/lp-tmip",

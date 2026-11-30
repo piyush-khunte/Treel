@@ -117,7 +117,7 @@ export default async function SurakshaArticleDetailPage({
         <div className="bg-amber-500/25 border-b border-amber-600/30 text-amber-950 px-6 py-2.5 text-xs font-mono font-semibold flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
-            <span>Admin Preview Mode — This article is currently in Draft and not visible to the public.</span>
+            <span>Admin Preview Mode, This article is currently in Draft and not visible to the public.</span>
           </div>
           <span className="uppercase px-2 py-0.5 rounded bg-amber-500/30 text-amber-950 text-[10px] tracking-wider">
             Draft

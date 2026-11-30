@@ -15,7 +15,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Project Suraksha — Truck Tyre Safety & Savings Kit",
+  title: "Project Suraksha: Truck Tyre Safety & Savings Kit",
   description:
     "Suraksha safety kit for Indian trucks. Real-time in-cab tyre pressure display. 15-minute install at Truck Wheels. 9 to 12 months payback. By Treel.",
   alternates: {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Project Suraksha — Truck Tyre Safety & Savings Kit",
+    title: "Project Suraksha: Truck Tyre Safety & Savings Kit",
     description:
       "Suraksha safety kit for Indian trucks. Real-time in-cab tyre pressure display. 15-minute install at Truck Wheels. 9 to 12 months payback. By Treel.",
     url: "https://treel.in/suraksha",

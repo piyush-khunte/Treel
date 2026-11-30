@@ -24,7 +24,7 @@ const layers = [
     layer: "Layer 05",
     title: "Operator Interface",
     subtitle: "Enterprise console, driver display, consumer apps & enterprise interfaces",
-    description: "The dashboard, the consoles, the alerts, the reports, the mobile app — all draw from the same Digital Twin data. Enterprise customers access via TMIP. Owner-drivers access via the Suraksha in-cab display. Consumers access via the Personal TPMS mobile app.",
+    description: "The dashboard, the consoles, the alerts, the reports, the mobile app, all draw from the same Digital Twin data. Enterprise customers access via TMIP. Owner-drivers access via the Suraksha in-cab display. Consumers access via the Personal TPMS mobile app.",
     icon: LayoutDashboard,
     tags: ["TMIP Enterprise", "Suraksha In-Cab", "Personal TPMS App", "Enterprise Connectors"],
     highlight: "Single Source of Truth",

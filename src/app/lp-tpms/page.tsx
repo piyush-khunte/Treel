@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: DEFAULT_OG_IMAGES,
     type: "website",
-    title: "Smart TPMS for Cars & Bikes — Real-Time Tyre Monitoring",
+    title: "Smart TPMS for Cars & Bikes: Real-Time Tyre Monitoring",
     description:
       "Treel TPMS sensors for cars and bikes: real-time tyre pressure and temperature in the free TREEL CARE app. ARAI certified. Enquire for your vehicle.",
     url: "https://treel.in/lp-tpms",

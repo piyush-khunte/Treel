@@ -946,7 +946,7 @@ export default function TMIPROICalculatorPage() {
                   <td className="p-4 font-ibm-plex text-sm text-[#94A3B8]">Platform &amp; Hardware Amortization</td>
                   <td className="p-4 text-[#94A3B8]">None</td>
                   <td className="p-4 text-[#94A3B8]">{formatValue(annualPlatformFee, false)}/yr</td>
-                  <td className="p-4 text-[#94A3B8]">&mdash;</td>
+                  <td className="p-4 text-[#94A3B8]">, </td>
                 </tr>
                 <tr className="bg-[#050A17]/80 font-bold">
                   <td className="p-4 font-ibm-plex text-sm text-white">Net Annual Operating Profit Impact</td>

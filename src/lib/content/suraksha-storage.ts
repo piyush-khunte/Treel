@@ -54,14 +54,14 @@ export const SEED_SURAKSHA_ARTICLES: SurakshaArticle[] = [
     readTime: "6 min read",
     status: "Published",
     keyTakeaway: "Under-inflation flexes tyre rubber continuously, converting valuable diesel combustion directly into wasted road friction heat.",
-    content: `<h3>The Science of Rolling Resistance</h3><p>Every commercial radial tyre requires sufficient air pressure to maintain its designed structural profile. When a tyre is 10 PSI below placard recommendation, tyre deflection increases by over 12%. This continuous rubber flexing generates mechanical hysteresis—friction within the rubber compound that directly opposes vehicle forward motion.</p><h3>The Financial Impact on Single-Truck Operators</h3><p>For an owner-operator driving 12,000 kilometres per month with diesel at ₹90/litre, a 1.5% to 2% increase in fuel consumption translates to over ₹20,000 to ₹25,000 in preventable losses every single year. Maintaining optimal cold tyre pressure pays for your maintenance and insurance costs.</p><h3>Cold vs Hot Inflation Rules</h3><p>Never bleed air from hot tyres during highway stops. Air expansion during transit is normal and engineered into radial tyre pressure envelopes. If you bleed air while hot, once the tyre cools down at depot, it will operate severely under-inflated on your next leg.</p>`
+    content: `<h3>The Science of Rolling Resistance</h3><p>Every commercial radial tyre requires sufficient air pressure to maintain its designed structural profile. When a tyre is 10 PSI below placard recommendation, tyre deflection increases by over 12%. This continuous rubber flexing generates mechanical hysteresis, friction within the rubber compound that directly opposes vehicle forward motion.</p><h3>The Financial Impact on Single-Truck Operators</h3><p>For an owner-operator driving 12,000 kilometres per month with diesel at ₹90/litre, a 1.5% to 2% increase in fuel consumption translates to over ₹20,000 to ₹25,000 in preventable losses every single year. Maintaining optimal cold tyre pressure pays for your maintenance and insurance costs.</p><h3>Cold vs Hot Inflation Rules</h3><p>Never bleed air from hot tyres during highway stops. Air expansion during transit is normal and engineered into radial tyre pressure envelopes. If you bleed air while hot, once the tyre cools down at depot, it will operate severely under-inflated on your next leg.</p>`
   },
 
   // Safety
   {
     _id: "sur_4",
     slug: "safety-monsoon",
-    title: "Monsoon Truck Safety — Essential Tips for Highway Drivers",
+    title: "Monsoon Truck Safety: Essential Tips for Highway Drivers",
     category: "Safety",
     excerpt: "Wet road surfaces increase braking distance by up to 40%. Checking tread depth and tyre pressure is critical.",
     author: "Safety Operations",
@@ -74,7 +74,7 @@ export const SEED_SURAKSHA_ARTICLES: SurakshaArticle[] = [
   {
     _id: "sur_5",
     slug: "safety-highway-rules",
-    title: "Highway Driving — 7 Essential Safety Rules That Save Lives",
+    title: "Highway Driving: 7 Essential Safety Rules That Save Lives",
     category: "Safety",
     excerpt: "Proven fatigue-management guidelines, night driving precautions, and roadside emergency protocols for long-haul routes.",
     author: "Driver Welfare Cell",
@@ -87,7 +87,7 @@ export const SEED_SURAKSHA_ARTICLES: SurakshaArticle[] = [
   {
     _id: "sur_6",
     slug: "safety-front-blowout",
-    title: "How to Prevent Front Tyre Blowouts — A Highway Survival Guide",
+    title: "How to Prevent Front Tyre Blowouts: A Highway Survival Guide",
     category: "Safety",
     excerpt: "Step-by-step steering control and emergency deceleration techniques if a front tyre loses pressure at highway speed.",
     author: "Accident Prevention Unit",
@@ -103,7 +103,7 @@ export const SEED_SURAKSHA_ARTICLES: SurakshaArticle[] = [
   {
     _id: "sur_7",
     slug: "business-gst-basics",
-    title: "GST Basics for Owner-Drivers — 2026 Guide",
+    title: "GST Basics for Owner-Drivers: 2026 Guide",
     category: "Business & GST",
     excerpt: "Reverse Charge Mechanism (RCM), e-way bill compliance, and GTA rules simplified for single-truck operators.",
     author: "Transport Legal Advisor",
@@ -116,7 +116,7 @@ export const SEED_SURAKSHA_ARTICLES: SurakshaArticle[] = [
   {
     _id: "sur_8",
     slug: "business-truck-insurance",
-    title: "Commercial Truck Insurance — What Is Covered and What Isn't",
+    title: "Commercial Truck Insurance: What Is Covered and What Isn't",
     category: "Business & GST",
     excerpt: "Third-party vs comprehensive insurance, tyre damage riders, and how to file accident claims without delays.",
     author: "Insurance Guidance Desk",
@@ -129,7 +129,7 @@ export const SEED_SURAKSHA_ARTICLES: SurakshaArticle[] = [
   {
     _id: "sur_9",
     slug: "business-fastag-toll",
-    title: "FASTag and Toll Management — A Complete Guide",
+    title: "FASTag and Toll Management: A Complete Guide",
     category: "Business & GST",
     excerpt: "Resolving blacklisted tag disputes, toll charge reconciliation, and monthly pass benefits on commercial freight routes.",
     author: "Highway Logistics Desk",
@@ -144,7 +144,7 @@ export const SEED_SURAKSHA_ARTICLES: SurakshaArticle[] = [
   {
     _id: "sur_10",
     slug: "route-truck-stops",
-    title: "Best Truck Stops Across India — Corridor Guide",
+    title: "Best Truck Stops Across India: Corridor Guide",
     category: "Route planning",
     excerpt: "Verified secure parking, hygienic dhabas, and clean rest facilities along NH44, NH48, and the Golden Quadrilateral.",
     author: "Corridor Survey Team",
@@ -157,7 +157,7 @@ export const SEED_SURAKSHA_ARTICLES: SurakshaArticle[] = [
   {
     _id: "sur_11",
     slug: "route-trip-planning",
-    title: "Long-Haul Trip Planning — Driver Fatigue Management",
+    title: "Long-Haul Trip Planning: Driver Fatigue Management",
     category: "Route planning",
     excerpt: "A structured 3-step micro-rest schedule for 12-hour shifts to prevent highway hypnosis and sleep deprivation.",
     author: "Driver Health Cell",
@@ -172,7 +172,7 @@ export const SEED_SURAKSHA_ARTICLES: SurakshaArticle[] = [
   {
     _id: "sur_12",
     slug: "industry-scrappage",
-    title: "New Vehicle Scrappage Policy — What It Means for Owner-Drivers",
+    title: "New Vehicle Scrappage Policy: What It Means for Owner-Drivers",
     category: "Industry news",
     excerpt: "15-year fitness test rules, renewal fees, and how green tax regulations affect commercial fleet economics.",
     author: "Policy Research Group",
@@ -198,7 +198,7 @@ export const SEED_SURAKSHA_ARTICLES: SurakshaArticle[] = [
   {
     _id: "sur_14",
     slug: "maint-seasonal-calibration",
-    title: "Tyre Pressure in Summer Heat — Highway Maintenance Guide",
+    title: "Tyre Pressure in Summer Heat: Highway Maintenance Guide",
     category: "Maintenance",
     excerpt: "How hot tarmac temperatures above 60°C affect tyre pressure, and the golden rules of cold vs hot inflation.",
     author: "Tyre Technical Team",

@@ -60,7 +60,7 @@ export default function GdprPage() {
     },
     {
       title: "Right to erasure",
-      description: "\"Right to be forgotten\" — request deletion of your data.",
+      description: "\"Right to be forgotten\" - request deletion of your data.",
       icon: Trash2,
     },
     {

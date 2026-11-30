@@ -80,19 +80,19 @@ export default function PersonalRefundsPage() {
               <ul className="space-y-3 text-sm text-[#4B5563] pt-2">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#10B981] mt-0.5 shrink-0" />
-                  <span><strong>Approved return within 7-day window</strong> — following warehouse receipt and condition check.</span>
+                  <span><strong>Approved return within 7-day window</strong>: following warehouse receipt and condition check.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#10B981] mt-0.5 shrink-0" />
-                  <span><strong>Pre-dispatch cancellation</strong> — full immediate refund for orders canceled before shipping.</span>
+                  <span><strong>Pre-dispatch cancellation</strong>: full immediate refund for orders canceled before shipping.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#10B981] mt-0.5 shrink-0" />
-                  <span><strong>Transit loss or irreparable transit damage</strong> — if replacement kit is not opted for.</span>
+                  <span><strong>Transit loss or irreparable transit damage</strong>: if replacement kit is not opted for.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#10B981] mt-0.5 shrink-0" />
-                  <span><strong>Failed courier delivery</strong> — returned to sender after maximum delivery attempts.</span>
+                  <span><strong>Failed courier delivery</strong>: returned to sender after maximum delivery attempts.</span>
                 </li>
               </ul>
             </div>

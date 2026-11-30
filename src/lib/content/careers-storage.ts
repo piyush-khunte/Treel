@@ -119,7 +119,7 @@ export const SEED_CAREERS: JobOpeningRecord[] = [
   {
     _id: "job_product_manager_insights",
     slug: "product-manager-insights",
-    title: "Product Manager — Telemetry & Insights",
+    title: "Product Manager: Telemetry & Insights",
     team: "Product",
     location: "Hybrid",
     type: "Full-time",

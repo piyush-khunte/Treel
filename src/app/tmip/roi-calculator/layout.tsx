@@ -2,7 +2,7 @@ import { DEFAULT_OG_IMAGES } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Commercial Fleet ROI Calculator — TMIP",
+  title: "Commercial Fleet ROI Calculator: TMIP",
   description:
     "Calculate fuel savings, tyre wear reduction, and expected payback period for commercial vehicle fleets using Treel's TMIP platform.",
   alternates: {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Commercial Fleet ROI Calculator — TMIP",
+    title: "Commercial Fleet ROI Calculator: TMIP",
     description:
       "Calculate fuel savings, tyre wear reduction, and expected payback period for commercial vehicle fleets using Treel's TMIP platform.",
     url: "https://treel.in/tmip/roi-calculator",

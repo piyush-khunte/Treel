@@ -41,7 +41,7 @@ export default function PersonalFaqsPage() {
     {
       cat: "Product",
       q: "Will they work in monsoon or heavy rain?",
-      a: "Yes. Sensors are IP67 rated — fully protected against dust and water immersion up to 1 meter for 30 minutes. Monsoon and car washes are not an issue."
+      a: "Yes. Sensors are IP67 rated, fully protected against dust and water immersion up to 1 meter for 30 minutes. Monsoon and car washes are not an issue."
     },
     {
       cat: "Installation",
@@ -61,7 +61,7 @@ export default function PersonalFaqsPage() {
     {
       cat: "Installation",
       q: "Can I install it on a car with alloy wheels?",
-      a: "Yes. Personal TPMS works with any wheel type that uses a standard Schrader valve stem — alloy, steel, or aftermarket."
+      a: "Yes. Personal TPMS works with any wheel type that uses a standard Schrader valve stem, alloy, steel, or aftermarket."
     },
     {
       cat: "App",
@@ -131,7 +131,7 @@ export default function PersonalFaqsPage() {
     {
       cat: "Warranty",
       q: "Do I have to register my warranty?",
-      a: "Registration is optional but recommended — it helps us serve you faster if you ever need to claim."
+      a: "Registration is optional but recommended, it helps us serve you faster if you ever need to claim."
     },
     {
       cat: "Support",

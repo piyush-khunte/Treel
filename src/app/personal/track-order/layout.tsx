@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGES, SITE_URL } from "@/lib/seo/metadata";
 
-const title = "Track Your Order — Personal TPMS";
+const title = "Track Your Order: Personal TPMS";
 const description =
   "Check the live dispatch and delivery status of your Treel Personal TPMS kit using your order number and the email address used at checkout.";
 

@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ "role-slu
 
   if (!role || role.status === "Draft") {
     return {
-      title: "Role Not Found — Careers",
+      title: "Role Not Found: Careers",
       description: "The requested career opening could not be found.",
     };
   }

@@ -25,7 +25,7 @@ const videoData: VideoItem[] = [
   // Installation
   {
     id: "install-15min",
-    title: "15-Minute Installation Guide — In Hindi",
+    title: "15-Minute Installation Guide: In Hindi",
     category: "Installation",
     language: "Hindi",
     description: "Mount the cabin display, pair sensors, and calibrate pressure in 3 simple steps.",
@@ -40,7 +40,7 @@ const videoData: VideoItem[] = [
   },
   {
     id: "install-first-setup",
-    title: "First-Time Setup Guide — Cabin Display + 4 Sensors",
+    title: "First-Time Setup Guide: Cabin Display + 4 Sensors",
     category: "Installation",
     language: "Hindi",
     description: "Unboxing and initial system setup guide for owner-drivers and commercial vehicles."
@@ -90,7 +90,7 @@ const videoData: VideoItem[] = [
   // How-to guides
   {
     id: "howto-battery",
-    title: "When to Replace Sensor Batteries — Warning Signs",
+    title: "When to Replace Sensor Batteries: Warning Signs",
     category: "How-to guides",
     language: "Hindi",
     description: "Understand low-voltage indicator flashing patterns and 5-year engineered battery lifespan details."

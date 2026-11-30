@@ -88,7 +88,7 @@ const alerts = [
     badge: "Immediate Action",
     badgeColor: "border-red-500/30 text-red-400 bg-red-500/10",
     vehicle: "Fleet KA-53 vehicles",
-    reading: "Rear-right dual tyre at 96°C — Suspected Brake Jamming",
+    reading: "Rear-right dual tyre at 96°C, Suspected Brake Jamming",
     recommended: "Inspect wheel-end for dragging brake caliper immediately",
     assigned: "Fleet Workshop",
     icon: AlertTriangle,
@@ -256,7 +256,7 @@ export default function TmipPlatformTelemetryPage() {
                   Leading Indicator Protection
                 </h3>
                 <p className="text-[#94A3B8] text-sm leading-relaxed font-ibm-plex">
-                  Detects micro-pressure loss curves, rapid temperature escalations, and thermal anomalies instantly — triggering automated depot work orders before breakdowns happen.
+                  Detects micro-pressure loss curves, rapid temperature escalations, and thermal anomalies instantly, triggering automated depot work orders before breakdowns happen.
                 </p>
               </div>
             </div>

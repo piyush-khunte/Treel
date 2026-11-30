@@ -248,7 +248,7 @@ export default function SurakshaContactPage() {
               <>
                 <div className="space-y-2 border-b border-[#451A03]/10 pb-4">
                   <h2 className="font-anton text-3xl sm:text-4xl uppercase tracking-normal text-[#451A03]">
-                    Send a message — we will call you
+                    Send a message, we will call you
                   </h2>
                   <p className="text-[#78350F] text-sm font-medium">
                     Fill in your contact details and inquiry below, and our team will get in touch in your preferred language.

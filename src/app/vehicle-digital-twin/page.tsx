@@ -50,7 +50,7 @@ export default function VehicleDigitalTwinPage() {
               What is a Vehicle Digital Twin?
             </h1>
             <p className="text-[#94A3B8] text-lg sm:text-xl leading-relaxed font-inter max-w-3xl">
-              A <strong className="text-white font-semibold">Vehicle Digital Twin is a live software model of a physical vehicle, continuously updated in real time from onboard sensors</strong>. Every subsystem — tyres, fuel, engine diagnostics, battery health, trips, driver behaviour — is represented as queryable data. Fleet operators reason about the vehicle the way software engineers reason about their data warehouse: with structured queries, alerts, analytics, and predictive models.
+              A <strong className="text-white font-semibold">Vehicle Digital Twin is a live software model of a physical vehicle, continuously updated in real time from onboard sensors</strong>. Every subsystem, tyres, fuel, engine diagnostics, battery health, trips, driver behaviour, is represented as queryable data. Fleet operators reason about the vehicle the way software engineers reason about their data warehouse: with structured queries, alerts, analytics, and predictive models.
             </p>
           </div>
         </div>

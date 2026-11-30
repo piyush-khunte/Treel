@@ -115,7 +115,7 @@ export default function SurakshaHowItWorksPage() {
               <div className="pt-3 border-t border-[#451A03]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
                 <div className="flex items-center gap-2.5 text-[#451A03] font-medium">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" />
-                  <span>3-minute installation walkthrough — narrated in Hindi with step-by-step guidance</span>
+                  <span>3-minute installation walkthrough, narrated in Hindi with step-by-step guidance</span>
                 </div>
                 <div className="inline-flex items-center gap-1.5 text-xs text-[#78350F] font-bold uppercase tracking-wider bg-[#FEF3C7] px-3 py-1 rounded border border-[#451A03]/10 self-start sm:self-auto">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#059669]" />

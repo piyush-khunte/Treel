@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGES, SITE_URL } from "@/lib/seo/metadata";
 
-const title = "Write a Review — Personal TPMS";
+const title = "Write a Review: Personal TPMS";
 const description =
   "Share your experience with Treel Personal TPMS. Rate the sensors and Treel Care app and help other car and two-wheeler owners choose with confidence.";
 const url = `${SITE_URL}/personal/reviews/write`;

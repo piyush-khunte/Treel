@@ -16,13 +16,13 @@
     "agenda": [
       {
         "time": "09:30 AM – 10:30 AM",
-        "title": "Keynote: Beyond GPS — Transforming Commercial Haulage with Wheel Telemetry",
+        "title": "Keynote: Beyond GPS: Transforming Commercial Haulage with Wheel Telemetry",
         "speaker": "Manish Ingale (Founder, Treel Mobility)",
         "desc": "An architectural deep-dive into how sensor ingestion at 24 Hz decodes tire degradation, axle balance, and fuel drag before physical breakdown occurs."
       },
       {
         "time": "11:00 AM – 12:30 PM",
-        "title": "Panel: The CFO Dilemma — Fleet Payback and Real-World ROI in 2026",
+        "title": "Panel: The CFO Dilemma: Fleet Payback and Real-World ROI in 2026",
         "speaker": "Executive Fleet Directors & Treel Analytics Team",
         "desc": "Case studies from 500+ vehicle fleet operators demonstrating how sub-second telemetry achieves median payback in 9 months."
       },

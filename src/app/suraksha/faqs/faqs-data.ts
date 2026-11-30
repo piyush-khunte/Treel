@@ -28,7 +28,7 @@ export const SURAKSHA_FAQS: FaqItem[] = [
   {
     cat: "EMI",
     q: "Is easy monthly EMI financing available on Suraksha?",
-    a: "Yes. Flexible EMI financing is available through our NBFC financing partner with flexible 3, 6, 9, 12, 18, and 24-month tenures—including zero-cost EMI on selected 9-month plans. Instant approval is available with just your Aadhaar and truck RC."
+    a: "Yes. Flexible EMI financing is available through our NBFC financing partner with flexible 3, 6, 9, 12, 18, and 24-month tenures, including zero-cost EMI on selected 9-month plans. Instant approval is available with just your Aadhaar and truck RC."
   },
   {
     cat: "Warranty",
@@ -43,7 +43,7 @@ export const SURAKSHA_FAQS: FaqItem[] = [
   {
     cat: "Support",
     q: "How do I reach emergency roadside assistance or support?",
-    a: "Message us on WhatsApp — the bot answers anytime, and our team replies 8 AM to 8 PM. You can also call our toll-free helpline at 1800 833 0233. Assistance is available in Hindi, Punjabi, Tamil, Telugu, Marathi, and English."
+    a: "Message us on WhatsApp, the bot answers anytime, and our team replies 8 AM to 8 PM. You can also call our toll-free helpline at 1800 833 0233. Assistance is available in Hindi, Punjabi, Tamil, Telugu, Marathi, and English."
   }
 ];
 

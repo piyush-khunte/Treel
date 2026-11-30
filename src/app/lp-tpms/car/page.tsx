@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: DEFAULT_OG_IMAGES,
     type: "website",
-    title: "Car TPMS — Real-Time Bluetooth Tyre Pressure Monitoring",
+    title: "Car TPMS: Real-Time Bluetooth Tyre Pressure Monitoring",
     description:
       "Treel car TPMS: clamp-in valve sensors watch all four tyres 24/7, with alerts on your phone or an in-cabin display. 5-year sensor warranty. Enquire today.",
     url: "https://treel.in/lp-tpms/car",

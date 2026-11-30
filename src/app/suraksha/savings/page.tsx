@@ -76,7 +76,7 @@ export default function SurakshaSavingsPage() {
                   Bucket 1 · Fuel savings (0.5–1%)
                 </div>
                 <p className="text-[#451A03] text-sm leading-relaxed">
-                  Underinflated tyres burn 0.5–1% extra fuel. Most drivers never notice this, because judging tyre pressure by eye is nearly impossible—especially under heavy loads.
+                  Underinflated tyres burn 0.5–1% extra fuel. Most drivers never notice this, because judging tyre pressure by eye is nearly impossible, especially under heavy loads.
                 </p>
                 <div className="pt-3 border-t border-[#451A03]/10 space-y-2 text-xs text-[#78350F]">
                   <div className="font-bold text-[#451A03]">Numbers:</div>
@@ -203,7 +203,7 @@ export default function SurakshaSavingsPage() {
               9 to 12 months payback · Peace of mind for less than a daily cup of tea
             </h2>
             <p className="text-[#FEF3C7]/95 text-lg sm:text-xl font-medium max-w-2xl mx-auto leading-relaxed">
-              With a 3-year warranty and zero monthly subscriptions, Suraksha's daily operational cost is less than a cup of roadside tea—and within 9 to 12 months, fuel and tyre savings recover your entire investment.
+              With a 3-year warranty and zero monthly subscriptions, Suraksha's daily operational cost is less than a cup of roadside tea, and within 9 to 12 months, fuel and tyre savings recover your entire investment.
             </p>
             <div className="pt-2 flex flex-wrap justify-center gap-4">
               <Link

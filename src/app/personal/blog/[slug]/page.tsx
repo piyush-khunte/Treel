@@ -36,16 +36,16 @@ export async function generateMetadata({
   const result = await getPublicBlogBySlug(slug);
   const article = result.data;
 
-  if (!article) return { title: "Article Not Found — Personal TPMS Blog" };
+  if (!article) return { title: "Article Not Found: Personal TPMS Blog" };
   if ((await getPersonalBlogScope(article)).scope !== "personal") {
-    return { title: "Article Not Found — Personal TPMS Blog", robots: { index: false } };
+    return { title: "Article Not Found: Personal TPMS Blog", robots: { index: false } };
   }
 
   const metaTitle = stripTitleSuffix(article.metatitle || article.title);
   const metaDesc = clampDescription(article.metadescription || article.description);
 
   return {
-    title: composeTitle(metaTitle, " — TPMS Blog"),
+    title: composeTitle(metaTitle, " | TPMS Blog"),
     description: metaDesc,
     alternates: {
       canonical: `https://treel.in/personal/blog/${article.slug}`,
