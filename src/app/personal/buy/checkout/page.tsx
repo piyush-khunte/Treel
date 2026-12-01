@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { Lock, CreditCard, AlertCircle } from "lucide-react";
 import { useCart } from "@/lib/commerce/cart-context";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { INDIAN_STATES } from "@/lib/commerce/shipping-rules";
 
 function loadRazorpayScript(): Promise<boolean> {
   return new Promise((resolve) => {
@@ -36,7 +37,7 @@ export default function CheckoutPage() {
     phone: "",
     address: "",
     city: "",
-    state: "Maharashtra",
+    state: "",
     pincode: "",
     paymentMethod: "online" as "online" | "cod",
   });
@@ -63,6 +64,10 @@ export default function CheckoutPage() {
     }
     if (!formData.city || formData.city.trim().length < 2) {
       setErrorMessage("Please enter your city.");
+      return false;
+    }
+    if (!formData.state) {
+      setErrorMessage("Please select your state.");
       return false;
     }
     const pinClean = formData.pincode.replace(/\D/g, "");
@@ -356,6 +361,24 @@ export default function CheckoutPage() {
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                       className="w-full px-4 py-3 rounded-lg border border-black/[0.12] text-[#111827] focus:outline-none focus:border-blue-600 text-sm"
                     />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase text-[#4B5563]">State *</label>
+                    <select
+                      required
+                      value={formData.state}
+                      onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                      className="w-full px-4 py-3 rounded-lg border border-black/[0.12] bg-white text-[#111827] focus:outline-none focus:border-blue-600 text-sm"
+                    >
+                      <option value="" disabled>
+                        Select state
+                      </option>
+                      {INDIAN_STATES.map((st) => (
+                        <option key={st} value={st}>
+                          {st}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase text-[#4B5563]">PIN Code *</label>

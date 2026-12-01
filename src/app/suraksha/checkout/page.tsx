@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useSurakshaCart } from "@/lib/commerce/cart-context";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { INDIAN_STATES } from "@/lib/commerce/shipping-rules";
 import { AvailableCouponsModal } from "@/components/commerce/available-coupons-modal";
 
 function loadRazorpayScript(): Promise<boolean> {
@@ -37,31 +38,7 @@ function loadRazorpayScript(): Promise<boolean> {
   });
 }
 
-const INDIAN_STATES = [
-  "Andhra Pradesh",
-  "Assam",
-  "Bihar",
-  "Chhattisgarh",
-  "Delhi NCR",
-  "Goa",
-  "Gujarat",
-  "Haryana",
-  "Himachal Pradesh",
-  "Jammu & Kashmir",
-  "Jharkhand",
-  "Karnataka",
-  "Kerala",
-  "Madhya Pradesh",
-  "Maharashtra",
-  "Odisha",
-  "Punjab",
-  "Rajasthan",
-  "Tamil Nadu",
-  "Telangana",
-  "Uttar Pradesh",
-  "Uttarakhand",
-  "West Bengal",
-];
+
 
 export default function SurakshaCheckoutPage() {
   const router = useRouter();
@@ -84,7 +61,7 @@ export default function SurakshaCheckoutPage() {
     phone: "",
     address: "",
     city: "",
-    state: "Maharashtra",
+    state: "",
     pincode: "",
     fleetName: "",
     paymentMethod: "online" as "online" | "cod",
@@ -159,6 +136,10 @@ export default function SurakshaCheckoutPage() {
     }
     if (!formData.city || formData.city.trim().length < 2) {
       setErrorMessage("Please enter your city.");
+      return false;
+    }
+    if (!formData.state) {
+      setErrorMessage("Please select your state.");
       return false;
     }
     const pinClean = formData.pincode.replace(/\D/g, "");
@@ -508,6 +489,9 @@ export default function SurakshaCheckoutPage() {
                       onChange={(e) => setFormData({ ...formData, state: e.target.value })}
                       className="w-full px-4 py-3 rounded-[4px] border-2 border-[#451A03]/20 bg-white text-[#451A03] text-sm focus:outline-none focus:border-[#DC2626]"
                     >
+                      <option value="" disabled>
+                        Select state
+                      </option>
                       {INDIAN_STATES.map((st) => (
                         <option key={st} value={st}>
                           {st}

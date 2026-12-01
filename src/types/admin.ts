@@ -78,6 +78,9 @@ export interface MongoCheckout {
   awb_code?: string;
   courier_name?: string;
   tracking_url?: string;
+  shiprocket_sync_state?: 'synced' | 'sync_failed';
+  shiprocket_sync_error?: string;
+  shipping_status?: string;
 }
 
 export interface MongoPayment {

@@ -19,21 +19,31 @@ import React,{ Suspense,useEffect,useState } from "react";
 interface OrderData {
   orderId: string;
   orderDate: string;
-  status: "placed" | "preparing" | "dispatched" | "out_for_delivery" | "delivered" | "return_initiated";
+  status:
+    | "placed"
+    | "preparing"
+    | "dispatched"
+    | "out_for_delivery"
+    | "delivery_attempted"
+    | "delivered"
+    | "return_initiated"
+    | "cancelled"
+    | "exception";
   statusLabel: string;
   estimatedDelivery: string;
   productName: string;
   quantity: number;
-  totalAmount: number;
+  totalAmount: number | null;
   shippingAddress: string;
   carrier: string;
-  awbNumber: string;
-  courierUrl: string;
+  awbNumber: string | null;
+  courierUrl: string | null;
   steps: {
     title: string;
     date: string;
     completed: boolean;
     current: boolean;
+    cancelled?: boolean;
   }[];
 }
 
@@ -126,7 +136,12 @@ function TrackOrderContent() {
       case "delivered":
         return "bg-[#10B981]/15 text-[#059669] border-[#10B981]/20";
       case "return_initiated":
+      case "delivery_attempted":
         return "bg-amber-100 text-amber-800 border-amber-200";
+      case "cancelled":
+        return "bg-[#F3F4F6] text-[#4B5563] border-black/[0.08]";
+      case "exception":
+        return "bg-red-100 text-red-800 border-red-200";
       default:
         return "bg-[#F3F4F6] text-[#1F2937] border-black/[0.06]";
     }
@@ -303,7 +318,10 @@ function TrackOrderContent() {
                     Shipping Tracker
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 sm:gap-2 relative">
+                  <div
+                    className="grid grid-cols-1 sm:[grid-template-columns:var(--track-cols)] gap-4 sm:gap-2 relative"
+                    style={{ ["--track-cols" as string]: `repeat(${orderData.steps.length}, minmax(0, 1fr))` }}
+                  >
                     {/* Connecting line (Desktop) */}
                     <div className="hidden sm:block absolute top-4 left-6 right-6 h-1 bg-[#E5E7EB] -translate-y-1/2 z-0" />
 
@@ -311,14 +329,16 @@ function TrackOrderContent() {
                       <div key={idx} className="relative z-10 flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2">
                         <div 
                           className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 shadow-sm transition-colors ${
-                            step.completed
+                            step.cancelled
+                              ? "bg-red-600 text-white ring-4 ring-red-100"
+                              : step.completed
                               ? "bg-emerald-600 text-white"
                               : step.current
                               ? "bg-[#2563EB] text-white ring-4 ring-blue-100"
                               : "bg-[#E5E7EB] text-[#6B7280]"
                           }`}
                         >
-                          {step.completed ? "✓" : idx + 1}
+                          {step.cancelled ? "✕" : step.completed ? "✓" : idx + 1}
                         </div>
 
                         <div className="space-y-0.5">
@@ -348,7 +368,12 @@ function TrackOrderContent() {
                       <div>
                         <h3 className="font-bold text-[#111827] text-sm">{orderData.productName}</h3>
                         <div className="text-xs text-[#6B7280] mt-0.5">
-                          Qty: {orderData.quantity} · Order Total: <strong>₹{orderData.totalAmount.toLocaleString()}</strong>
+                          Qty: {orderData.quantity}
+                          {typeof orderData.totalAmount === "number" && (
+                            <>
+                              {" "}· Order Total: <strong>₹{orderData.totalAmount.toLocaleString("en-IN")}</strong>
+                            </>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -365,23 +390,35 @@ function TrackOrderContent() {
                         Shipping Partner Details
                       </div>
                       <p className="text-xs text-[#374151] leading-relaxed">
-                        Your order is being delivered by <strong>{orderData.carrier}</strong>.
+                        {orderData.status === "cancelled" ? (
+                          <>This order was cancelled, so it will not be shipped.</>
+                        ) : (
+                          <>
+                            Your order is being delivered by <strong>{orderData.carrier}</strong>.
+                          </>
+                        )}
                       </p>
                       <div className="p-3 rounded-xl bg-[#F9FAFB] border border-black/[0.06] text-xs font-mono text-[#1F2937]">
-                        AWB: <strong>{orderData.awbNumber}</strong>
+                        AWB:{" "}
+                        <strong>
+                          {orderData.awbNumber ||
+                            (orderData.status === "cancelled" ? "Not applicable" : "Assigned once your order is dispatched")}
+                        </strong>
                       </div>
                     </div>
 
-                    <div className="pt-2">
-                      <a
-                        href={orderData.courierUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] hover:underline"
-                      >
-                        Track on courier site <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
+                    {orderData.courierUrl && (
+                      <div className="pt-2">
+                        <a
+                          href={orderData.courierUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] hover:underline"
+                        >
+                          Track on courier site <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
 

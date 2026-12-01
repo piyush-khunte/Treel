@@ -7,6 +7,8 @@ import { validateCartBrandServer } from '@/lib/commerce/brand-validator';
 import { guardLeadSubmission } from '@/lib/security/lead-guard';
 import { escapeHtml } from '@/lib/security/escape-html';
 import { recordCouponUse } from '@/lib/commerce/coupon-storage';
+import { estimateParcel, normalizeIndianPhone, normalizeIndianState } from '@/lib/commerce/shipping-rules';
+import { checkDeliveryPincode } from '@/lib/commerce/delivery-check';
 
 const PHONE_RE = /^(?:\+?91)?\d{10}$/;
 const PIN_RE = /^[1-9]\d{5}$/;
@@ -77,6 +79,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const phone = normalizeIndianPhone(rawCheckout.phone);
+    const state = normalizeIndianState(rawCheckout.state);
+    if (!phone || !state) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: !phone
+              ? 'Please enter a valid 10-digit Indian mobile number.'
+              : 'Please select your state.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+
     if (!Array.isArray(rawCheckout.items) || rawCheckout.items.length === 0) {
       return NextResponse.json(
         {
@@ -118,12 +137,28 @@ export async function POST(req: NextRequest) {
     // From here on, only server-verified items and totals are used (storage, shipping, emails).
     const checkout = {
       ...rawCheckout,
+      phone,
+      state,
+      pincode: String(rawCheckout.pincode).trim(),
       items: priced.items,
       subtotalInr: priced.subtotalInr,
       discountInr: priced.discountInr,
       totalInr: priced.totalInr,
       couponCode: priced.couponCode,
     };
+
+    // Confirm a courier delivers to this pincode with COD before taking the order.
+    const delivery = await checkDeliveryPincode({
+      pincode: checkout.pincode,
+      weightKg: estimateParcel(priced.items).weight,
+      cod: true,
+    });
+    if (!delivery.ok) {
+      return NextResponse.json(
+        { success: false, error: { code: 'PINCODE_NOT_SERVICEABLE', message: delivery.message } },
+        { status: 400 }
+      );
+    }
 
     // 1. Primary Operation: Persist COD order to Supabase
     const saveRes = await persistOrderToSupabase({

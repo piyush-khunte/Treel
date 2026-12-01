@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isShiprocketConfigured, trackShipment } from '@/lib/integrations';
 import { getSupabaseAdminClient } from '@/lib/commerce/order-storage';
+import { getShipment, shipmentToOrderFields } from '@/lib/commerce/shipment-store';
+import { mapShiprocketStatus } from '@/lib/commerce/shiprocket-status';
 import { consumeLeadRateLimit, getRequestIp } from '@/lib/security/lead-guard';
 
 export async function GET(req: NextRequest) {
@@ -57,6 +59,11 @@ export async function GET(req: NextRequest) {
     }
   }
 
+  // Shipping details for this site's orders live in the shipment store (see shipment-store.ts).
+  if (dbOrder) {
+    dbOrder = { ...dbOrder, ...shipmentToOrderFields(await getShipment(dbOrder._id)) };
+  }
+
   // An order ID that didn't match (or whose email didn't match) is never used for carrier lookups.
   const effectiveAwb = awbCode || dbOrder?.awb_code;
   const effectiveOrderId = dbOrder?._id;
@@ -76,74 +83,86 @@ export async function GET(req: NextRequest) {
 
   // 3. If we found a DB order or Shiprocket data, synthesize the response
   if (dbOrder || shiprocketData) {
-    const rawStatus = (shiprocketData?.current_status || dbOrder?.status || 'processing').toLowerCase();
-    let status = 'preparing';
-    let statusLabel = 'Preparing to Ship';
+    // Live Shiprocket status (same mapping as the webhook) takes priority over the stored order status.
+    const liveStatus = shiprocketData?.current_status ? mapShiprocketStatus(String(shiprocketData.current_status)) : null;
+    const canonical = String(liveStatus || dbOrder?.status || 'processing').toLowerCase();
 
-    if (rawStatus.includes('delivered')) {
-      status = 'delivered';
-      statusLabel = 'Delivered';
-    } else if (rawStatus.includes('out_for_delivery') || rawStatus.includes('out for delivery')) {
-      status = 'out_for_delivery';
-      statusLabel = 'Out for Delivery';
-    } else if (rawStatus.includes('dispatched') || rawStatus.includes('in transit') || rawStatus.includes('shipped')) {
-      status = 'dispatched';
-      statusLabel = 'Dispatched & In Transit';
-    } else if (rawStatus.includes('placed') || rawStatus.includes('pending')) {
-      status = 'placed';
-      statusLabel = 'Order Placed';
-    } else if (rawStatus.includes('return')) {
-      status = 'return_initiated';
-      statusLabel = 'Return Initiated';
-    }
+    const STATUS_LABELS: Record<string, string> = {
+      placed: 'Order Placed',
+      preparing: 'Preparing to Ship',
+      dispatched: 'Dispatched & In Transit',
+      out_for_delivery: 'Out for Delivery',
+      delivery_attempted: 'Delivery Attempted',
+      delivered: 'Delivered',
+      return_initiated: 'Return Initiated',
+      cancelled: 'Order Cancelled',
+      exception: 'Shipment Issue: Contact Support',
+    };
+    let status: string;
+    if (canonical in STATUS_LABELS) status = canonical;
+    else if (canonical === 'pending') status = 'placed';
+    else status = 'preparing'; // 'processing' and anything unrecognised
+    const statusLabel = STATUS_LABELS[status];
 
     const orderDate = dbOrder?.date
       ? new Date(dbOrder.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
       : 'Recently Placed';
 
-    const productName = dbOrder?.['cartData[0].title'] || 'Personal TPMS (Smart Sensor Kit)';
+    const productName = dbOrder?.['cartData[0].title'] || 'Treel order';
     const quantity = dbOrder?.['cartData[0].quantity'] || 1;
-    const totalAmount = dbOrder?.price || 8999;
+    const totalAmount = dbOrder?.price ?? null;
     const shippingAddress = dbOrder
       ? `${dbOrder.address || ''}${dbOrder.addressoptional ? `, ${dbOrder.addressoptional}` : ''}, ${dbOrder.city || ''}, ${dbOrder.state || ''} ${dbOrder.pin || ''}`.trim()
       : 'Shipping Address on File';
 
     const carrier = dbOrder?.courier_name || shiprocketData?.courier_name || 'Shiprocket Express Logistics';
-    const finalAwb = effectiveAwb || 'SR-' + (orderId ? orderId.replace(/\D/g, '').slice(-8) : 'PENDING');
-    const courierUrl = dbOrder?.tracking_url || (finalAwb ? `https://shiprocket.co/tracking/${finalAwb}` : 'https://www.shiprocket.in');
+    // No AWB yet means the courier hasn't been assigned; don't invent one or link to a dead tracking page.
+    const finalAwb = effectiveAwb ? String(effectiveAwb) : null;
+    const courierUrl = dbOrder?.tracking_url || (finalAwb ? `https://shiprocket.co/tracking/${encodeURIComponent(finalAwb)}` : null);
 
-    const steps = [
-      {
-        title: 'Order Placed',
-        date: orderDate,
-        completed: true,
-        current: status === 'placed',
-      },
-      {
-        title: 'Preparing to Ship',
-        date: status === 'placed' ? 'In Progress' : orderDate,
-        completed: status !== 'placed',
-        current: status === 'preparing',
-      },
-      {
-        title: 'Dispatched',
-        date: status === 'dispatched' || status === 'out_for_delivery' || status === 'delivered' ? 'In Transit' : 'Pending',
-        completed: status === 'dispatched' || status === 'out_for_delivery' || status === 'delivered',
-        current: status === 'dispatched',
-      },
-      {
-        title: 'Out for Delivery',
-        date: status === 'out_for_delivery' || status === 'delivered' ? 'Out with Courier' : 'Expected soon',
-        completed: status === 'out_for_delivery' || status === 'delivered',
-        current: status === 'out_for_delivery',
-      },
-      {
-        title: 'Delivered',
-        date: status === 'delivered' ? 'Delivered' : 'Pending',
-        completed: status === 'delivered',
-        current: status === 'delivered',
-      },
-    ];
+    const shipped = ['dispatched', 'out_for_delivery', 'delivery_attempted', 'delivered', 'exception'].includes(status);
+    const withCourier = ['out_for_delivery', 'delivery_attempted', 'delivered'].includes(status);
+
+    const steps: Array<{ title: string; date: string; completed: boolean; current: boolean; cancelled?: boolean }> =
+      status === 'cancelled'
+        ? [
+            { title: 'Order Placed', date: orderDate, completed: true, current: false },
+            { title: 'Cancelled', date: 'This order was cancelled', completed: false, current: true, cancelled: true },
+          ]
+        : [
+            { title: 'Order Placed', date: orderDate, completed: true, current: status === 'placed' },
+            {
+              title: 'Preparing to Ship',
+              date: status === 'placed' ? 'In Progress' : orderDate,
+              completed: status !== 'placed',
+              current: status === 'preparing',
+            },
+            {
+              title: 'Dispatched',
+              date: shipped ? 'In Transit' : 'Pending',
+              completed: shipped,
+              current: status === 'dispatched' || status === 'exception',
+            },
+            {
+              title: status === 'delivery_attempted' ? 'Delivery Attempted' : 'Out for Delivery',
+              date: withCourier ? (status === 'delivery_attempted' ? 'Courier will retry' : 'Out with Courier') : 'Expected soon',
+              completed: status === 'delivered' || status === 'out_for_delivery',
+              current: status === 'out_for_delivery' || status === 'delivery_attempted',
+            },
+            {
+              title: 'Delivered',
+              date: status === 'delivered' ? 'Delivered' : 'Pending',
+              completed: status === 'delivered',
+              current: status === 'delivered',
+            },
+          ];
+
+    const estimatedDelivery =
+      status === 'delivered'
+        ? 'Delivered'
+        : status === 'cancelled' || status === 'return_initiated'
+          ? 'Not applicable'
+          : '3-5 Business Days';
 
     return NextResponse.json({
       success: true,
@@ -153,7 +172,7 @@ export async function GET(req: NextRequest) {
         orderDate,
         status,
         statusLabel,
-        estimatedDelivery: status === 'delivered' ? 'Delivered' : '3-5 Business Days',
+        estimatedDelivery,
         productName,
         quantity,
         totalAmount,

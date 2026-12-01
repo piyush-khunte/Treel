@@ -1,6 +1,7 @@
 'use server';
 
 import { getAdminSession } from '@/lib/admin/admin-auth';
+import { listShipments, shipmentToOrderFields } from '@/lib/commerce/shipment-store';
 import {
 fromSupabaseBlogRow,
 getAllBlogsFromDb,
@@ -229,6 +230,9 @@ export async function getAdminCheckouts(): Promise<{ success: boolean; data?: Mo
 
     if (error) throw error;
 
+    // Shiprocket details for orders placed on this site (stored separately; see shipment-store.ts).
+    const shipments = new Map((await listShipments()).map((s) => [s.orderId, s]));
+
     const checkouts: MongoCheckout[] = (data || []).map((row: any) => {
       const cartData: MongoCartItem[] = Array.isArray(row.cartData) ? [...row.cartData] : [];
       if (cartData.length === 0) {
@@ -256,6 +260,7 @@ export async function getAdminCheckouts(): Promise<{ success: boolean; data?: Mo
       }
       return {
         ...row,
+        ...shipmentToOrderFields(shipments.get(row._id)),
         cartData,
       };
     });

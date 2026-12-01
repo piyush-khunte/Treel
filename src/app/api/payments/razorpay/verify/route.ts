@@ -4,6 +4,7 @@ import { cartFingerprint, getSupabaseAdminClient, orderRefForPayment, persistOrd
 import { escapeHtml } from '@/lib/security/escape-html';
 import { recordCouponUse } from '@/lib/commerce/coupon-storage';
 import { syncOrderToShiprocket } from '@/lib/commerce/shiprocket-order-sync';
+import { normalizeIndianPhone, normalizeIndianState } from '@/lib/commerce/shipping-rules';
 import {
 fetchRazorpayOrder,
 isRazorpayConfigured,
@@ -171,8 +172,11 @@ export async function POST(req: NextRequest) {
     }
 
     // From here on, only server-verified items and totals are used (storage, shipping, emails).
+    // Payment is already taken here, so never reject: store cleaned values where possible.
     const checkout = {
       ...rawCheckout,
+      phone: normalizeIndianPhone(rawCheckout.phone) || rawCheckout.phone,
+      state: normalizeIndianState(rawCheckout.state) || rawCheckout.state,
       items: priced.items,
       subtotalInr: priced.subtotalInr,
       discountInr: priced.discountInr,

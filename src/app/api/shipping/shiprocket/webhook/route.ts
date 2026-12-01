@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { getSupabaseAdminClient } from '@/lib/commerce/order-storage';
 import { isSesConfigured, sendShippingNotificationEmail } from '@/lib/integrations';
+import { getShipment, getShipmentByAwb, saveShipment } from '@/lib/commerce/shipment-store';
+import { mapShiprocketStatus } from '@/lib/commerce/shiprocket-status';
 
 function tokensEqual(provided: string, expected: string): boolean {
   // Hash both so the comparison is constant-time regardless of length.
@@ -79,86 +81,76 @@ export async function POST(req: NextRequest) {
     ).toUpperCase();
     const trackingUrl = safeTrackingUrl(body.tracking_url, awbCode);
 
-    let mappedStatus = 'processing';
-    if (rawStatus.includes('DELIVERED')) {
-      mappedStatus = 'delivered';
-    } else if (rawStatus.includes('OUT FOR DELIVERY')) {
-      mappedStatus = 'out_for_delivery';
-    } else if (
-      rawStatus.includes('IN TRANSIT') ||
-      rawStatus.includes('SHIPPED') ||
-      rawStatus.includes('PICKED UP') ||
-      rawStatus.includes('DISPATCHED')
-    ) {
-      mappedStatus = 'dispatched';
-    } else if (
-      rawStatus.includes('AWB ASSIGNED') ||
-      rawStatus.includes('LABEL GENERATED') ||
-      rawStatus.includes('READY TO SHIP') ||
-      rawStatus.includes('PICKUP SCHEDULED')
-    ) {
-      mappedStatus = 'preparing';
-    } else if (rawStatus.includes('CANCEL')) {
-      mappedStatus = 'cancelled';
-    } else if (rawStatus.includes('RTO') || rawStatus.includes('RETURN')) {
-      mappedStatus = 'return_initiated';
-    }
+    const mappedStatus = mapShiprocketStatus(rawStatus);
 
-    const supabase = getSupabaseAdminClient();
-
-    // Query order record
-    let query = supabase.from('TreelEcommerce.checkouts').select('*');
-    if (channelOrderId) {
-      query = query.eq('_id', channelOrderId);
-    } else if (awbCode) {
-      query = query.eq('awb_code', awbCode);
-    } else {
+    if (!channelOrderId && !awbCode) {
       return NextResponse.json(
         { success: false, error: 'Missing order_id or awb identifier' },
         { status: 400 }
       );
     }
 
-    const { data: existingOrders } = await query.limit(1);
-    const existingOrder = existingOrders && existingOrders.length > 0 ? existingOrders[0] : null;
+    // Only orders created by this site have a shipment record. Updates for any other order
+    // (e.g. orders from another storefront on the same Shiprocket account) are acknowledged and ignored.
+    const shipment =
+      (channelOrderId ? await getShipment(String(channelOrderId)) : null) ||
+      (awbCode ? await getShipmentByAwb(String(awbCode)) : null);
 
-    if (existingOrder) {
-      const orderId = existingOrder._id;
-      const updateData: Record<string, any> = {
-        status: mappedStatus,
-      };
+    if (!shipment) {
+      return NextResponse.json({ success: true, message: 'Order not managed by this site; ignored.', mappedStatus });
+    }
 
-      if (awbCode) updateData.awb_code = awbCode;
-      if (courierName) updateData.courier_name = courierName;
-      if (trackingUrl) updateData.tracking_url = trackingUrl;
+    const orderId = shipment.orderId;
+    const supabase = getSupabaseAdminClient();
 
-      await supabase
+    // Unknown statuses keep the order's current status rather than resetting it.
+    if (mappedStatus) {
+      const { error: statusErr } = await supabase
         .from('TreelEcommerce.checkouts')
-        .update(updateData)
+        .update({ status: mappedStatus })
         .eq('_id', orderId);
+      if (statusErr) console.error('[Shiprocket Status Update] Order status update failed', orderId, statusErr.message);
+    }
 
-      // Trigger dispatch notification email when transitioned to dispatched / in-transit
-      if (
-        (mappedStatus === 'dispatched' || mappedStatus === 'out_for_delivery') &&
-        isSesConfigured() &&
-        existingOrder.contact &&
-        existingOrder.status !== mappedStatus
-      ) {
+    const notified = new Set(shipment.notifiedStatuses || []);
+    const shouldEmail =
+      (mappedStatus === 'dispatched' || mappedStatus === 'out_for_delivery') && !notified.has(mappedStatus);
+
+    let emailed = false;
+    if (shouldEmail && isSesConfigured()) {
+      const { data: rows } = await supabase
+        .from('TreelEcommerce.checkouts')
+        .select('contact, firstname, lastname')
+        .eq('_id', orderId)
+        .limit(1);
+      const order = rows?.[0];
+      if (order?.contact) {
         try {
-          const customerName = `${existingOrder.firstname || ''} ${existingOrder.lastname || ''}`.trim() || 'Valued Customer';
+          const customerName = `${order.firstname || ''} ${order.lastname || ''}`.trim() || 'Valued Customer';
           await sendShippingNotificationEmail({
             customerName,
-            customerEmail: existingOrder.contact,
+            customerEmail: order.contact,
             orderId,
-            courierName: courierName || 'Shiprocket Partner Carrier',
-            awbCode: awbCode || 'N/A',
-            trackingUrl,
+            courierName: courierName || shipment.courierName || 'Shiprocket Partner Carrier',
+            awbCode: awbCode || shipment.awbCode || 'N/A',
+            trackingUrl: trackingUrl || shipment.trackingUrl,
           });
+          emailed = true;
         } catch (emailErr) {
           console.error('[Shiprocket Status Update] Shipping notification email error:', emailErr);
         }
       }
     }
+    if (emailed && mappedStatus) notified.add(mappedStatus);
+
+    await saveShipment(orderId, {
+      awbCode: awbCode ? String(awbCode) : shipment.awbCode,
+      courierName: body.courier_name || body.courier || shipment.courierName,
+      trackingUrl: trackingUrl || shipment.trackingUrl,
+      shippingStatus: mappedStatus || shipment.shippingStatus,
+      rawStatus: rawStatus || shipment.rawStatus,
+      notifiedStatuses: [...notified],
+    });
 
     return NextResponse.json({
       success: true,

@@ -270,6 +270,17 @@ export default function AdminOrdersPage() {
               </div>
             </div>
 
+            {/* Order saved but not created in Shiprocket: must be created manually */}
+            {selectedCheckout.shiprocket_sync_state === 'sync_failed' && (
+              <div className="p-4 bg-red-950/40 border border-red-800/60 rounded-xl space-y-1 text-xs">
+                <div className="text-red-300 font-bold uppercase tracking-wider">Not sent to Shiprocket</div>
+                <div className="text-red-200/90">
+                  Create this shipment manually in the Shiprocket dashboard.
+                  {selectedCheckout.shiprocket_sync_error ? ` Reason: ${selectedCheckout.shiprocket_sync_error}` : ''}
+                </div>
+              </div>
+            )}
+
             {/* Shiprocket Logistics Details if available */}
             {(selectedCheckout.awb_code || selectedCheckout.shiprocket_order_id || selectedCheckout.courier_name) && (
               <div className="p-4 bg-blue-950/30 border border-blue-900/50 rounded-xl space-y-2 text-xs font-mono">

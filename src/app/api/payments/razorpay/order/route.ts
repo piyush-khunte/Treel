@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createRazorpayOrder, isRazorpayConfigured } from '@/lib/integrations';
 import { priceCartServer } from '@/lib/commerce/server-pricing';
+import { estimateParcel, normalizeIndianPhone, normalizeIndianState } from '@/lib/commerce/shipping-rules';
+import { checkDeliveryPincode } from '@/lib/commerce/delivery-check';
 import { validateCartBrandServer } from '@/lib/commerce/brand-validator';
 import { cartFingerprint } from '@/lib/commerce/order-storage';
 
@@ -67,6 +69,40 @@ export async function POST(req: NextRequest) {
         { status: priced.status }
       );
     }
+    // Validate the delivery details before the customer pays, so a paid order can always be shipped.
+    const customer = (body.customer && typeof body.customer === 'object' ? body.customer : body) as Record<string, unknown>;
+    const pincode = String(customer.pincode ?? '').trim();
+    const phone = normalizeIndianPhone(customer.phone);
+    const state = normalizeIndianState(customer.state);
+    if (!phone || !state || !/^[1-9]\d{5}$/.test(pincode)) {
+      return NextResponse.json(
+        {
+          success: false,
+          configured: true,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: !phone
+              ? 'Please enter a valid 10-digit Indian mobile number.'
+              : !state
+                ? 'Please select your state.'
+                : 'Please enter a valid 6-digit PIN code.',
+          },
+        },
+        { status: 400 }
+      );
+    }
+    const delivery = await checkDeliveryPincode({
+      pincode,
+      weightKg: estimateParcel(priced.items).weight,
+      cod: false,
+    });
+    if (!delivery.ok) {
+      return NextResponse.json(
+        { success: false, configured: true, error: { code: 'PINCODE_NOT_SERVICEABLE', message: delivery.message } },
+        { status: 400 }
+      );
+    }
+
     const amountInPaise = Math.round(priced.totalInr * 100);
 
     // Client notes are informational only: short strings, never overriding the verified fields below.
