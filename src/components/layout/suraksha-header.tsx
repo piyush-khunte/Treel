@@ -36,7 +36,7 @@ export function SurakshaHeader() {
       <EcosystemBar />
 
       {/* Main Suraksha Nav */}
-      <div className="bg-[#FEF3C7]/95 backdrop-blur-md border-b-2 border-[#451A03]/10">
+      <div className="bg-[#FEF3C7] border-b-2 border-[#451A03]/10">
         <div className="w-full max-w-[1320px] mx-auto px-3 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between relative">
           {/* Brand Area */}
           <div className="flex items-center gap-2 sm:gap-4 shrink-0 z-10 min-w-0 mr-2 xl:mr-4">

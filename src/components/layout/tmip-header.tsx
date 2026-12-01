@@ -40,7 +40,7 @@ export function TmipHeader() {
       <EcosystemBar />
 
       {/* 2. TMIP NAVBAR */}
-      <div className="bg-[#050A17]/95 backdrop-blur-md border-b border-blue-900/30">
+      <div className="bg-[#050A17] border-b border-blue-900/30">
         <div className="w-full max-w-[1320px] mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
           {/* Brand Area: Official Treel Logo + Separator + TMIP Logo */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0 mr-2 xl:mr-5">

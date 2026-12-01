@@ -72,7 +72,7 @@ export function MasterHeader() {
       <EcosystemBar />
 
       {/* 2. MAIN PRODUCTION NAVIGATION BAR */}
-      <div className="bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E5DFD7]">
+      <div className="bg-[#FAF7F2] border-b border-[#E5DFD7]">
         <div className="w-full max-w-[1320px] mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
           {/* Brand Logo */}
           <Link prefetch={false} href="/" className="flex items-center group shrink-0 mr-2 xl:mr-5">

@@ -32,7 +32,7 @@ export function PersonalHeader() {
       <EcosystemBar />
 
       {/* Main Nav */}
-      <div className="border-b border-black/[0.06] bg-white/95 backdrop-blur-md font-manrope">
+      <div className="border-b border-black/[0.06] bg-white font-manrope">
         <div className="w-full max-w-[1320px] mx-auto px-3 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between">
           {/* Brand Area */}
           <div className="flex items-center gap-2 sm:gap-4 shrink-0 min-w-0 mr-2 xl:mr-5">

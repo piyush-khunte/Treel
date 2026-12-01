@@ -91,7 +91,7 @@ export function CookieBanner() {
       {!hasConsent && !showConfigModal && (
         <aside
           aria-label="Cookie and Privacy Consent"
-          className="fixed bottom-0 inset-x-0 sm:bottom-6 sm:left-6 sm:inset-x-auto sm:max-w-md z-50 bg-[#0F1419]/95 sm:bg-[#0F1419] backdrop-blur-md sm:backdrop-blur-none text-[#FAF7F2] py-2.5 px-3 sm:p-5 shadow-2xl border-t sm:border border-[#D5573B]/30 sm:rounded-2xl animate-in slide-in-from-bottom duration-300"
+          className="fixed bottom-0 inset-x-0 sm:bottom-6 sm:left-6 sm:inset-x-auto sm:max-w-md z-50 bg-[#0F1419] text-[#FAF7F2] py-2.5 px-3 sm:p-5 shadow-2xl border-t sm:border border-[#D5573B]/30 sm:rounded-2xl animate-in slide-in-from-bottom duration-300"
         >
           {/* Mobile compact bottom bar (< sm) */}
           <div className="flex flex-col gap-2 sm:hidden">
