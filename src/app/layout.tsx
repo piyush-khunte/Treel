@@ -159,7 +159,27 @@ export default function RootLayout({
         ) : null}
       </head>
       <body className="min-h-screen flex flex-col antialiased selection:bg-[#D5573B]/20 selection:text-[#FAF7F2]">
-      <script src="https://www.magicflowai.io/chatbot.js"></script>
+        {/* MagicFlow chatbot: loaded on first interaction (or after 8s) so its
+            iframe does not block the main thread during page load. */}
+        <Script id="magicflow-chatbot-loader" strategy="afterInteractive">
+          {`
+            (function () {
+              var loaded = false;
+              var events = ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'keydown'];
+              function loadChatbot() {
+                if (loaded) return;
+                loaded = true;
+                events.forEach(function (ev) { window.removeEventListener(ev, loadChatbot); });
+                var s = document.createElement('script');
+                s.src = 'https://www.magicflowai.io/chatbot.js';
+                s.async = true;
+                document.body.appendChild(s);
+              }
+              events.forEach(function (ev) { window.addEventListener(ev, loadChatbot, { once: true, passive: true }); });
+              setTimeout(loadChatbot, 8000);
+            })();
+          `}
+        </Script>
         <CartProvider>
           <a
             href="#main-content"
