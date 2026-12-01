@@ -236,8 +236,8 @@ export default function OemOverviewPage() {
             <div className="lg:col-span-7 order-2 lg:order-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-6 rounded-xl bg-white/[0.02] border border-white/10 space-y-2">
                 <div className="text-xs font-mono uppercase text-[#D5573B] font-semibold">Compliance</div>
-                <h3 className="font-fraunces text-lg text-[#FAF7F2]">ISO 21750 &amp; AIS-110</h3>
-                <p className="text-xs text-[#94A3B8] leading-relaxed">Certified for passenger vehicle OEM homologation, meeting mandatory tyre monitoring statutory standards.</p>
+                <h3 className="font-fraunces text-lg text-[#FAF7F2]">ISO 21750 &amp; AIS-110 (In progress)</h3>
+                <p className="text-xs text-[#94A3B8] leading-relaxed">Working towards passenger vehicle OEM homologation under the tyre monitoring statutory standards.</p>
               </div>
               <div className="p-6 rounded-xl bg-white/[0.02] border border-white/10 space-y-2">
                 <div className="text-xs font-mono uppercase text-[#D5573B] font-semibold">In-Cabin UX</div>

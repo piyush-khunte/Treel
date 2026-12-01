@@ -40,7 +40,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-1",
     "srNo": 1,
-    "name": "JK Truck Wheels Centre \u2014 Vijayawada",
+    "name": "JK Truck Wheels Centre, Vijayawada",
     "city": "Vijayawada",
     "state": "Andhra Pradesh",
     "category": "Truck Wheels Centre",
@@ -64,7 +64,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-2",
     "srNo": 2,
-    "name": "JK Truck Wheels Centre \u2014 Karaikal",
+    "name": "JK Truck Wheels Centre, Karaikal",
     "city": "Karaikal",
     "state": "Puducherry",
     "category": "Truck Wheels Centre",
@@ -88,7 +88,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-3",
     "srNo": 3,
-    "name": "JK Truck Wheels Centre \u2014 Bangalore",
+    "name": "JK Truck Wheels Centre, Bangalore",
     "city": "Bangalore",
     "state": "Karnataka",
     "category": "Truck Wheels Centre",
@@ -112,7 +112,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-4",
     "srNo": 4,
-    "name": "JK Truck Wheels Centre \u2014 Salem",
+    "name": "JK Truck Wheels Centre, Salem",
     "city": "Salem",
     "state": "Tamil Nadu",
     "category": "Truck Wheels Centre",
@@ -136,7 +136,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-5",
     "srNo": 5,
-    "name": "JK Truck Wheels Centre \u2014 Nimbahera",
+    "name": "JK Truck Wheels Centre, Nimbahera",
     "city": "Nimbahera",
     "state": "Rajasthan",
     "category": "Truck Wheels Centre",
@@ -160,7 +160,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-6",
     "srNo": 6,
-    "name": "JK Truck Wheels Centre \u2014 Kharagpur",
+    "name": "JK Truck Wheels Centre, Kharagpur",
     "city": "Kharagpur",
     "state": "West Bengal",
     "category": "Truck Wheels Centre",
@@ -184,7 +184,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-7",
     "srNo": 7,
-    "name": "JK Truck Wheels Centre \u2014 Hyderabad",
+    "name": "JK Truck Wheels Centre, Hyderabad",
     "city": "Hyderabad",
     "state": "Telangana",
     "category": "Truck Wheels Centre",
@@ -208,7 +208,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-8",
     "srNo": 8,
-    "name": "JK Truck Wheels Centre \u2014 Karur",
+    "name": "JK Truck Wheels Centre, Karur",
     "city": "Karur",
     "state": "Tamil Nadu",
     "category": "Truck Wheels Centre",
@@ -232,7 +232,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-9",
     "srNo": 9,
-    "name": "JK Truck Wheels Centre \u2014 Dhule",
+    "name": "JK Truck Wheels Centre, Dhule",
     "city": "Dhule",
     "state": "Maharashtra",
     "category": "Truck Wheels Centre",
@@ -256,7 +256,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-10",
     "srNo": 10,
-    "name": "JK Truck Wheels Centre \u2014 Jodhpur",
+    "name": "JK Truck Wheels Centre, Jodhpur",
     "city": "Jodhpur",
     "state": "Rajasthan",
     "category": "Truck Wheels Centre",
@@ -280,7 +280,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-11",
     "srNo": 11,
-    "name": "JK Truck Wheels Centre \u2014 Raipur",
+    "name": "JK Truck Wheels Centre, Raipur",
     "city": "Raipur",
     "state": "Chhattisgarh",
     "category": "Truck Wheels Centre",
@@ -304,7 +304,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-12",
     "srNo": 12,
-    "name": "JK Truck Wheels Centre \u2014 Rewari",
+    "name": "JK Truck Wheels Centre, Rewari",
     "city": "Rewari",
     "state": "Haryana",
     "category": "Truck Wheels Centre",
@@ -328,7 +328,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-13",
     "srNo": 13,
-    "name": "JK Truck Wheels Centre \u2014 Thiruchengode",
+    "name": "JK Truck Wheels Centre, Thiruchengode",
     "city": "Thiruchengode",
     "state": "Tamil Nadu",
     "category": "Truck Wheels Centre",
@@ -352,7 +352,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-14",
     "srNo": 14,
-    "name": "JK Truck Wheels Centre \u2014 Trichy",
+    "name": "JK Truck Wheels Centre, Trichy",
     "city": "Trichy",
     "state": "Tamil Nadu",
     "category": "Truck Wheels Centre",
@@ -376,7 +376,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-15",
     "srNo": 15,
-    "name": "JK Truck Wheels Centre \u2014 Jaipur",
+    "name": "JK Truck Wheels Centre, Jaipur",
     "city": "Jaipur",
     "state": "Rajasthan",
     "category": "Truck Wheels Centre",
@@ -400,7 +400,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-16",
     "srNo": 16,
-    "name": "JK Truck Wheels Centre \u2014 Sangrur",
+    "name": "JK Truck Wheels Centre, Sangrur",
     "city": "Sangrur",
     "state": "Punjab",
     "category": "Truck Wheels Centre",
@@ -424,7 +424,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-17",
     "srNo": 17,
-    "name": "JK Truck Wheels Centre \u2014 Sankari",
+    "name": "JK Truck Wheels Centre, Sankari",
     "city": "Sankari",
     "state": "Tamil Nadu",
     "category": "Truck Wheels Centre",
@@ -448,7 +448,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-18",
     "srNo": 18,
-    "name": "JK Truck Wheels Centre \u2014 Puducherry",
+    "name": "JK Truck Wheels Centre, Puducherry",
     "city": "Puducherry",
     "state": "Puducherry",
     "category": "Truck Wheels Centre",
@@ -472,7 +472,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-19",
     "srNo": 19,
-    "name": "JK Truck Wheels Centre \u2014 Jamshedpur",
+    "name": "JK Truck Wheels Centre, Jamshedpur",
     "city": "Jamshedpur",
     "state": "Jharkhand",
     "category": "Truck Wheels Centre",
@@ -496,7 +496,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-20",
     "srNo": 20,
-    "name": "JK Truck Wheels Centre \u2014 Bangalore",
+    "name": "JK Truck Wheels Centre, Bangalore",
     "city": "Bangalore",
     "state": "Karnataka",
     "category": "Truck Wheels Centre",
@@ -520,7 +520,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-21",
     "srNo": 21,
-    "name": "JK Truck Wheels Centre \u2014 Muzzafarpur",
+    "name": "JK Truck Wheels Centre, Muzzafarpur",
     "city": "Muzzafarpur",
     "state": "Bihar",
     "category": "Truck Wheels Centre",
@@ -544,7 +544,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-22",
     "srNo": 22,
-    "name": "JK Truck Wheels Centre \u2014 Jaipur",
+    "name": "JK Truck Wheels Centre, Jaipur",
     "city": "Jaipur",
     "state": "Rajasthan",
     "category": "Truck Wheels Centre",
@@ -568,7 +568,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-23",
     "srNo": 23,
-    "name": "JK Truck Wheels Centre \u2014 Nagpur",
+    "name": "JK Truck Wheels Centre, Nagpur",
     "city": "Nagpur",
     "state": "Maharashtra",
     "category": "Truck Wheels Centre",
@@ -592,7 +592,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-24",
     "srNo": 24,
-    "name": "JK Truck Wheels Centre \u2014 Coimbatore",
+    "name": "JK Truck Wheels Centre, Coimbatore",
     "city": "Coimbatore",
     "state": "Tamil Nadu",
     "category": "Truck Wheels Centre",
@@ -616,7 +616,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-25",
     "srNo": 25,
-    "name": "JK Truck Wheels Centre \u2014 Namakkal",
+    "name": "JK Truck Wheels Centre, Namakkal",
     "city": "Namakkal",
     "state": "Tamil Nadu",
     "category": "Truck Wheels Centre",
@@ -640,7 +640,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-26",
     "srNo": 26,
-    "name": "JK Truck Wheels Centre \u2014 Chandrapur",
+    "name": "JK Truck Wheels Centre, Chandrapur",
     "city": "Chandrapur",
     "state": "Maharashtra",
     "category": "Truck Wheels Centre",
@@ -664,7 +664,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-27",
     "srNo": 27,
-    "name": "JK Truck Wheels Centre \u2014 Indore",
+    "name": "JK Truck Wheels Centre, Indore",
     "city": "Indore",
     "state": "Madhya Pradesh",
     "category": "Truck Wheels Centre",
@@ -688,7 +688,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-28",
     "srNo": 28,
-    "name": "JK Truck Wheels Centre \u2014 Jaipur",
+    "name": "JK Truck Wheels Centre, Jaipur",
     "city": "Jaipur",
     "state": "Rajasthan",
     "category": "Truck Wheels Centre",
@@ -712,7 +712,7 @@ export const SURAKSHA_CENTRES: SurakshaCentre[] = [
   {
     "id": "twc-29",
     "srNo": 29,
-    "name": "JK Truck Wheels Centre \u2014 Barani",
+    "name": "JK Truck Wheels Centre, Barani",
     "city": "Barani",
     "state": "Tamil Nadu",
     "category": "Truck Wheels Centre",
@@ -746,7 +746,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-1",
         "srNo": 1,
-        "name": "JK Truck Wheels Centre \u2014 Vijayawada",
+        "name": "JK Truck Wheels Centre, Vijayawada",
         "city": "Vijayawada",
         "state": "Andhra Pradesh",
         "category": "Truck Wheels Centre",
@@ -779,7 +779,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-2",
         "srNo": 2,
-        "name": "JK Truck Wheels Centre \u2014 Karaikal",
+        "name": "JK Truck Wheels Centre, Karaikal",
         "city": "Karaikal",
         "state": "Puducherry",
         "category": "Truck Wheels Centre",
@@ -812,7 +812,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-3",
         "srNo": 3,
-        "name": "JK Truck Wheels Centre \u2014 Bangalore",
+        "name": "JK Truck Wheels Centre, Bangalore",
         "city": "Bangalore",
         "state": "Karnataka",
         "category": "Truck Wheels Centre",
@@ -836,7 +836,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-8",
         "srNo": 8,
-        "name": "JK Truck Wheels Centre \u2014 Karur",
+        "name": "JK Truck Wheels Centre, Karur",
         "city": "Karur",
         "state": "Tamil Nadu",
         "category": "Truck Wheels Centre",
@@ -860,7 +860,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-20",
         "srNo": 20,
-        "name": "JK Truck Wheels Centre \u2014 Bangalore",
+        "name": "JK Truck Wheels Centre, Bangalore",
         "city": "Bangalore",
         "state": "Karnataka",
         "category": "Truck Wheels Centre",
@@ -893,7 +893,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-4",
         "srNo": 4,
-        "name": "JK Truck Wheels Centre \u2014 Salem",
+        "name": "JK Truck Wheels Centre, Salem",
         "city": "Salem",
         "state": "Tamil Nadu",
         "category": "Truck Wheels Centre",
@@ -917,7 +917,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-13",
         "srNo": 13,
-        "name": "JK Truck Wheels Centre \u2014 Thiruchengode",
+        "name": "JK Truck Wheels Centre, Thiruchengode",
         "city": "Thiruchengode",
         "state": "Tamil Nadu",
         "category": "Truck Wheels Centre",
@@ -941,7 +941,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-17",
         "srNo": 17,
-        "name": "JK Truck Wheels Centre \u2014 Sankari",
+        "name": "JK Truck Wheels Centre, Sankari",
         "city": "Sankari",
         "state": "Tamil Nadu",
         "category": "Truck Wheels Centre",
@@ -965,7 +965,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-25",
         "srNo": 25,
-        "name": "JK Truck Wheels Centre \u2014 Namakkal",
+        "name": "JK Truck Wheels Centre, Namakkal",
         "city": "Namakkal",
         "state": "Tamil Nadu",
         "category": "Truck Wheels Centre",
@@ -998,7 +998,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-5",
         "srNo": 5,
-        "name": "JK Truck Wheels Centre \u2014 Nimbahera",
+        "name": "JK Truck Wheels Centre, Nimbahera",
         "city": "Nimbahera",
         "state": "Rajasthan",
         "category": "Truck Wheels Centre",
@@ -1031,7 +1031,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-6",
         "srNo": 6,
-        "name": "JK Truck Wheels Centre \u2014 Kharagpur",
+        "name": "JK Truck Wheels Centre, Kharagpur",
         "city": "Kharagpur",
         "state": "West Bengal",
         "category": "Truck Wheels Centre",
@@ -1064,7 +1064,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-7",
         "srNo": 7,
-        "name": "JK Truck Wheels Centre \u2014 Hyderabad",
+        "name": "JK Truck Wheels Centre, Hyderabad",
         "city": "Hyderabad",
         "state": "Telangana",
         "category": "Truck Wheels Centre",
@@ -1097,7 +1097,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-9",
         "srNo": 9,
-        "name": "JK Truck Wheels Centre \u2014 Dhule",
+        "name": "JK Truck Wheels Centre, Dhule",
         "city": "Dhule",
         "state": "Maharashtra",
         "category": "Truck Wheels Centre",
@@ -1130,7 +1130,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-10",
         "srNo": 10,
-        "name": "JK Truck Wheels Centre \u2014 Jodhpur",
+        "name": "JK Truck Wheels Centre, Jodhpur",
         "city": "Jodhpur",
         "state": "Rajasthan",
         "category": "Truck Wheels Centre",
@@ -1163,7 +1163,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-11",
         "srNo": 11,
-        "name": "JK Truck Wheels Centre \u2014 Raipur",
+        "name": "JK Truck Wheels Centre, Raipur",
         "city": "Raipur",
         "state": "Chhattisgarh",
         "category": "Truck Wheels Centre",
@@ -1196,7 +1196,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-12",
         "srNo": 12,
-        "name": "JK Truck Wheels Centre \u2014 Rewari",
+        "name": "JK Truck Wheels Centre, Rewari",
         "city": "Rewari",
         "state": "Haryana",
         "category": "Truck Wheels Centre",
@@ -1229,7 +1229,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-14",
         "srNo": 14,
-        "name": "JK Truck Wheels Centre \u2014 Trichy",
+        "name": "JK Truck Wheels Centre, Trichy",
         "city": "Trichy",
         "state": "Tamil Nadu",
         "category": "Truck Wheels Centre",
@@ -1262,7 +1262,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-15",
         "srNo": 15,
-        "name": "JK Truck Wheels Centre \u2014 Jaipur",
+        "name": "JK Truck Wheels Centre, Jaipur",
         "city": "Jaipur",
         "state": "Rajasthan",
         "category": "Truck Wheels Centre",
@@ -1286,7 +1286,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-22",
         "srNo": 22,
-        "name": "JK Truck Wheels Centre \u2014 Jaipur",
+        "name": "JK Truck Wheels Centre, Jaipur",
         "city": "Jaipur",
         "state": "Rajasthan",
         "category": "Truck Wheels Centre",
@@ -1310,7 +1310,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-28",
         "srNo": 28,
-        "name": "JK Truck Wheels Centre \u2014 Jaipur",
+        "name": "JK Truck Wheels Centre, Jaipur",
         "city": "Jaipur",
         "state": "Rajasthan",
         "category": "Truck Wheels Centre",
@@ -1343,7 +1343,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-16",
         "srNo": 16,
-        "name": "JK Truck Wheels Centre \u2014 Sangrur",
+        "name": "JK Truck Wheels Centre, Sangrur",
         "city": "Sangrur",
         "state": "Punjab",
         "category": "Truck Wheels Centre",
@@ -1376,7 +1376,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-18",
         "srNo": 18,
-        "name": "JK Truck Wheels Centre \u2014 Puducherry",
+        "name": "JK Truck Wheels Centre, Puducherry",
         "city": "Puducherry",
         "state": "Puducherry",
         "category": "Truck Wheels Centre",
@@ -1409,7 +1409,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-19",
         "srNo": 19,
-        "name": "JK Truck Wheels Centre \u2014 Jamshedpur",
+        "name": "JK Truck Wheels Centre, Jamshedpur",
         "city": "Jamshedpur",
         "state": "Jharkhand",
         "category": "Truck Wheels Centre",
@@ -1442,7 +1442,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-21",
         "srNo": 21,
-        "name": "JK Truck Wheels Centre \u2014 Muzzafarpur",
+        "name": "JK Truck Wheels Centre, Muzzafarpur",
         "city": "Muzzafarpur",
         "state": "Bihar",
         "category": "Truck Wheels Centre",
@@ -1475,7 +1475,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-23",
         "srNo": 23,
-        "name": "JK Truck Wheels Centre \u2014 Nagpur",
+        "name": "JK Truck Wheels Centre, Nagpur",
         "city": "Nagpur",
         "state": "Maharashtra",
         "category": "Truck Wheels Centre",
@@ -1508,7 +1508,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-24",
         "srNo": 24,
-        "name": "JK Truck Wheels Centre \u2014 Coimbatore",
+        "name": "JK Truck Wheels Centre, Coimbatore",
         "city": "Coimbatore",
         "state": "Tamil Nadu",
         "category": "Truck Wheels Centre",
@@ -1541,7 +1541,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-26",
         "srNo": 26,
-        "name": "JK Truck Wheels Centre \u2014 Chandrapur",
+        "name": "JK Truck Wheels Centre, Chandrapur",
         "city": "Chandrapur",
         "state": "Maharashtra",
         "category": "Truck Wheels Centre",
@@ -1574,7 +1574,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-27",
         "srNo": 27,
-        "name": "JK Truck Wheels Centre \u2014 Indore",
+        "name": "JK Truck Wheels Centre, Indore",
         "city": "Indore",
         "state": "Madhya Pradesh",
         "category": "Truck Wheels Centre",
@@ -1607,7 +1607,7 @@ export const CENTRE_CLUSTERS: CentreCluster[] = [
       {
         "id": "twc-29",
         "srNo": 29,
-        "name": "JK Truck Wheels Centre \u2014 Barani",
+        "name": "JK Truck Wheels Centre, Barani",
         "city": "Barani",
         "state": "Tamil Nadu",
         "category": "Truck Wheels Centre",
