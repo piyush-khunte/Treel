@@ -176,7 +176,7 @@ export default function SurakshaWhySurakshaPage() {
             </div>
 
             <p className="text-sm font-semibold text-[#451A03]">
-              Total 9 to 12 months savings: Typically ₹40,000–₹70,000, easily exceeding initial kit investment.
+              Total 9 to 12 months savings: Approximately ₹28,000–₹30,000 for a typical 10-wheeler, more than covering the kit investment.
             </p>
 
             <div className="pt-4 border-t-2 border-[#EA580C]/20 flex items-center justify-between flex-wrap gap-4">
