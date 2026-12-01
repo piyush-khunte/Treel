@@ -102,7 +102,24 @@ function classify(blog: MongoBlog, index: ScopeIndex): PersonalBlogScope {
     return { scope: "tmip", redirectTo: null };
   }
 
-  if (SURAKSHA_CATEGORIES.has(category) || text.includes("suraksha")) {
+  // Research papers / whitepapers belong to the corporate resources section.
+  if (
+    category.includes("research") ||
+    category.includes("whitepaper") ||
+    slug.includes("whitepaper") ||
+    text.includes("whitepaper")
+  ) {
+    return { scope: "tmip", redirectTo: null };
+  }
+
+  // Truck and commercial-vehicle topics (GST, FASTag, tolls, scrappage, fleets) are not
+  // for car and two-wheeler owners, even when they are filed under a generic category.
+  const TRUCK_TOPIC = /\b(truck|trucks|trucking|fleet|fleets|gst|fastag|toll|tolls|scrappage|owner-driver|owner-drivers|commercial vehicle)\b/;
+  if (
+    SURAKSHA_CATEGORIES.has(category) ||
+    text.includes("suraksha") ||
+    TRUCK_TOPIC.test(`${text} ${slug.replace(/-/g, " ")}`)
+  ) {
     return { scope: "suraksha", redirectTo: null };
   }
 

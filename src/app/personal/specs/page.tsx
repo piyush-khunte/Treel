@@ -45,7 +45,7 @@ export default function PersonalSpecsPage() {
     { spec: "Height", value: "8 mm" },
     { spec: "Housing material", value: "Aluminum alloy with polymer O-ring seal" },
     { spec: "Waterproof rating", value: "IP67" },
-    { spec: "Certifications", value: "ARAI, BIS Registration" },
+    { spec: "Certifications", value: "ARAI Certified" },
     { spec: "Compatible valve stems", value: "Standard Schrader valves (passenger vehicles)" },
   ];
 
@@ -275,13 +275,13 @@ export default function PersonalSpecsPage() {
               <div className="p-6 rounded-2xl bg-[#F9FAFB] border border-black/[0.06] space-y-2">
                 <div className="font-extrabold text-[#2563EB] text-lg">BIS</div>
                 <p className="text-[#6B7280] text-xs sm:text-sm leading-relaxed">
-                  Bureau of Indian Standards registration
+                  Bureau of Indian Standards registration (in progress)
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-[#F9FAFB] border border-black/[0.06] space-y-2">
                 <div className="font-extrabold text-[#2563EB] text-lg">CE</div>
                 <p className="text-[#6B7280] text-xs sm:text-sm leading-relaxed">
-                  European conformity marking (for future EU sales)
+                  European conformity marking (in progress, for future EU sales)
                 </p>
               </div>
             </div>

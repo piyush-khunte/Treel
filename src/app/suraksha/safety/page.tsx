@@ -95,7 +95,7 @@ export default function SurakshaSafetyPage() {
                 </div>
                 <div className="space-y-2 text-sm text-[#78350F]">
                   <div><strong className="text-[#451A03]">What:</strong> Pressure gradually drops over hours (nail puncture, valve leak, sidewall crack)</div>
-                  <div><strong className="text-[#451A03]">Warning window:</strong> Usually 12-48 hours before critical failure</div>
+                  <div><strong className="text-[#451A03]">Warning window:</strong> Early alerts, well before critical failure</div>
                   <div><strong className="text-[#451A03]">Display shows:</strong> Yellow pressure indicator, gradual decrease alert</div>
                 </div>
               </div>
@@ -146,16 +146,16 @@ export default function SurakshaSafetyPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="p-6 rounded-lg bg-[#FEF3C7] border-2 border-[#DC2626]/20 shadow-sm space-y-2">
-                <div className="font-anton text-4xl text-[#DC2626]">40%</div>
+                <div className="font-anton text-4xl text-[#DC2626]">~2–2.5%</div>
                 <p className="text-sm text-[#451A03] font-medium leading-relaxed">
-                  of truck accidents in India involve tyre failures (Source: Ministry of Road Transport & Highways)
+                  of road accidents in India are tied to tyre failures nationwide (Source: Ministry of Road Transport &amp; Highways)
                 </p>
               </div>
 
               <div className="p-6 rounded-lg bg-[#FEF3C7] border-2 border-[#DC2626]/20 shadow-sm space-y-2">
-                <div className="font-anton text-4xl text-[#DC2626]">10%+</div>
+                <div className="font-anton text-4xl text-[#DC2626]">~10%</div>
                 <p className="text-sm text-[#451A03] font-medium leading-relaxed">
-                  of highway crashes on expressways involve tyre failures, where high speeds make blowouts far deadlier (Source: MoRTH)
+                  of road accidents on high-speed highways are tied to tyre failures, where high speeds make blowouts far deadlier (Source: MoRTH)
                 </p>
               </div>
 
@@ -167,9 +167,9 @@ export default function SurakshaSafetyPage() {
               </div>
 
               <div className="p-6 rounded-lg bg-[#FEF3C7] border-2 border-[#DC2626]/20 shadow-sm space-y-2">
-                <div className="font-anton text-4xl text-[#0891B2]">60%</div>
+                <div className="font-anton text-4xl text-[#0891B2]">EARLY</div>
                 <p className="text-sm text-[#451A03] font-medium leading-relaxed">
-                  of tyre-related fatalities are preventable with monitoring (industry estimates)
+                  is when most tyre failures show warning signs, like slow pressure loss or rising heat. Monitoring catches them before they turn dangerous.
                 </p>
               </div>
             </div>

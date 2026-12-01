@@ -89,7 +89,7 @@ export const SEED_EVENTS: EventItemRecord[] = [
     isOnline: true,
     excerpt: "Technical walkthrough on configuring sub-second thermal telemetry to flag micro-leaks before roadside tyre blowouts occur.",
     about: [
-      "Roadside tyre failures remain the number-one driver of unscheduled commercial vehicle downtime in India, causing severe delays, cargo loss, and highway accidents. Yet over 85% of catastrophic carcass failures show distinct thermodynamic anomalies hours before failure.",
+      "Roadside tyre failures remain the number-one driver of unscheduled commercial vehicle downtime in India, causing severe delays, cargo loss, and highway accidents. Yet most catastrophic carcass failures show thermal anomalies before they happen.",
       "In this live 75-minute technical masterclass, Treel's systems engineering team demonstrates how to transition from reactive roadside repairs to deterministic maintenance schedules using live Vehicle Digital Twins."
     ],
     agenda: [

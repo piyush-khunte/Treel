@@ -33,13 +33,13 @@
     "slug": "fuel-right-pressure",
     "title": "How Proper Tyre Pressure Saves Fuel",
     "category": "Fuel efficiency",
-    "excerpt": "Rolling resistance is directly tied to tyre pressure. Every 10 PSI drop increases diesel consumption by 1.5%.",
+    "excerpt": "Rolling resistance is directly tied to tyre pressure. Running underinflated tyres can increase diesel consumption by 0.5% to 1%.",
     "author": "Engineering Team",
     "date": "September 2026",
     "readTime": "6 min read",
     "status": "Published",
     "keyTakeaway": "Under-inflation flexes tyre rubber continuously, converting valuable diesel combustion directly into wasted road friction heat.",
-    "content": "<h3>The Science of Rolling Resistance</h3><p>Every commercial radial tyre requires sufficient air pressure to maintain its designed structural profile. When a tyre is 10 PSI below placard recommendation, tyre deflection increases by over 12%. This continuous rubber flexing generates mechanical hysteresis, friction within the rubber compound that directly opposes vehicle forward motion.</p><h3>The Financial Impact on Single-Truck Operators</h3><p>For an owner-operator driving 12,000 kilometres per month with diesel at ₹90/litre, a 1.5% to 2% increase in fuel consumption translates to over ₹20,000 to ₹25,000 in preventable losses every single year. Maintaining optimal cold tyre pressure pays for your maintenance and insurance costs.</p><h3>Cold vs Hot Inflation Rules</h3><p>Never bleed air from hot tyres during highway stops. Air expansion during transit is normal and engineered into radial tyre pressure envelopes. If you bleed air while hot, once the tyre cools down at depot, it will operate severely under-inflated on your next leg.</p>"
+    "content": "<h3>The Science of Rolling Resistance</h3><p>Every commercial radial tyre requires sufficient air pressure to maintain its designed structural profile. When a tyre is 10 PSI below placard recommendation, tyre deflection increases by over 12%. This continuous rubber flexing generates mechanical hysteresis, friction within the rubber compound that directly opposes vehicle forward motion.</p><h3>The Financial Impact on Single-Truck Operators</h3><p>For a typical 10-wheeler with a monthly fuel bill of ₹80,000 to ₹1,20,000, a 0.5% to 1% increase in fuel consumption adds up to roughly ₹5,000 to ₹14,000 in preventable losses every year. Maintaining optimal cold tyre pressure pays for your maintenance and insurance costs.</p><h3>Cold vs Hot Inflation Rules</h3><p>Never bleed air from hot tyres during highway stops. Air expansion during transit is normal and engineered into radial tyre pressure envelopes. If you bleed air while hot, once the tyre cools down at depot, it will operate severely under-inflated on your next leg.</p>"
   },
   {
     "_id": "sur_4",

@@ -191,7 +191,7 @@ export function SurakshaEmiCalculator() {
               </div>
               <div className="flex items-center gap-2 text-[#451A03] font-semibold">
                 <CheckCircle2 className="w-4 h-4 text-[#10B981] flex-shrink-0" />
-                <span>Instant approval at 600+ Truck Wheels centres</span>
+                <span>Apply at 600+ Truck Wheels centres</span>
               </div>
               <div className="flex items-center gap-2 text-[#451A03] font-semibold">
                 <CheckCircle2 className="w-4 h-4 text-[#10B981] flex-shrink-0" />

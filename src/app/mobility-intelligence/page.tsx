@@ -227,7 +227,7 @@ export default function MobilityIntelligencePage() {
               Treel is the mobility intelligence company.
             </h2>
             <p className="text-[#94A3B8] text-base sm:text-lg leading-relaxed font-inter">
-              We are not the only company operating in this category. What we claim, and what our customers validate, is that we operate the platform, own the largest dataset, and are moving fastest to define what mobility intelligence means as an operating discipline. Read our founder note for the fuller story.
+              We are not the only company operating in this category. What we claim, and what our customers validate, is that we operate the platform, hold one of the largest connected commercial vehicle datasets in India, and are moving fastest to define what mobility intelligence means as an operating discipline. Read our founder note for the fuller story.
             </p>
             <div className="pt-4">
               <Button asChild variant="treel" size="lg">

@@ -26,7 +26,7 @@ export const SEED_CASE_STUDIES: TmipCaseStudy[] = [
     metricValue: "0.5–1% Fuel · 6.8% Tyre Life",
     metricLabel: "34% downtime drop across 1,000 linehaul units",
     isFeatured: true,
-    status: "Published",
+    status: "Draft",
     customerProfile:
       "A Tier-1 Pan-India logistics enterprise operating a linehaul fleet of over 1,000 heavy commercial vehicles across long-haul freight corridors. Their operations connect primary manufacturing clusters in western India to distribution hubs across northern, eastern, and southern metropolitan markets.\n\nWith tractors logging between 10,000 and 14,000 kilometres per month, tyre replacement and diesel consumption constitute the two largest controllable line items in their operating expense structure.",
     challenge:
@@ -83,7 +83,7 @@ export const SEED_CASE_STUDIES: TmipCaseStudy[] = [
     challenge:
       "In passenger transit, tyre failures are life-safety hazards. The operator sought to eliminate three critical operational liabilities:\n\n• Expressway thermal blowouts: Concrete highways during summer months caused intense heat buildup in steer and drive tyres, risking catastrophic blowouts at cruising speeds of 90 km/h.\n• Passenger stranding liabilities: Roadside punctures delayed overnight passenger services by hours, causing safety concerns and damaging customer loyalty.\n• Driver habit inconsistencies: Aggressive braking and cornering accelerated uneven tyre wear and caused discomfort for sleeping passengers.",
     solution:
-      "Treel implemented a safety-prioritized TMIP configuration tailored for passenger transport operations:\n\n• In-Cab Safety Telemetry: Drivers receive clear audio-visual alerts on cab console screens 15–20 minutes before a slow leak reaches critical thermal limits.\n• Passenger Comfort Scoring: Driver scoring algorithms evaluate smooth deceleration, steady throttle, and gentle cornering to optimize passenger ride quality.",
+      "Treel implemented a safety-prioritized TMIP configuration tailored for passenger transport operations:\n\n• In-Cab Safety Telemetry: Drivers receive clear audio-visual alerts on cab console screens early, before a slow leak reaches critical thermal limits.\n• Passenger Comfort Scoring: Driver scoring algorithms evaluate smooth deceleration, steady throttle, and gentle cornering to optimize passenger ride quality.",
     quote: {
       text: "When forty passengers are asleep in a coach doing 90 km/h on an expressway, safety is everything. TMIP took the guesswork out of tyre condition. In eighteen months, we haven't had a single roadside tyre emergency.",
       author: "Managing Director",
@@ -115,7 +115,7 @@ export const SEED_CASE_STUDIES: TmipCaseStudy[] = [
         desc: "Prevented emergency passenger-stranding events, ensuring uninterrupted intercity timetable reliability."
       }
     ],
-    content: `<h3>What changed</h3><p>Across 18 months of monitored highway operations, the coach fleet experienced zero high-speed tyre blowouts. Early warning alerts allowed drivers to execute controlled stops at scheduled highway food plazas for technician tyre changes.</p><p>Standardized tyre pressure compliance across the fleet reduced rolling friction, resulting in a 0.5% reduction in diesel consumption and elevating overall timetable punctuality to 99.6%.</p><h3>Life on TMIP</h3><p>Depot technicians perform automated pre-trip tyre health inspections on tablet terminals prior to every evening departure. Operations controllers in Pune and Bangalore monitor live passenger comfort scores and corridor thermal alerts in real time, proactively coaching drivers on route management.</p>`
+    content: `<h3>What changed</h3><p>Across 18 months of monitored highway operations, the coach fleet experienced zero high-speed tyre blowouts. Early warning alerts allowed drivers to execute controlled stops at scheduled highway food plazas for technician tyre changes.</p><p>Standardized tyre pressure compliance across the fleet reduced rolling friction, resulting in a 0.5% reduction in diesel consumption and elevating overall timetable punctuality to 99.6%.</p><h3>Life on TMIP</h3><p>Depot technicians perform automated pre-trip tyre health inspections on tablet terminals prior to every evening departure. Operations controllers in Pune monitor live passenger comfort scores and corridor thermal alerts in real time, proactively coaching drivers on route management.</p>`
   },
   {
     _id: "cs_3",
@@ -185,7 +185,7 @@ export const SEED_CASE_STUDIES: TmipCaseStudy[] = [
     challenge:
       "In round-the-clock shift mining, unscheduled downtime is measured in lakhs of rupees per hour. The operator faced three structural challenges:\n\n• Haul ramp bottlenecks: A single tyre failure on a steep, single-lane pit exit halted all trailing dumpers, freezing extraction cycles across the entire pit.\n• Cellular connectivity blackouts: Deep quarry excavations frequently lost cellular signal, causing legacy cloud telematics systems to drop warning signals.\n• Premature OTR tyre scrapping: Undetected slow leaks and uneven load-drag caused intense heat buildup, destroying multi-lakh tyre casings before their first scheduled retread.",
     solution:
-      "Treel deployed ARAI-certified, heavy-duty TMIP industrial sensors with IP68-rated enclosures across all wheel positions. The edge hardware included:\n\n• Offline Edge Buffer: On-vehicle edge gateways processing anomaly models locally with instant cab alarms during zero-signal runs.\n• Thermal Stress Models: Physics-informed algorithms that correlate ambient pit temperatures, axle load, and tyre inflation levels.",
+      "Treel deployed ARAI-certified, heavy-duty TMIP industrial sensors with IP67-rated enclosures across all wheel positions. The edge hardware included:\n\n• Offline Edge Buffer: On-vehicle edge gateways processing anomaly models locally with instant cab alarms during zero-signal runs.\n• Thermal Stress Models: Physics-informed algorithms that correlate ambient pit temperatures, axle load, and tyre inflation levels.",
     quote: {
       text: "In an open-cast pit, one stalled dumper stops twenty other trucks behind it. TMIP gave us the offline reliability we needed to catch heat spikes before a tyre blew on the ramp. It paid for itself in 9 to 12 months.",
       author: "Operations Director",

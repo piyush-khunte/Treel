@@ -16,7 +16,7 @@ import { SurakshaEmiCalculator } from "./emi-calculator";
 export const metadata: Metadata = {
   title: "Suraksha EMI Plans · Zero-Cost Monthly Options",
   description:
-    "Suraksha kit EMI through our NBFC financing partner. Flexible 3, 6, 9, 12, 18, 24-month tenures. Zero-cost EMI available. Minimal documentation with quick approval.",
+    "Suraksha kit EMI through our NBFC financing partner. Flexible 3, 6, 9, 12, 18, 24-month tenures. Zero-cost EMI available. Minimal documentation. Most applications are reviewed within 2 working days.",
   alternates: {
     canonical: "https://treel.in/suraksha/emi",
   },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     images: DEFAULT_OG_IMAGES,
     title: "Suraksha EMI Plans · Zero-Cost Monthly Options",
     description:
-      "Suraksha kit EMI through our NBFC financing partner. Flexible 3, 6, 9, 12, 18, 24-month tenures. Zero-cost EMI available. Minimal documentation with quick approval.",
+      "Suraksha kit EMI through our NBFC financing partner. Flexible 3, 6, 9, 12, 18, 24-month tenures. Zero-cost EMI available. Minimal documentation. Most applications are reviewed within 2 working days.",
     url: "https://treel.in/suraksha/emi",
   },
 };
@@ -153,7 +153,7 @@ export default function SurakshaEmiPage() {
             </SurakshaRotator>
 
             <p className="text-[#78350F] text-lg sm:text-xl leading-relaxed font-rubik font-medium max-w-3xl">
-              Get your Suraksha kit fitted now and pay in easy monthly instalments, with quick approval and minimal paperwork. Use the calculator below to find a plan that suits you.
+              Get your Suraksha kit fitted now and pay in easy monthly instalments, with minimal paperwork. Use the calculator below to find a plan that suits you.
             </p>
           </div>
         </div>

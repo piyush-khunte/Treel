@@ -33,7 +33,7 @@ export async function GET() {
       title: "TMIP Engine 2.4: Predictive Thermal Anomaly Detection & Custom TMS Integrations",
       url: `${baseUrl}/tmip/platform`,
       description:
-        "Announcing major algorithm enhancements to the thermal degradation engine, plus bi-directional event connectors for SAP and custom TMS stacks.",
+        "Announcing major algorithm enhancements to the thermal degradation engine, plus bi-directional event connectors for leading ERP platforms and custom TMS stacks.",
       author: "hello@treel.in (Product Engineering Group)",
       pubDate: new Date("2026-08-28T09:00:00Z").toUTCString(),
     },

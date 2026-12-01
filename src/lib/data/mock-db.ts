@@ -230,7 +230,7 @@ export const HIGHWAY_CENTRES: HighwayCentre[] = [
     lat: 28.7501,
     lng: 77.1423,
     isOpen24h: true,
-    services: ["Suraksha 15-Min Fitment", "Wheel Alignment", "Sensor Calibration", "EMI Spot Approval"]
+    services: ["Suraksha 15-Min Fitment", "Wheel Alignment", "Sensor Calibration", "EMI Application"]
   },
   {
     id: "ctr-02",
@@ -276,7 +276,7 @@ export const HIGHWAY_CENTRES: HighwayCentre[] = [
   },
   {
     id: "ctr-05",
-    name: "JK Truck Care Centre — Madhavaram Freight Terminal",
+    name: "JK Truck Care Centre, Madhavaram Freight Terminal",
     city: "Chennai",
     state: "Tamil Nadu",
     highway: "NH-16 (Chennai-Kolkata Highway)",

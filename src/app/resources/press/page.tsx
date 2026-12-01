@@ -92,7 +92,7 @@ export default async function PressPage() {
                 Media inquiries.
               </h2>
               <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed font-inter">
-                For interview requests, high-resolution product photography, executive commentary on commercial mobility trends, or fact-checking, please contact our communications team. We respond to media queries at the earliest.
+                For interview requests, high-resolution product photography, executive commentary on commercial mobility trends, or fact-checking, please contact our communications team. We respond to media queries as soon as possible.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link

@@ -83,7 +83,7 @@ const technicalSpecs = [
   { spec: "Operating temperature", value: "-20°C to +85°C" },
   { spec: "Sensor waterproof rating", value: "IP65" },
   { spec: "Display waterproof rating", value: "IP54 (splash-resistant)" },
-  { spec: "Certifications", value: "ARAI, BIS Registration" },
+  { spec: "Certifications", value: "ARAI Certified" },
   { spec: "Compatible with", value: "Any truck, any tyre brand" },
   { spec: "Warranty", value: "3 years on sensors, 1 year on display + upgrade kit" },
 ];

@@ -27,10 +27,10 @@ const PAPERS: Record<string, WhitepaperDetail> = {
   "case-study-1000-truck": {
     slug: "case-study-1000-truck",
     topic: "Fleet Operations",
-    title: "The 1,000-Truck Case Study: Operational Payback in Week 11",
+    title: "The 1,000-Truck Case Study: Operational Payback in 9 to 12 Months",
     date: "November 2026",
     length: "18 pages",
-    abstract: "A comprehensive operational deployment analysis of one thousand multi-axle commercial freight trucks equipped with Treel smart valve sensors. The study documents tyre carcass wear reduction, fuel consumption drops of 3.4%, and total system capital expenditure recouped in eleven weeks of continuous freight transport across national logistics corridors.",
+    abstract: "A comprehensive operational deployment analysis of one thousand multi-axle commercial freight trucks equipped with Treel smart valve sensors. The study documents tyre carcass wear reduction, fuel savings of 0.5% to 1%, and total system capital expenditure recouped in 9 to 12 months of continuous freight transport across national logistics corridors.",
     chapters: [
       "01. Baseline Fleet Economics & Unplanned Downtime Analysis",
       "02. Sensor Deployment & Depot Integration Timelines",
@@ -104,6 +104,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const dbPaper = await getWhitepaperBySlug(slug, true);
+  if (!dbPaper && !PAPERS[slug]) {
+    return { title: "Not Found", robots: { index: false, follow: false } };
+  }
   const fallback = PAPERS[slug] || PAPERS["case-study-1000-truck"];
   const title = dbPaper?.title || fallback.title;
   const rawDescription = dbPaper?.excerpt || dbPaper?.description || fallback.abstract;
@@ -133,6 +136,9 @@ export default async function ResearchSlugPage({ params }: { params: Promise<{ s
   const { slug } = await params;
   const anyPaper = await getWhitepaperBySlug(slug, true);
   if (anyPaper && anyPaper.publicationStatus !== "Published") {
+    notFound();
+  }
+  if (!anyPaper && !PAPERS[slug]) {
     notFound();
   }
   const dbPaper = anyPaper;

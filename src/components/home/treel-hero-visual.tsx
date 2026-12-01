@@ -41,7 +41,7 @@ const SLIDES: SlideData[] = [
     category: "Commercial Trucks",
     src: "https://res.cloudinary.com/uwd11u7t/image/upload/f_auto,q_auto:good,w_650/v1792650870/Suraksha__Safety_in_Your_Hands.png",
     mobileSrc: "https://res.cloudinary.com/uwd11u7t/image/upload/f_auto,q_auto:eco,w_380/v1792650870/Suraksha__Safety_in_Your_Hands.png",
-    alt: "Treel Suraksha: DIY Fleet & Truck Safety for India's Owner-Drivers",
+    alt: "Treel Suraksha: Truck Tyre Safety for India's Owner-Drivers",
     href: "/suraksha",
     tagline: "Safety that fits in a driver's hands",
   },

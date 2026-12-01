@@ -1163,7 +1163,7 @@ export function TmipLandingPage() {
                 >
                   TMIP is built for fleets of 10+ vehicles. For 1 to 9 trucks,{" "}
                   <Link href="/suraksha">Suraksha</Link> is the better fit at
-                  ₹17,500 per truck.
+                  ₹17,000 per truck.
                 </p>
 
                 {submitError && (
@@ -2615,7 +2615,7 @@ export function TmipLandingPage() {
               {/* Small Fleet Nudge */}
               <p className={`note-small ${formData.fleet_size === "1-9" ? "show" : ""}`} style={{ marginTop: "12px" }}>
                 TMIP is built for fleets of 10+ vehicles. For 1 to 9 trucks,{" "}
-                <Link href="/suraksha">Suraksha</Link> is the better fit at ₹17,500 per truck.
+                <Link href="/suraksha">Suraksha</Link> is the better fit at ₹17,000 per truck.
               </p>
 
               {/* Attribution Hidden Inputs */}

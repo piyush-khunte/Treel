@@ -855,7 +855,7 @@ export async function sendTmipLeadConfirmationEmail(
     </html>
   `;
 
-  const text = `Thank You for Your Interest in Treel TMIP\n\n${greeting}\n\nWe have received your enterprise inquiry for Treel TMIP Fleet Intelligence. Our team will review your fleet profile and get in touch within 24 business hours to schedule your demonstration.\n\nSummary:\nName: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || "N/A"}\nCompany: ${data.company || "N/A"}\nFleet Size: ${data.fleetSize || "N/A"}\n\nBest regards,\nThe Treel TMIP Team\nhello@treel.in | 1800 833 0233 | https://treel.in\n\nTo manage preferences or unsubscribe from further updates:\n${unsubscribeUrl}`;
+  const text = `Thank You for Your Interest in Treel TMIP\n\n${greeting}\n\nWe have received your enterprise inquiry for Treel TMIP Fleet Intelligence. Our team will review your fleet profile and get back to you to schedule a meeting.\n\nSummary:\nName: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || "N/A"}\nCompany: ${data.company || "N/A"}\nFleet Size: ${data.fleetSize || "N/A"}\n\nBest regards,\nThe Treel TMIP Team\nhello@treel.in | 1800 833 0233 | https://treel.in\n\nTo manage preferences or unsubscribe from further updates:\n${unsubscribeUrl}`;
 
   return sendEmail({
     to: data.email,

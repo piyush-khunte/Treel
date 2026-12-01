@@ -153,7 +153,7 @@ export default function HomePage() {
               One architecture. Three audiences.
             </h2>
             <p className="font-fraunces text-lg sm:text-xl font-normal leading-[1.45] text-[#94A3B8]">
-              Today Treel operates three product families on one shared data infrastructure. All three share the Vehicle Digital Twin architecture, the sensor family, and the operational DNA that binds Treel together.
+              Today Treel operates three product families on one shared data infrastructure: TMIP for enterprise fleets, Suraksha for truck owner-drivers, and Personal TPMS for car and two-wheeler owners. All three share the Vehicle Digital Twin architecture, the sensor family, and the operational DNA that binds Treel together.
             </p>
           </div>
 
@@ -210,7 +210,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <p className="text-[#CBD5E1] text-sm leading-[1.6] font-inter">
-                  A DIY tyre safety kit for India's owner-drivers. Safety, savings, simplicity.
+                  A tyre safety kit for India's owner-drivers. Fits in 15 minutes at any puncture shop. Safety, savings, simplicity.
                 </p>
               </div>
               <div className="pt-8 font-inter text-[13px] font-semibold text-[#E07A5F] inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
@@ -241,7 +241,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <p className="text-[#CBD5E1] text-sm leading-[1.6] font-inter">
-                  Real-time tyre pressure on your phone, vehicle infotainment screen, or dedicated display. Alerts before a puncture. Peace of mind before every drive. Fits any car or two-wheeler.
+                  Real-time tyre pressure on your phone, vehicle infotainment screen, or dedicated display. Alerts before a puncture. Peace of mind before every drive. Two sensors for two-wheelers. Four or five for cars.
                 </p>
               </div>
               <div className="pt-8 font-inter text-[13px] font-semibold text-[#E07A5F] inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all">

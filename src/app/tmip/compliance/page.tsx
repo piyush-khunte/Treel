@@ -179,7 +179,11 @@ export default function TmipCompliancePage() {
               </li>
               <li className="text-[#94A3B8] text-sm sm:text-base leading-relaxed font-ibm-plex flex items-start gap-3">
                 <span className="text-[#3B82F6] mt-0.5 font-bold">•</span>
-                <span><strong className="text-white">ARAI &amp; AIS-004 / AIS-140:</strong> Indian automotive regulatory compliance for in-vehicle telemetry and sensor safety.</span>
+                <span><strong className="text-white">ARAI Certified:</strong> Treel sensors are certified by the Automotive Research Association of India (ARAI).</span>
+              </li>
+              <li className="text-[#94A3B8] text-sm sm:text-base leading-relaxed font-ibm-plex flex items-start gap-3">
+                <span className="text-[#3B82F6] mt-0.5 font-bold">•</span>
+                <span><strong className="text-white">AIS-004 / AIS-140 (In progress):</strong> Indian automotive regulatory requirements for in-vehicle telemetry and sensor safety.</span>
               </li>
             </ul>
           </div>

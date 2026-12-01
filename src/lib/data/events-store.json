@@ -18,7 +18,7 @@
         "time": "09:30 AM – 10:30 AM",
         "title": "Keynote: Beyond GPS, Transforming Commercial Haulage with Wheel Telemetry",
         "speaker": "Manish Ingale (Founder, Treel Mobility)",
-        "desc": "An architectural deep-dive into how sensor ingestion at 24 Hz decodes tire degradation, axle balance, and fuel drag before physical breakdown occurs."
+        "desc": "An architectural deep-dive into how sensor ingestion at 24 Hz decodes tyre degradation, axle balance, and fuel drag before physical breakdown occurs."
       },
       {
         "time": "11:00 AM – 12:30 PM",
@@ -30,7 +30,7 @@
         "time": "02:00 PM – 03:30 PM",
         "title": "Live Hardware & Digital Twin Demonstration",
         "speaker": "Treel Systems Engineering Team",
-        "desc": "Live interactive bench testing of IP69K-rated sensors under high thermal and mechanical stress profiles."
+        "desc": "Live interactive bench testing of IP67-rated sensors under high thermal and mechanical stress profiles."
       }
     ],
     "speakers": [
@@ -66,7 +66,7 @@
     "isOnline": true,
     "excerpt": "Technical walkthrough on configuring sub-second thermal telemetry to flag micro-leaks before roadside tyre blowouts occur.",
     "about": [
-      "Roadside tyre failures remain the number-one driver of unscheduled commercial vehicle downtime in India, causing severe delays, cargo loss, and highway accidents. Yet over 85% of catastrophic carcass failures show distinct thermodynamic anomalies hours before failure.",
+      "Roadside tyre failures remain the number-one driver of unscheduled commercial vehicle downtime in India, causing severe delays, cargo loss, and highway accidents. Yet most catastrophic carcass failures show thermal anomalies before they happen.",
       "In this live 75-minute technical masterclass, Treel's systems engineering team demonstrates how to transition from reactive roadside repairs to deterministic maintenance schedules using live Vehicle Digital Twins."
     ],
     "agenda": [

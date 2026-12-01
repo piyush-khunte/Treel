@@ -86,8 +86,8 @@ const responseTimes = [
   },
   {
     label: "Human agent responses",
-    time: "Within 30 minutes",
-    detail: "Mon–Fri, 8 AM – 8 PM during active business hours",
+    time: "Reply within 2 hours, 8 AM to 8 PM.",
+    detail: "Our team replies 8 AM to 8 PM",
     icon: Clock,
   },
   {

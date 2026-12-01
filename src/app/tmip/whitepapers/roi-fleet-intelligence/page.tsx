@@ -250,7 +250,7 @@ export default async function RoiFleetIntelligencePage() {
                   Early Degradation Diagnostics &amp; Lifecycle Prediction
                 </h3>
                 <p className="text-xs text-[#94A3B8] font-ibm-plex leading-relaxed">
-                  Predictive maintenance algorithms detecting carcass fatigue, thermal anomalies, and pressure drift 24 to 48 hours prior to catastrophic failure.
+                  Predictive maintenance algorithms detecting carcass fatigue, thermal anomalies, and pressure drift well before catastrophic failure.
                 </p>
               </div>
               <Link

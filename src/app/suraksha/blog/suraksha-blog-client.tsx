@@ -60,7 +60,7 @@ const fallbackArticlesData: Article[] = [
     id: "fuel-right-pressure",
     title: "How Proper Tyre Pressure Saves Fuel",
     category: "Fuel efficiency",
-    excerpt: "Rolling resistance is directly tied to tyre pressure. Every 10 PSI drop increases diesel consumption by 1.5%.",
+    excerpt: "Rolling resistance is directly tied to tyre pressure. Running underinflated tyres can increase diesel consumption by 0.5% to 1%.",
     author: "Engineering Team",
     date: "September 2026",
     readTime: "6 min read",

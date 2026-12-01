@@ -105,7 +105,7 @@ export default function TmipSecurityPage() {
 
   const incidentResponseSteps = [
     "Immediate containment and technical impact assessment",
-    "Customer notification within contractual SLA (typically 24-72 hours depending on severity)",
+    "Customer notification within the timelines set in your TMIP agreement",
     "Comprehensive post-incident report within 30 days",
     "Root cause analysis and validated remediation actions",
     "Regulator notification where required by applicable law"

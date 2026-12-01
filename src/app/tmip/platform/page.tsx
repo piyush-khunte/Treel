@@ -114,7 +114,7 @@ const featureCards = [
   },
   {
     title: "Predictive maintenance",
-    desc: "Machine-learning algorithms that pinpoint irregular wear patterns 14 to 21 days before catastrophic tyre failure.",
+    desc: "Machine-learning algorithms that pinpoint irregular wear patterns 15 to 45 days ahead, based on tread life and casing fatigue trends.",
     href: "/tmip/platform/predictive-maintenance",
     icon: Wrench,
   },

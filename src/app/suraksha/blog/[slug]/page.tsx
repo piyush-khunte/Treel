@@ -309,7 +309,7 @@ export default async function SurakshaArticleDetailPage({
                   Real-Time Slow Leak Detection
                 </div>
                 <p className="text-xs text-[#78350F] leading-relaxed">
-                  Over 75% of commercial tyre blowouts originate as slow pinhole punctures. Continuous cab telematics alert the driver in seconds before tyre sidewalls disintegrate.
+                  Many commercial tyre blowouts start as slow pinhole punctures. Continuous cab telematics alert the driver in seconds before tyre sidewalls disintegrate.
                 </p>
               </div>
             </div>

@@ -175,7 +175,7 @@ export const GLOBAL_COUNTRIES: CountryPresence[] = [
     products: [
       "Copperbelt OTR Dumper TPMS",
       "Industrial Heavy Hauler Telematics",
-      "Tire Blowout Risk Mitigation",
+      "Tyre Blowout Risk Mitigation",
     ],
     description:
       "Deployment across Copperbelt open-cast and underground copper mining operations, delivering blowout mitigation and real-time pressure diagnostics.",

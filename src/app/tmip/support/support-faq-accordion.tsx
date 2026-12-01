@@ -45,7 +45,7 @@ const FAQ_ITEMS: FAQItem[] = [
     category: "Escalation",
     question: "What is the escalation procedure if an incident exceeds target response times?",
     answer:
-      "Support tickets are automatically monitored against contractual response SLAs. If an issue nears or crosses defined thresholds, automated alerts trigger escalation to senior engineering duty officers and operations directors. Enterprise tier clients also maintain direct hotline escalation to their dedicated Customer Success Manager.",
+      "Support tickets are automatically monitored against contractual response SLAs. If an issue nears or crosses defined thresholds, automated alerts trigger escalation to senior engineering duty officers and operations directors. Further escalation paths are set out in your TMIP agreement.",
   },
   {
     id: "faq-6",

@@ -335,7 +335,7 @@ export default function TermsPage() {
                   All software, algorithms, Vehicle Digital Twin models, sensor architectures, valve designs, circuit diagrams, trademarks, logos, brand names, website copy, graphics, and documentation are the exclusive intellectual property of <strong className="text-[#FAF7F2] font-semibold">Treel Mobility Solutions Private Limited</strong> or its licensors.
                 </p>
                 <p>
-                  Treel holds certified patents across India, the United States, and the European Union for its proprietary tyre telemetry and predictive thermal pressure algorithms. You are granted a limited, revocable, non-exclusive, non-transferable license to access the website and use purchased hardware in accordance with this Agreement. No rights are granted by implication or estoppel.
+                  Treel&apos;s technology, including its tyre telemetry and predictive thermal pressure algorithms, is protected by patents and patent applications. You are granted a limited, revocable, non-exclusive, non-transferable license to access the website and use purchased hardware in accordance with this Agreement. No rights are granted by implication or estoppel.
                 </p>
               </section>
 

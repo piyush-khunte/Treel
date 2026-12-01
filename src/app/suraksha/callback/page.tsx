@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import React,{ useState } from "react";
 
 const TIME_SLOTS = [
-  "Any time during business hours (9 AM - 6 PM)",
+  "Any time during business hours (8 AM to 8 PM)",
   "Morning (9-11 AM)",
   "Late morning (11 AM-1 PM)",
   "Afternoon (2-4 PM)",

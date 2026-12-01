@@ -463,7 +463,7 @@ export default function TMIPROICalculatorPage() {
                 <div>
                   <div className="flex justify-between items-center mb-2">
                     <label className="text-xs font-jetbrains uppercase tracking-wider text-[#94A3B8]">
-                      Tire Count per Vehicle
+                      Tyre Count per Vehicle
                     </label>
                     <span className="font-jetbrains text-xs text-[#3B82F6] font-medium">
                       Fleet Total: <strong className="font-semibold text-white">{totalFleetTyres.toLocaleString()}</strong> monitored tyres
@@ -663,7 +663,7 @@ export default function TMIPROICalculatorPage() {
                   <div className="p-4 rounded-[4px] bg-[#050A17] border border-slate-400/15 space-y-3">
                     <div className="flex justify-between items-center">
                       <span className="text-xs font-jetbrains uppercase tracking-wider text-[#94A3B8]">
-                        Tire Life Extension
+                        Tyre Life Extension
                       </span>
                       <span className="px-2 py-0.5 bg-blue-500/20 border border-blue-500/40 text-[#3B82F6] rounded font-jetbrains text-xs font-bold">
                         {tyreLifeExtension.toFixed(1)}%

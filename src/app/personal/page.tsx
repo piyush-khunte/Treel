@@ -262,7 +262,7 @@ export default function PersonalPage() {
             </h2>
 
             <p className="text-[#4B5563] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-medium">
-              Real-time tyre monitoring for every personal vehicle. Two sensors for two-wheelers, four or five for cars. Ships within 48 hours.
+              Real-time tyre monitoring for every personal vehicle. Two sensors for two-wheelers, four or five for cars. Ships within 48 hours (excluding weekends).
             </p>
 
             {/* Price block */}

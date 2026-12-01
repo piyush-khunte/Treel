@@ -35,13 +35,13 @@ export default function ProductsPage() {
     {
       feature: "Pricing Model",
       tmip: "Enterprise SaaS contract",
-      suraksha: "₹17,500 one-time kit (10-wheeler)",
-      personal: "From ₹2,199 (2W) to ₹4,499 (4W)",
+      suraksha: "₹17,000 one-time kit (10-wheeler)",
+      personal: "From ₹2,399 (2W). ₹3,749 for a 4-sensor car kit",
     },
     {
       feature: "Installation",
       tmip: "Managed depot deployment",
-      suraksha: "15-minute DIY / Truck Wheels centre",
+      suraksha: "15 minutes at any puncture shop or Truck Wheels centre",
       personal: "10-minute DIY valve-stem install",
     },
     {
@@ -98,7 +98,7 @@ export default function ProductsPage() {
               Three products.<br />One architecture.
             </h1>
             <p className="text-[#94A3B8] text-lg sm:text-xl leading-relaxed font-inter max-w-3xl">
-              Treel operates three product families on one shared data infrastructure. Each carries its own visual language, tone, price point, and audience. All three share the Vehicle Digital Twin architecture, the sensor family, and the operational DNA that binds Treel together.
+              Treel operates three product families on one shared data infrastructure. TMIP for enterprise fleets, Suraksha for truck owner-drivers, and Personal TPMS for car and two-wheeler owners. Each carries its own visual language, tone, price point, and audience. All three share the Vehicle Digital Twin architecture, the sensor family, and the operational DNA that binds Treel together.
             </p>
           </div>
         </div>
@@ -167,7 +167,7 @@ export default function ProductsPage() {
                 </div>
 
                 <p className="text-sm text-slate-300 leading-relaxed font-inter">
-                  ₹17,500 DIY tyre safety kit for India&apos;s owner-drivers. Solar cab display, voice alerts in 6 languages, 15-minute install, and 9-month ROI. No app or monthly fees.
+                  ₹17,000 tyre safety kit (10-wheeler) for India&apos;s owner-drivers. Solar cab display, voice alerts in 6 languages, 15-minute install, and 9-month ROI. No app or monthly fees.
                 </p>
               </div>
 
@@ -204,7 +204,7 @@ export default function ProductsPage() {
                 </div>
 
                 <p className="text-sm text-slate-300 leading-relaxed font-inter">
-                  Real-time tyre pressure on your phone. Alerts before a puncture. ±0.5 PSI accuracy, 2-year battery life, and 10-minute setup. Fits any car, SUV, or motorbike.
+                  Real-time tyre pressure on your phone. Alerts before a puncture. ±0.5 PSI accuracy, 2-year battery life, and 10-minute setup. Two sensors for two-wheelers. Four or five for cars.
                 </p>
               </div>
 

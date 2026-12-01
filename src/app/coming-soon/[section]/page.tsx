@@ -18,7 +18,7 @@ const KNOWN_SECTIONS: Record<string, SectionConfig> = {
   "tmip-europe": {
     title: "TMIP Europe",
     subtitle: "Enterprise Fleet Telematics for European Corridors",
-    teaser: "TMIP for European fleet operators, featuring UNECE R141 compliance, pan-European multi-IMSI cellular roaming, and localized telemetry cloud endpoints.",
+    teaser: "TMIP for European fleet operators, with pan-European multi-IMSI cellular roaming, and localized telemetry cloud endpoints.",
     timeline: "Targeted Launch: Q3 2026",
     badge: "Enterprise Pipeline",
   },

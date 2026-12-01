@@ -55,15 +55,9 @@ const customerGroups = [
   },
 ];
 
-const featuredCaseStudies = [
-  {
-    tag: "LOGISTICS",
-    headline: "1,000 trucks. 12 months. What changed.",
-    metric: "0.5–1% Fuel Savings · 6.8% Tyre Life Extension",
-    body: "The full operational story of a large logistics fleet running TMIP for one year. Deployment timeline, operating changes, measured outcomes, and what the operator does differently now.",
-    href: "/tmip/customers/case-studies/1000-truck-case-study",
-  },
-];
+// The 1,000-truck case study is hidden (Draft) until the customer testimonial is signed off.
+// Add signed-off case studies here to bring the featured section back.
+const featuredCaseStudies: { tag: string; headline: string; metric: string; body: string; href: string }[] = [];
 
 export default function TmipCustomersPage() {
   return (
@@ -189,6 +183,7 @@ export default function TmipCustomersPage() {
       </section>
 
       {/* Section · Featured case studies */}
+      {featuredCaseStudies.length > 0 && (
       <section className="relative z-10 py-10 sm:py-12 border-b border-slate-400/10 bg-[#080E1E]/50">
         <div className="max-w-[1320px] mx-auto px-6 sm:px-10 space-y-6 sm:space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -239,6 +234,7 @@ export default function TmipCustomersPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Section · What our customers report back */}
       <section className="relative z-10 py-10 sm:py-12 border-b border-slate-400/10 bg-[#050A17]">

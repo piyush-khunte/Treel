@@ -144,7 +144,7 @@ export default function AboutPage() {
                 <div>
                   <div className="font-jetbrains font-mono text-[10px] text-[#94A3B8] tracking-[0.12em] uppercase mb-2">CONSUMERS</div>
                   <h3 className="font-fraunces text-xl font-medium text-[#FAF7F2] group-hover:text-[#D5573B] transition-colors">Personal TPMS</h3>
-                  <p className="text-xs text-[#94A3B8] mt-2 leading-relaxed">Smart Bluetooth tyre pressure monitoring kits. Fits any car or two-wheeler.</p>
+                  <p className="text-xs text-[#94A3B8] mt-2 leading-relaxed">Smart Bluetooth tyre pressure monitoring kits. Two sensors for two-wheelers. Four or five for cars.</p>
                 </div>
                 <div className="mt-4 font-inter text-[13px] font-semibold text-[#E07A5F] flex items-center gap-1 group-hover:gap-2 transition-all">
                   Explore Personal <ChevronRight className="w-3.5 h-3.5" />

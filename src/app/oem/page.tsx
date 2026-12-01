@@ -143,7 +143,7 @@ export default function OemOverviewPage() {
               </p>
               <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#FAF7F2]/80">
                 <span className="flex items-center gap-1 text-[#00E5FF]">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> ARAI &amp; AIS-110 Compliant
+                  <CheckCircle2 className="w-3.5 h-3.5" /> ARAI Certified
                 </span>
                 <span className="flex items-center gap-1 text-[#00E5FF]">
                   <CheckCircle2 className="w-3.5 h-3.5" /> J1939 CAN-Bus Native

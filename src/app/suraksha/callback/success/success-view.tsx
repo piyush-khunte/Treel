@@ -33,7 +33,7 @@ const DEFAULT_DETAILS: CallbackDetails = {
   name: "Valued Customer",
   phone: "Provided in form",
   city: "",
-  preferredTime: "Any time during business hours (9 AM - 6 PM)",
+  preferredTime: "Any time during business hours (8 AM to 8 PM)",
   preferredLanguage: "Hindi",
   topic: "Product information",
   contactPreference: "Phone call",

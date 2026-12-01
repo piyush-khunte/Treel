@@ -218,7 +218,7 @@ export default function GdprPage() {
                     The EU General Data Protection Regulation (GDPR) governs the processing of personal data of individuals in the European Union. Treel currently operates primarily in India and does not knowingly collect personal data of EU residents through targeted commercial activities.
                   </p>
                   <p>
-                    For future European Union deployments (planned for Month 8+ of our current roadmap), we maintain GDPR-ready architecture, contracts, and processes. This page will be expanded to full detail at that time.
+                    For European Union deployments, we maintain GDPR-ready architecture, contracts, and processes. Contact us for details.
                   </p>
                 </div>
               </section>
