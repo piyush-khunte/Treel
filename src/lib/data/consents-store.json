@@ -1,5 +1,28 @@
 [
   {
+    "id": "cons_11fca7c0ff6c49b7",
+    "consentId": "cons_11fca7c0ff6c49b7",
+    "status": "Rejected",
+    "decision": "Rejected Non-Essential",
+    "categories": "Necessary",
+    "rawCategories": {
+      "necessary": true,
+      "functional": false,
+      "analytics": false,
+      "marketing": false
+    },
+    "policyVersion": "2026-10-01",
+    "timestamp": "2026-12-01T03:53:12.428Z",
+    "formattedDate": "01 Dec 2026, 09:23 am IST",
+    "withdrawnAt": null,
+    "source": "Cookie Banner",
+    "pagePath": "/",
+    "updatedAt": "2026-12-01T03:53:17.199Z",
+    "activeServices": [],
+    "recordedAt": "2026-12-01T03:53:17.040Z",
+    "history": []
+  },
+  {
     "id": "cons_fbd44e40bc404cfc",
     "consentId": "cons_fbd44e40bc404cfc",
     "status": "Accepted",
