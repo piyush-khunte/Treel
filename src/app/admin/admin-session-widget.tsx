@@ -75,7 +75,7 @@ export function AdminSessionWidget() {
   const [data, setData] = useState<PulseData | null>(null);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState(false);
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(() => Date.now());
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const fetchPulse = useCallback(async () => {

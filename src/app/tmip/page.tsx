@@ -16,7 +16,7 @@ import {
   Workflow,
   Cloud,
 } from "lucide-react";
-import { TwinInteractive } from "./twin-interactive";
+import { TwinInteractiveLazy } from "./twin-interactive-lazy";
 
 export const metadata: Metadata = {
   title: "TMIP Fleet Telematics & Vehicle Digital Twin",
@@ -324,7 +324,7 @@ export default function TmipPage() {
             </p>
           </div>
 
-          <TwinInteractive />
+          <TwinInteractiveLazy />
         </div>
       </section>
 

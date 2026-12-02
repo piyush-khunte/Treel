@@ -98,8 +98,8 @@ export function EcosystemBar() {
                 alt="OTR TPMS"
                 width={20}
                 height={20}
+                sizes="20px"
                 loading="lazy"
-                unoptimized
                 className="w-5 h-5 max-w-none scale-125 object-contain"
               />
             </span>

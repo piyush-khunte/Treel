@@ -42,9 +42,9 @@ export function PersonalHeader() {
                 alt="Treel"
                 width={160}
                 height={50}
+                sizes="(max-width: 640px) 112px, 160px"
                 className="h-7 sm:h-9 lg:h-11 xl:h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]"
                 priority
-                unoptimized
               />
             </Link>
 

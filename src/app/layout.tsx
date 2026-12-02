@@ -78,7 +78,7 @@ export default function RootLayout({
             don't compete with the LCP image on every other route. */}
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         {process.env.NODE_ENV === "production" ? (
-          <Script id="google-tag-aw-18528246360" strategy="afterInteractive">
+          <Script id="google-tag-aw-18528246360" strategy="lazyOnload">
             {`
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
@@ -159,9 +159,9 @@ export default function RootLayout({
         ) : null}
       </head>
       <body className="min-h-screen flex flex-col antialiased selection:bg-[#D5573B]/20 selection:text-[#FAF7F2]">
-        {/* MagicFlow chatbot: loaded on first interaction (or after 8s) so its
-            iframe does not block the main thread during page load. */}
-        <Script id="magicflow-chatbot-loader" strategy="afterInteractive">
+        {/* MagicFlow chatbot: loaded lazily after window load & first interaction
+            so its iframe does not block the main thread during page load. */}
+        <Script id="magicflow-chatbot-loader" strategy="lazyOnload">
           {`
             (function () {
               var loaded = false;

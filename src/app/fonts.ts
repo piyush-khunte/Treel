@@ -14,14 +14,14 @@ export const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
   display: "swap",
-  preload: false,
+  preload: true,
 });
 
 export const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
-  preload: false,
+  preload: true,
 });
 
 export const spaceGrotesk = Space_Grotesk({
