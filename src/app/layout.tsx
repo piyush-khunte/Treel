@@ -159,13 +159,19 @@ export default function RootLayout({
         ) : null}
       </head>
       <body className="min-h-screen flex flex-col antialiased selection:bg-[#D5573B]/20 selection:text-[#FAF7F2]">
-        {/* MagicFlow chatbot: loaded lazily after window load & first interaction
-            so its iframe does not block the main thread during page load. */}
+        {/* MagicFlow chatbot: loaded only on the visitor's first real interaction.
+            No timer fallback: the widget's iframe resizes/fades in its greeting bubble,
+            which Lighthouse recorded as ~0.6 CLS when it loaded on an 8s timer. */}
         <Script id="magicflow-chatbot-loader" strategy="lazyOnload">
           {`
             (function () {
               var loaded = false;
               var events = ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'keydown'];
+              function labelIframe() {
+                var f = document.querySelector('iframe[data-magicflow-chatbot="true"]');
+                if (f && !f.title) f.title = 'Treel chat assistant';
+                return !!f;
+              }
               function loadChatbot() {
                 if (loaded) return;
                 loaded = true;
@@ -173,10 +179,15 @@ export default function RootLayout({
                 var s = document.createElement('script');
                 s.src = 'https://www.magicflowai.io/chatbot.js';
                 s.async = true;
+                s.onload = function () {
+                  if (labelIframe()) return;
+                  var mo = new MutationObserver(function () { if (labelIframe()) mo.disconnect(); });
+                  mo.observe(document.body, { childList: true });
+                  setTimeout(function () { mo.disconnect(); }, 15000);
+                };
                 document.body.appendChild(s);
               }
               events.forEach(function (ev) { window.addEventListener(ev, loadChatbot, { once: true, passive: true }); });
-              setTimeout(loadChatbot, 8000);
             })();
           `}
         </Script>

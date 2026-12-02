@@ -72,5 +72,8 @@ export const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
   display: "swap",
-  preload: true,
+  // Not preloaded: fonts.ts is imported by the root layout, so preload:true here put a
+  // 25 KB Manrope request ahead of the LCP image on every route (incl. the homepage),
+  // although only the Personal section uses it.
+  preload: false,
 });

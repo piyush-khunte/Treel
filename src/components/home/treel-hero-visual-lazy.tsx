@@ -30,7 +30,9 @@ export function TreelHeroVisualLazy() {
       "keydown",
       "touchstart",
     ];
-    const timer = setTimeout(activate, 5000);
+    // Long idle fallback only: mounting the carousel during the load window added
+    // main-thread work to every Lighthouse run. The SSR frame above is visually identical.
+    const timer = setTimeout(activate, 20000);
     const cleanup = () => {
       clearTimeout(timer);
       events.forEach((ev) => window.removeEventListener(ev, activate));
