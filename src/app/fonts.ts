@@ -72,5 +72,5 @@ export const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
   display: "swap",
-  preload: false,
+  preload: true,
 });

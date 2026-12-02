@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Radio, Cpu, ShieldCheck, BarChart3 } from "lucide-react";
-import { TreelHeroVisual } from "@/components/home/treel-hero-visual";
+import { TreelHeroVisualLazy } from "@/components/home/treel-hero-visual-lazy";
 import dynamic from "next/dynamic";
 import { preload } from "react-dom";
 
@@ -112,7 +112,100 @@ export default function HomePage() {
 
             {/* Right Column: Treel Product Ecosystem Motion Visual */}
             <div className="w-full flex justify-center items-center mt-6 lg:mt-0">
-              <TreelHeroVisual />
+              <div className="relative w-full max-w-[580px] xl:max-w-[620px] mx-auto flex flex-col items-center select-none">
+                {/* Static SSR Hero Frame (LCP element: zero JS hydration dependency) */}
+                <Link
+                  href="/tmip"
+                  prefetch={false}
+                  aria-label="Treel TMIP: Enterprise Fleet Intelligence & Live Vehicle Digital Twin"
+                  className="group relative block w-full aspect-square overflow-hidden rounded-xl sm:rounded-2xl bg-[#11151A] border border-white/10 hover:border-[#D5573B]/50 sm:transition-all sm:duration-500 shadow-lg sm:shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_30px_rgba(213,87,59,0.06)] hover:shadow-xl sm:hover:shadow-[0_25px_60px_rgba(0,0,0,0.85),0_0_40px_rgba(213,87,59,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5573B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F1419]"
+                >
+                  <div
+                    className="absolute -top-12 -right-12 w-64 h-64 rounded-full pointer-events-none opacity-40 z-[1]"
+                    style={{
+                      background:
+                        "radial-gradient(circle, rgba(213, 87, 59, 0.25) 0%, transparent 70%)",
+                    }}
+                    aria-hidden="true"
+                  />
+                  <div className="absolute inset-0 w-full h-full opacity-100 z-[2]">
+                    <picture className="w-full h-full flex items-center justify-center">
+                      <source
+                        media="(min-width: 641px)"
+                        srcSet="/images/home/fleet-digital-twin-desktop.webp"
+                        width={650}
+                        height={650}
+                      />
+                      <img
+                        src="/images/home/fleet-digital-twin-mobile.webp"
+                        alt="Treel TMIP: Enterprise Fleet Intelligence & Live Vehicle Digital Twin"
+                        width={340}
+                        height={340}
+                        fetchPriority="high"
+                        loading="eager"
+                        decoding="async"
+                        className="w-full h-full object-contain"
+                      />
+                    </picture>
+                  </div>
+                  <div
+                    className="absolute inset-0 rounded-xl sm:rounded-2xl ring-1 ring-inset ring-white/10 pointer-events-none z-20"
+                    aria-hidden="true"
+                  />
+                </Link>
+
+                {/* Static SSR Micro-indicators Bar */}
+                <div
+                  className="w-full mt-4 sm:mt-5 flex items-center justify-between px-1"
+                  aria-hidden="true"
+                >
+                  <div className="flex items-center gap-2 sm:gap-3 w-full">
+                    {[
+                      { id: "tmip", name: "TMIP Enterprise", active: true },
+                      { id: "tpms", name: "Personal TPMS", active: false },
+                      { id: "suraksha", name: "Suraksha Fleet", active: false },
+                    ].map((item) => (
+                      <div
+                        key={item.id}
+                        className={`flex-1 text-left py-2 px-2.5 sm:px-3 rounded-lg border ${
+                          item.active
+                            ? "bg-white/[0.07] border-[#D5573B]/50 shadow-[0_4px_16px_rgba(0,0,0,0.4)]"
+                            : "bg-white/[0.02] border-white/5"
+                        }`}
+                      >
+                        <div className="h-[2.5px] w-full rounded-full bg-white/10 mb-2 overflow-hidden">
+                          <div
+                            className={`h-full rounded-full ${
+                              item.active
+                                ? "bg-[#D5573B] w-full shadow-[0_0_8px_#D5573B]"
+                                : "w-0"
+                            }`}
+                          />
+                        </div>
+                        <div className="flex items-center justify-between gap-1">
+                          <span
+                            className={`font-jetbrains font-mono text-[10px] sm:text-[11px] font-medium tracking-wide truncate ${
+                              item.active ? "text-[#FAF7F2] font-semibold" : "text-[#94A3B8]"
+                            }`}
+                          >
+                            {item.name}
+                          </span>
+                          <span
+                            className={`text-[9px] font-mono ${
+                              item.active ? "text-[#D5573B] opacity-100" : "opacity-0"
+                            }`}
+                          >
+                            ↗
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Interactive Carousel Overlay (hydrates on interaction/idle) */}
+                <TreelHeroVisualLazy />
+              </div>
             </div>
           </div>
         </div>
