@@ -139,8 +139,10 @@ export async function POST(req: NextRequest) {
 
     // Emailed links always use the configured site URL, never request headers
     const origin = getCanonicalSiteUrl();
-    const viewUrl = `${origin}/api/tmip/whitepapers/document?token=${encodeURIComponent(token)}&action=view`;
-    const downloadUrl = `${origin}/api/tmip/whitepapers/document?token=${encodeURIComponent(token)}&action=download`;
+    const relativeViewUrl = `/api/tmip/whitepapers/document?token=${encodeURIComponent(token)}&action=view`;
+    const relativeDownloadUrl = `/api/tmip/whitepapers/document?token=${encodeURIComponent(token)}&action=download`;
+    const viewUrl = `${origin}${relativeViewUrl}`;
+    const downloadUrl = `${origin}${relativeDownloadUrl}`;
 
     // 5. Record Lead in Database
     const supabase = getSupabaseClient();
@@ -272,8 +274,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       token,
-      viewUrl,
-      downloadUrl,
+      viewUrl: relativeViewUrl,
+      downloadUrl: relativeDownloadUrl,
+      emailViewUrl: viewUrl,
+      emailDownloadUrl: downloadUrl,
       whitepaper: {
         id: whitepaper._id,
         title: whitepaper.title,
