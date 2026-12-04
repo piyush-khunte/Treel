@@ -9,7 +9,6 @@ import {
 import "./globals.css";
 import { MasterHeader } from "@/components/layout/master-header";
 import { MasterFooter } from "@/components/layout/master-footer";
-import { CartProvider } from "@/lib/commerce/cart-context";
 import { ClientPrivacyProviders } from "@/components/layout/client-privacy-providers";
 
 export const metadata: Metadata = {
@@ -191,20 +190,18 @@ export default function RootLayout({
             })();
           `}
         </Script>
-        <CartProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-50 px-4 py-2 bg-[#C64529] text-white font-medium rounded-lg shadow-lg"
-          >
-            Skip to main content
-          </a>
-          <MasterHeader />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <MasterFooter />
-          <ClientPrivacyProviders />
-        </CartProvider>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-50 px-4 py-2 bg-[#C64529] text-white font-medium rounded-lg shadow-lg"
+        >
+          Skip to main content
+        </a>
+        <MasterHeader />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <MasterFooter />
+        <ClientPrivacyProviders />
       </body>
     </html>
   );

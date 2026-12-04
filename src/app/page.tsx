@@ -144,6 +144,7 @@ export default function HomePage() {
                         fetchPriority="high"
                         loading="eager"
                         decoding="async"
+                        sizes="(min-width: 641px) 650px, 340px"
                         className="w-full h-full object-contain"
                       />
                     </picture>

@@ -21,7 +21,9 @@ export const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
-  preload: true,
+  // Not preloaded: Inter has font-display:swap so text renders with fallback first;
+  // preloading it competed with the hero LCP image preload on slow connections.
+  preload: false,
 });
 
 export const spaceGrotesk = Space_Grotesk({
