@@ -1,0 +1,13 @@
+/* Tailwind utilities for the /suraksha section: shared code plus this section only.
+   Loaded by the section layout so other pages skip this section's classes. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source not "../app/tmip";
+@source not "../app/personal";
+@source not "../app/admin";
+@source not "../components/tmip";
+@source not "../components/personal";
+@source not "../../backups";
+@source not "../../scratch";
+@source not "../../supabase";

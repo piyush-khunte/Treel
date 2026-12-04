@@ -2,6 +2,7 @@ import { DEFAULT_OG_IMAGES } from "@/lib/seo/metadata";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { PersonalGenericCampaignPage } from "@/components/personal/personal-generic-campaign-page";
+import "@/styles/tw-personal.css";
 
 export const metadata: Metadata = {
   title: "TPMS for Car & Bike | Tyre Pressure Sensor",

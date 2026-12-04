@@ -2,6 +2,7 @@ import React from "react";
 import { PersonalConditionalHeader } from "@/components/layout/personal-conditional-header";
 import { manrope } from "@/app/fonts";
 import { CartProvider } from "@/lib/commerce/cart-context";
+import "@/styles/tw-personal.css";
 
 export default function PersonalLayout({ children }: { children: React.ReactNode }) {
   return (

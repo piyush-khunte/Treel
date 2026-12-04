@@ -1,5 +1,21 @@
 /* Fonts handled via next/font in fonts.ts */
 @import "tailwindcss";
+/* Section-only classes live in src/styles/tw-<section>.css, loaded by each section's layout.
+   Keeping them out of this site-wide stylesheet cut it from 229 KB to a fraction of that. */
+@source not "./admin";
+@source not "./suraksha";
+@source not "./tmip";
+@source not "./personal";
+@source not "../components/suraksha";
+@source not "../components/tmip";
+@source not "../components/personal";
+@source not "../components/layout/suraksha-header.tsx";
+@source not "../components/layout/suraksha-highway-help-bar.tsx";
+@source not "../components/layout/tmip-header.tsx";
+@source not "../components/layout/personal-header.tsx";
+@source not "../../backups";
+@source not "../../scratch";
+@source not "../../supabase";
 
 @layer base {
   :root {

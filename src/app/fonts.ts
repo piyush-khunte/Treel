@@ -14,7 +14,8 @@ export const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
   display: "swap",
-  preload: true,
+  // Not preloaded: its 37 KB preload competed with the stylesheet and hero image for bandwidth.
+  preload: false,
 });
 
 export const inter = Inter({

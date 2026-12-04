@@ -2,6 +2,7 @@ import { DEFAULT_OG_IMAGES } from "@/lib/seo/metadata";
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { SurakshaCampaignPage } from "@/components/suraksha/suraksha-campaign-page";
+import "@/styles/tw-suraksha.css";
 
 export const viewport: Viewport = {
   themeColor: "#FEF3C7",

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { TmipHeader } from "@/components/layout/tmip-header";
+import "@/styles/tw-tmip.css";
 import { ChevronDown } from "lucide-react";
 
 export const metadata: Metadata = {

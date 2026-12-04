@@ -1,4 +1,5 @@
 import Link from "next/link";
+import "@/styles/tw-admin.css";
 import {
   LayoutDashboard,
   ShoppingBag,

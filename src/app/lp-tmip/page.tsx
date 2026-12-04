@@ -2,6 +2,7 @@ import { DEFAULT_OG_IMAGES } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { TmipLandingPage } from "@/components/tmip/tmip-landing-page";
+import "@/styles/tw-tmip.css";
 
 export const metadata: Metadata = {
   title: "Predict Fleet Breakdowns Before They Happen: TMIP",

@@ -4,6 +4,7 @@ import { SurakshaHeader } from "@/components/layout/suraksha-header";
 import { SurakshaHighwayHelpBar } from "@/components/layout/suraksha-highway-help-bar";
 import { SurakshaFloatingWhatsApp } from "@/components/suraksha/suraksha-floating-whatsapp";
 import { CartProvider } from "@/lib/commerce/cart-context";
+import "@/styles/tw-suraksha.css";
 
 export default function SurakshaLayout({ children }: { children: React.ReactNode }) {
   return (

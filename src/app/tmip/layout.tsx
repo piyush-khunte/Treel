@@ -1,6 +1,7 @@
 import { ibmPlexSans } from "@/app/fonts";
 import React from "react";
 import { TmipConditionalHeader } from "@/components/layout/tmip-conditional-header";
+import "@/styles/tw-tmip.css";
 
 export default function TmipLayout({ children }: { children: React.ReactNode }) {
   return (
