@@ -51,3 +51,6 @@ scripts/
 
 # Next.js Performance Analyzer
 .storage/
+
+# editor settings
+.vscode/
