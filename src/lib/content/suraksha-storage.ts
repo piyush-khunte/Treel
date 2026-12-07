@@ -2,6 +2,7 @@ import { getValidImageSrc } from "@/lib/utils/image-utils";
 import { SurakshaArticle } from "@/types/content";
 import { createClient } from "@supabase/supabase-js";
 import fs from "fs";
+import { isLocalStoreWritable, writeLocalStoreFile } from "@/lib/data/local-store-fs";
 import path from "path";
 
 function getAdminClient() {
@@ -251,10 +252,10 @@ function readLocalStore(): SurakshaArticle[] {
 function writeLocalStore(items: SurakshaArticle[]): void {
   try {
     const dir = path.dirname(STORE_PATH);
-    if (!fs.existsSync(dir)) {
+    if (isLocalStoreWritable() && !fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    fs.writeFileSync(STORE_PATH, JSON.stringify(items, null, 2), "utf-8");
+    writeLocalStoreFile(STORE_PATH, JSON.stringify(items, null, 2));
   } catch (err) {
     console.error("writeLocalStore suraksha error:", err);
   }

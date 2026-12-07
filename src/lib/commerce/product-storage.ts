@@ -3,6 +3,7 @@ import { SURAKSHA_DEFAULT_PRODUCTS } from "@/lib/data/suraksha-products";
 import { MongoProduct,ProductBrand } from "@/types/admin";
 import { createClient } from "@supabase/supabase-js";
 import fs from "fs";
+import { isLocalStoreWritable, writeLocalStoreFile } from "@/lib/data/local-store-fs";
 import { revalidatePath } from "next/cache";
 import path from "path";
 
@@ -209,10 +210,10 @@ function readLocalStore(): MongoProduct[] {
 function writeLocalStore(items: MongoProduct[]): void {
   try {
     const dir = path.dirname(STORE_PATH);
-    if (!fs.existsSync(dir)) {
+    if (isLocalStoreWritable() && !fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    fs.writeFileSync(STORE_PATH, JSON.stringify(items, null, 2), "utf-8");
+    writeLocalStoreFile(STORE_PATH, JSON.stringify(items, null, 2));
   } catch (err) {
     console.error("Failed to write products-store.json:", err);
   }

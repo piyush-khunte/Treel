@@ -1,4 +1,5 @@
 import fs from "fs";
+import { writeLocalStoreFile } from "@/lib/data/local-store-fs";
 import path from "path";
 
 const STORE_PATH = path.join(process.cwd(), "src", "lib", "data", "admin-sessions.json");
@@ -40,7 +41,7 @@ function readStore(): SessionStore {
 
 function writeStore(store: SessionStore): void {
   try {
-    fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2), "utf-8");
+    writeLocalStoreFile(STORE_PATH, JSON.stringify(store, null, 2));
   } catch (err) {
     console.error("session-tracker write error:", err);
   }

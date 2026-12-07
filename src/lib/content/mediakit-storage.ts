@@ -1,4 +1,5 @@
 import fs from "fs";
+import { isLocalStoreWritable, writeLocalStoreFile } from "@/lib/data/local-store-fs";
 import path from "path";
 import { MediaKitItemRecord } from "@/types/content";
 import { createClient } from "@supabase/supabase-js";
@@ -195,10 +196,10 @@ function readLocalStore(): MediaKitItemRecord[] {
   // Initialize with seed items only if file does not exist
   try {
     const dir = path.dirname(STORE_PATH);
-    if (!fs.existsSync(dir)) {
+    if (isLocalStoreWritable() && !fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    fs.writeFileSync(STORE_PATH, JSON.stringify(SEED_MEDIA_KIT_ITEMS, null, 2), "utf-8");
+    writeLocalStoreFile(STORE_PATH, JSON.stringify(SEED_MEDIA_KIT_ITEMS, null, 2));
   } catch (initErr) {
     console.warn("Failed to initialize mediakit-store.json (expected in read-only environments):", initErr);
   }
@@ -208,10 +209,10 @@ function readLocalStore(): MediaKitItemRecord[] {
 function writeLocalStore(items: MediaKitItemRecord[]): void {
   try {
     const dir = path.dirname(STORE_PATH);
-    if (!fs.existsSync(dir)) {
+    if (isLocalStoreWritable() && !fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    fs.writeFileSync(STORE_PATH, JSON.stringify(items, null, 2), "utf-8");
+    writeLocalStoreFile(STORE_PATH, JSON.stringify(items, null, 2));
   } catch (err) {
     console.warn("writeLocalStore skipped (expected in read-only environments like Vercel):", err);
   }

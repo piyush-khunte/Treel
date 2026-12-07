@@ -1,4 +1,5 @@
 import fs from "fs";
+import { isLocalStoreWritable, writeLocalStoreFile } from "@/lib/data/local-store-fs";
 import path from "path";
 import { PressItemRecord } from "@/types/content";
 import { createClient } from "@supabase/supabase-js";
@@ -38,10 +39,10 @@ function readLocalStore(): PressItemRecord[] {
   // Initialize with seed items if missing or empty
   try {
     const dir = path.dirname(STORE_PATH);
-    if (!fs.existsSync(dir)) {
+    if (isLocalStoreWritable() && !fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    fs.writeFileSync(STORE_PATH, JSON.stringify(SEED_PRESS_RELEASES, null, 2), "utf-8");
+    writeLocalStoreFile(STORE_PATH, JSON.stringify(SEED_PRESS_RELEASES, null, 2));
   } catch (initErr) {
     console.error("Failed to initialize press-store.json:", initErr);
   }
@@ -51,10 +52,10 @@ function readLocalStore(): PressItemRecord[] {
 function writeLocalStore(items: PressItemRecord[]): void {
   try {
     const dir = path.dirname(STORE_PATH);
-    if (!fs.existsSync(dir)) {
+    if (isLocalStoreWritable() && !fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    fs.writeFileSync(STORE_PATH, JSON.stringify(items, null, 2), "utf-8");
+    writeLocalStoreFile(STORE_PATH, JSON.stringify(items, null, 2));
   } catch (err) {
     console.error("writeLocalStore error in press-storage:", err);
   }

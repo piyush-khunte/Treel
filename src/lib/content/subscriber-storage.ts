@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import fs from "fs";
+import { isLocalStoreWritable, writeLocalStoreFile } from "@/lib/data/local-store-fs";
 import path from "path";
 import { 
   InsightSubscriberRecord, 
@@ -108,10 +109,10 @@ function readLocalSubscribersStore(): InsightSubscriberRecord[] {
 function writeLocalSubscribersStore(items: InsightSubscriberRecord[]): void {
   try {
     const dir = path.dirname(SUBSCRIBERS_STORE_PATH);
-    if (!fs.existsSync(dir)) {
+    if (isLocalStoreWritable() && !fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    fs.writeFileSync(SUBSCRIBERS_STORE_PATH, JSON.stringify(items, null, 2), "utf-8");
+    writeLocalStoreFile(SUBSCRIBERS_STORE_PATH, JSON.stringify(items, null, 2));
   } catch (err) {
     console.error("writeLocalSubscribersStore error:", err);
   }
@@ -331,10 +332,10 @@ function readLocalBroadcastsStore(): BroadcastNotificationRecord[] {
 function writeLocalBroadcastsStore(items: BroadcastNotificationRecord[]): void {
   try {
     const dir = path.dirname(BROADCASTS_STORE_PATH);
-    if (!fs.existsSync(dir)) {
+    if (isLocalStoreWritable() && !fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    fs.writeFileSync(BROADCASTS_STORE_PATH, JSON.stringify(items, null, 2), "utf-8");
+    writeLocalStoreFile(BROADCASTS_STORE_PATH, JSON.stringify(items, null, 2));
   } catch (err) {
     console.error("writeLocalBroadcastsStore error:", err);
   }

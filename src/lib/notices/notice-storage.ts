@@ -1,4 +1,5 @@
 import fs from "fs";
+import { isLocalStoreWritable, writeLocalStoreFile } from "@/lib/data/local-store-fs";
 import path from "path";
 import { NoticeItem } from "@/types/admin";
 import { createClient } from "@supabase/supabase-js";
@@ -30,10 +31,10 @@ function readLocalStore(): NoticeItem[] {
 function writeLocalStore(items: NoticeItem[]): void {
   try {
     const dir = path.dirname(STORE_PATH);
-    if (!fs.existsSync(dir)) {
+    if (isLocalStoreWritable() && !fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    fs.writeFileSync(STORE_PATH, JSON.stringify(items, null, 2), "utf-8");
+    writeLocalStoreFile(STORE_PATH, JSON.stringify(items, null, 2));
   } catch (err) {
     console.error("writeLocalStore error:", err);
   }

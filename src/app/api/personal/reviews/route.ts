@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import crypto from "crypto";
 import fs from "fs";
+import { isLocalStoreWritable, writeLocalStoreFile } from "@/lib/data/local-store-fs";
 import path from "path";
 import { getAdminSession } from "@/lib/admin/admin-auth";
 import { guardLeadSubmission } from "@/lib/security/lead-guard";
@@ -72,10 +73,10 @@ function readStoredReviews(): any[] {
 function writeStoredReviews(reviews: any[]) {
   try {
     const dir = path.dirname(STORE_PATH);
-    if (!fs.existsSync(dir)) {
+    if (isLocalStoreWritable() && !fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    fs.writeFileSync(STORE_PATH, JSON.stringify(reviews, null, 2), "utf-8");
+    writeLocalStoreFile(STORE_PATH, JSON.stringify(reviews, null, 2));
   } catch (err) {
     console.error("[Reviews Route] Write store error:", err);
   }
