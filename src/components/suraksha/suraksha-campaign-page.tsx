@@ -2,6 +2,7 @@
 
 import { normalizePhone } from "@/lib/validation/phone";
 import React, { useState, useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { SurakshaLandingFooter } from "@/components/suraksha/suraksha-landing-footer";
@@ -1618,12 +1619,12 @@ export function SurakshaCampaignPage() {
       <header className="site-header">
         <div className="wrap hdr">
           <Link href="#main" className="brand" aria-label="Treel Suraksha, home">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/images/treel-logo-final.webp"
               alt="Treel"
-              width="96"
-              height="26"
+              width={96}
+              height={26}
+              loading="eager"
               style={{ objectFit: "contain" }}
             />
             <span className="bdiv" aria-hidden="true" />

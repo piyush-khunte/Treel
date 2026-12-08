@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 
 export type SocialVariant = "master" | "tmip" | "suraksha" | "suraksha-light" | "personal";
