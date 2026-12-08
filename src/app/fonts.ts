@@ -13,26 +13,21 @@ import {
 export const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
-  // "optional" on the homepage fonts: a late swap re-laid out the whole page (60-80 ms CPU,
-  // ~4x under Lighthouse mobile), which was the largest remaining TBT/FCP cost. A first visit on
-  // a slow connection may show the metric-matched fallback; the font is cached for later pages.
-  display: "optional",
-  // Not preloaded: its 37 KB preload competed with the stylesheet and hero image for bandwidth.
-  preload: false,
+  display: "swap",
+  preload: true,
 });
 
 export const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  display: "optional",
-  // Not preloaded: preloading it competed with the hero LCP image on slow connections.
-  preload: false,
+  display: "swap",
+  preload: true,
 });
 
 export const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
-  display: "optional",
+  display: "swap",
   preload: false,
 });
 
@@ -47,7 +42,7 @@ export const ibmPlexSans = IBM_Plex_Sans({
 export const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
-  display: "optional",
+  display: "swap",
   preload: false,
 });
 
