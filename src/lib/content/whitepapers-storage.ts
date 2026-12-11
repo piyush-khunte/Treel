@@ -358,3 +358,12 @@ export async function recordWhitepaperDownload(id: string): Promise<void> {
     }
   } catch {}
 }
+
+/**
+ * Strips the stored file location before a record is passed to a client component.
+ * Whitepaper files must only be reachable through the signed
+ * /api/tmip/whitepapers/document link issued after the lead form (TREEL-QA-009).
+ */
+export function toPublicWhitepaper(whitepaper: WhitepaperRecord): WhitepaperRecord {
+  return { ...whitepaper, fileUrl: "" };
+}

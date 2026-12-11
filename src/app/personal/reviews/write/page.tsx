@@ -77,6 +77,14 @@ export default function WriteReviewPage() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    // Server limit (fits the hosting platform's 4.5MB request body cap).
+    if (file.size > 4 * 1024 * 1024) {
+      setFormError("Photos and videos must be 4MB or smaller.");
+      e.target.value = "";
+      return;
+    }
+    setFormError("");
+
     const isVideo = file.type.startsWith("video/");
     setMediaType(isVideo ? "video" : "image");
 
@@ -98,11 +106,12 @@ export default function WriteReviewPage() {
         body: formData,
       });
 
-      if (res.ok) {
-        const data = await res.json();
-        if (data.url) {
-          setMediaUrl(data.url);
-        }
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.url) {
+        setMediaUrl(data.url);
+      } else {
+        setFormError(data?.error || "We couldn't upload that file. You can still submit your review without it.");
+        setMediaPreview(null);
       }
     } catch (uploadErr) {
       console.warn("Server upload warning, keeping local preview:", uploadErr);
@@ -147,9 +156,10 @@ export default function WriteReviewPage() {
       name: userName.trim(),
       date: "Just now",
       vehicle: vehicle.trim() || "Personal Vehicle",
-      mediaUrl: mediaUrl || mediaPreview,
+      // Only the server-uploaded URL is sent; the local data: preview is never submitted.
+      mediaUrl,
       mediaType,
-      verified: true,
+      verified: false,
       isUserSubmitted: true,
     };
 
@@ -170,6 +180,11 @@ export default function WriteReviewPage() {
       });
 
       const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.success) {
+        setFormError(data?.error || "Failed to submit review. Please try again.");
+        setSubmitting(false);
+        return;
+      }
       const serverSavedId = data?.review?.id || newReview.id;
 
       // 2. Track this device's submitted review ID so only this user can delete it
@@ -285,7 +300,7 @@ export default function WriteReviewPage() {
       </div>
 
       {/* Main Form Content */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
         {submitted ? (
           <div className="p-10 rounded-2xl border border-green-200 bg-green-50 text-center space-y-4 animate-in fade-in">
             <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full mx-auto flex items-center justify-center">
@@ -545,7 +560,7 @@ export default function WriteReviewPage() {
             </div>
           </form>
         )}
-      </main>
+      </div>
     </div>
   );
 }

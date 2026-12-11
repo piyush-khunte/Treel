@@ -281,7 +281,7 @@ export function WhitepaperAccessModal({
               {/* Phone Number (Optional) */}
               <div>
                 <label className="text-[10px] sm:text-[10.5px] font-mono text-[#94A3B8] uppercase block mb-1 tracking-wider">
-                  Phone Number <span className="text-slate-500 font-normal lowercase">(optional)</span>
+                  Phone Number <span className="text-slate-400 font-normal lowercase">(optional)</span>
                 </label>
                 <input
                   type="tel"
@@ -396,7 +396,7 @@ export function WhitepaperAccessModal({
                 </a>
               </div>
 
-              <p className="text-[10px] text-slate-500 font-mono">
+              <p className="text-[10px] text-slate-400 font-mono">
                 Authenticated link valid for 48 hours for {email}.
               </p>
 

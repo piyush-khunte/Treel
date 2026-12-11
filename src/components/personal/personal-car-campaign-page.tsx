@@ -437,7 +437,7 @@ export function PersonalCarCampaignPage() {
         )}
       </header>
 
-      <main id="main">
+      <div id="main">
         {/* 1 · ABOVE THE FOLD: HERO */}
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap hero-grid">
@@ -1431,7 +1431,7 @@ export function PersonalCarCampaignPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
 
       {/* APPROVED PERSONAL TPMS FOOTER */}
       <TpmsLandingFooter />

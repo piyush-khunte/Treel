@@ -471,7 +471,7 @@ export function PersonalGenericCampaignPage() {
         )}
       </header>
 
-      <main id="main">
+      <div id="main">
         {/* 1 · ABOVE THE FOLD */}
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap hero-grid">
@@ -2108,7 +2108,7 @@ export function PersonalGenericCampaignPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
 
       {/* APPROVED TREEL FOOTER FROM REFERENCE */}
       <TpmsLandingFooter />

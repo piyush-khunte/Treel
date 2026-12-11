@@ -1,8 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAvailableCouponsServer } from "@/lib/commerce/coupon-validator";
+import { consumeRateLimit, getClientIp } from "@/lib/security/rate-limit";
+
+const MAX_PER_WINDOW = 60;
+const WINDOW_MS = 10 * 60 * 1000;
+
+/** Returns a 429 response when this IP has exceeded the limit, otherwise null. */
+async function rateLimited(req: NextRequest): Promise<NextResponse | null> {
+  const wait = await consumeRateLimit(`coupon-available:${getClientIp(req.headers)}`, MAX_PER_WINDOW, WINDOW_MS);
+  if (wait <= 0) return null;
+  return NextResponse.json(
+    { success: false, error: "Too many requests. Please try again later." },
+    { status: 429, headers: { "Retry-After": String(wait) } }
+  );
+}
 
 export async function GET(req: NextRequest) {
   try {
+    const limited = await rateLimited(req);
+    if (limited) return limited;
+
     const { searchParams } = new URL(req.url);
     const brandParam = searchParams.get("brand");
     const subtotalParam = searchParams.get("subtotal") || searchParams.get("subtotalInr");
@@ -31,11 +48,12 @@ export async function GET(req: NextRequest) {
       count: coupons.length,
       coupons,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    console.error("[Coupons] available-offers error:", error);
     return NextResponse.json(
       {
         success: false,
-        error: error?.message || "Failed to fetch available coupons.",
+        error: "Failed to fetch available coupons.",
       },
       { status: 500 }
     );
@@ -44,6 +62,9 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const limited = await rateLimited(req);
+    if (limited) return limited;
+
     const body = await req.json().catch(() => null);
     if (!body || typeof body !== "object") {
       return NextResponse.json(
@@ -67,11 +88,12 @@ export async function POST(req: NextRequest) {
       count: coupons.length,
       coupons,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    console.error("[Coupons] available-offers error:", error);
     return NextResponse.json(
       {
         success: false,
-        error: error?.message || "Failed to fetch available coupons.",
+        error: "Failed to fetch available coupons.",
       },
       { status: 500 }
     );

@@ -1443,6 +1443,8 @@ export async function saveAdminCoupon(payload: {
   maxDiscount?: number | null;
   status?: "Active" | "Inactive";
   description?: string;
+  /** Listed in the storefront's available offers; omitted keeps the stored value. */
+  isPublic?: boolean;
 }): Promise<{ success: boolean; data?: AdminCoupon; error?: string }> {
   const session = await getAdminSession();
   if (!session) {
@@ -1471,6 +1473,7 @@ export async function saveAdminCoupon(payload: {
     maxDiscount: payload.maxDiscount,
     status: payload.status,
     description: payload.description,
+    isPublic: typeof payload.isPublic === "boolean" ? payload.isPublic : undefined,
   });
 
   if (result.success) {

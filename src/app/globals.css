@@ -237,3 +237,50 @@ body {
   top: 0;
   z-index: 50;
 }
+
+/* ============================================================
+   WCAG 2.2 AA TEXT CONTRAST OVERRIDES (TREEL-QA-017)
+   Brand fills/borders stay untouched; only text colour is lifted where
+   the original value fails 4.5:1 on the surfaces it is actually used on.
+   - Selectors are prefixed with `html` (specificity 0,1,1) so they beat the
+     generated base utility (0,1,0) in any section stylesheet, but still lose
+     to hover:/focus:/group-hover: variants (0,2,0), so interactive states keep
+     their designed colours.
+   - Kept inside the utilities layer for the same reason: unlayered CSS would
+     override every Tailwind variant.
+   ============================================================ */
+@layer utilities {
+  /* Treel Red as TEXT. Every text-[#D5573B] usage sits on the dark ink
+     surfaces (#0F1419, #141B22, #182234, white/[0.03-0.08] cards, red/10-20
+     tinted pills). #D5573B is 3.5-4.6:1 there; #E87352 is 4.65-6.18:1. */
+  html .text-\[\#D5573B\] {
+    color: #E87352;
+  }
+
+  /* TMIP Blueprint Blue text on its own blue-tinted pill/badge background
+     (e.g. bg-blue-500/20 text-[#3B82F6]): 3.97-4.57:1 -> 4.93-5.67:1. */
+  html .text-\[\#3B82F6\]:where(
+      .bg-blue-500\/10, .bg-blue-500\/15, .bg-blue-500\/20,
+      .bg-\[\#3B82F6\]\/10, .bg-\[\#3B82F6\]\/15, .bg-\[\#3B82F6\]\/20
+    ) {
+    color: #5B95F7;
+  }
+
+  /* Suraksha Red text on the light Suraksha surfaces (#FEF3C7 cream:
+     4.34:1, red/10 tint: 3.76:1) -> #C52222 (5.20:1 / 4.51:1). Dark
+     brown/ink panels are excluded so their contrast does not get worse. */
+  html :where(.suraksha-page) .text-\[\#DC2626\]:not(:where(.bg-\[\#451A03\] *, .bg-\[\#0F1419\] *, .bg-\[\#18181B\] *)) {
+    color: #C52222;
+  }
+}
+
+@layer utilities {
+  /* Low-opacity white used for "·" separators and small meta text on the dark
+     ink pages: white/20 = 1.86:1, white/30 = 2.70:1, white/40 = 3.83:1 on
+     #0F1419. Raised to white/50 = 5.33:1 (5.11:1 on white/5 cards). */
+  html .text-white\/20,
+  html .text-white\/30,
+  html .text-white\/40 {
+    color: rgb(255 255 255 / 0.5);
+  }
+}

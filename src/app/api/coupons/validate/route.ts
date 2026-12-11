@@ -1,8 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { validateCouponServer } from "@/lib/commerce/coupon-validator";
+import { consumeRateLimit, getClientIp } from "@/lib/security/rate-limit";
+
+const MAX_PER_WINDOW = 30;
+const WINDOW_MS = 10 * 60 * 1000;
 
 export async function POST(req: NextRequest) {
   try {
+    // Slows down brute-force guessing of private coupon codes.
+    const wait = await consumeRateLimit(`coupon-validate:${getClientIp(req.headers)}`, MAX_PER_WINDOW, WINDOW_MS);
+    if (wait > 0) {
+      return NextResponse.json(
+        { success: false, valid: false, error: "Too many coupon attempts. Please try again later." },
+        { status: 429, headers: { "Retry-After": String(wait) } }
+      );
+    }
+
     const body = await req.json().catch(() => null);
     if (!body || typeof body !== "object") {
       return NextResponse.json(
@@ -74,12 +87,13 @@ export async function POST(req: NextRequest) {
         appliedProductName: result.appliedProductName,
       },
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    console.error("[Coupons] validate error:", error);
     return NextResponse.json(
       {
         success: false,
         valid: false,
-        error: error?.message || "Failed to validate coupon code.",
+        error: "Failed to validate coupon code.",
       },
       { status: 500 }
     );

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { escapeHtml } from "@/lib/security/escape-html";
 import { guardLeadSubmission } from "@/lib/security/lead-guard";
 import { createClient } from "@supabase/supabase-js";
 import { isSesConfigured, sendEmail, sendPersonalLeadConfirmationEmail } from "@/lib/integrations";
@@ -348,21 +349,21 @@ export async function POST(req: NextRequest) {
   <div class="card">
     <div class="header">
       <div style="font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #dbeafe; margin-bottom: 6px; font-weight: 700;">
-        ${tag}
+        ${escapeHtml(tag)}
       </div>
-      <h1>New ${segmentTitle}</h1>
-      <p>Originating Page: <strong>${originPath}</strong> · Received on ${new Date(timestamp).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST</p>
+      <h1>New ${escapeHtml(segmentTitle)}</h1>
+      <p>Originating Page: <strong>${escapeHtml(originPath)}</strong> · Received on ${new Date(timestamp).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST</p>
     </div>
     <div class="content">
       <div class="section-title">Contact & Vehicle Details</div>
       <div class="grid">
         <div class="item">
           <div class="item-label">Full Name</div>
-          <div class="item-value">${rawName}</div>
+          <div class="item-value">${escapeHtml(rawName)}</div>
         </div>
         <div class="item">
           <div class="item-label">Mobile Number</div>
-          <div class="item-value"><a href="tel:${normalizedMobile}">${normalizedMobile}</a></div>
+          <div class="item-value"><a href="tel:${escapeHtml(normalizedMobile)}">${escapeHtml(normalizedMobile)}</a></div>
         </div>
         <div class="item">
           <div class="item-label">Kit Interest</div>
@@ -370,15 +371,15 @@ export async function POST(req: NextRequest) {
         </div>
         <div class="item">
           <div class="item-label">City</div>
-          <div class="item-value">${normalizedCity || "Not Provided"}</div>
+          <div class="item-value">${escapeHtml(normalizedCity || "Not Provided")}</div>
         </div>
         <div class="item full-width">
           <div class="item-label">Vehicle Make & Model</div>
-          <div class="item-value">${normalizedVehicle || "Not Specified"}</div>
+          <div class="item-value">${escapeHtml(normalizedVehicle || "Not Specified")}</div>
         </div>
         <div class="item full-width">
           <div class="item-label">Email</div>
-          <div class="item-value"><a href="mailto:${finalWorkEmail}">${finalWorkEmail}</a></div>
+          <div class="item-value"><a href="mailto:${escapeHtml(finalWorkEmail)}">${escapeHtml(finalWorkEmail)}</a></div>
         </div>
       </div>
 
@@ -394,25 +395,25 @@ export async function POST(req: NextRequest) {
         </div>
         <div class="item">
           <div class="item-label">UTM Source</div>
-          <div class="item-value">${utm_source || "direct"}</div>
+          <div class="item-value">${escapeHtml(utm_source || "direct")}</div>
         </div>
         <div class="item">
           <div class="item-label">UTM Medium</div>
-          <div class="item-value">${utm_medium || "none"}</div>
+          <div class="item-value">${escapeHtml(utm_medium || "none")}</div>
         </div>
         <div class="item">
           <div class="item-label">UTM Campaign</div>
-          <div class="item-value">${utm_campaign || "none"}</div>
+          <div class="item-value">${escapeHtml(utm_campaign || "none")}</div>
         </div>
         <div class="item">
           <div class="item-label">Ad Group</div>
-          <div class="item-value">${ad_group || "none"}</div>
+          <div class="item-value">${escapeHtml(ad_group || "none")}</div>
         </div>
-        ${gclid ? `<div class="item full-width"><div class="item-label">Google Click ID (GCLID)</div><div class="item-value">${gclid}</div></div>` : ""}
-        ${fbclid ? `<div class="item full-width"><div class="item-label">Facebook Click ID (FBCLID)</div><div class="item-value">${fbclid}</div></div>` : ""}
+        ${gclid ? `<div class="item full-width"><div class="item-label">Google Click ID (GCLID)</div><div class="item-value">${escapeHtml(gclid)}</div></div>` : ""}
+        ${fbclid ? `<div class="item full-width"><div class="item-label">Facebook Click ID (FBCLID)</div><div class="item-value">${escapeHtml(fbclid)}</div></div>` : ""}
         <div class="item full-width">
           <div class="item-label">Landing Page</div>
-          <div class="item-value">${landing_page || "https://treel.in/lp-tpms/bike"}</div>
+          <div class="item-value">${escapeHtml(landing_page || "https://treel.in/lp-tpms/bike")}</div>
         </div>
       </div>
     </div>

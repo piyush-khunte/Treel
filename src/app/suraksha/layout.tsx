@@ -48,7 +48,7 @@ export default function SurakshaLayout({ children }: { children: React.ReactNode
         }}
       />
       <SurakshaHeader />
-      <main id="suraksha-main">{children}</main>
+      <div id="suraksha-main">{children}</div>
       <SurakshaHighwayHelpBar />
       <SurakshaFloatingWhatsApp />
     </div>

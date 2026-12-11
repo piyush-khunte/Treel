@@ -23,6 +23,38 @@ export function orderRefForPayment(razorpayPaymentId: string): string {
 }
 
 /**
+ * Deterministic, unguessable COD order reference for a client idempotency key (one per
+ * checkout attempt), bound to the customer's phone. A double click or retry with the same
+ * key maps to the same order ID, so the checkout table's primary key rejects a second
+ * insert and the existing order is returned instead of creating (and shipping) another.
+ */
+export function orderRefForIdempotencyKey(idempotencyKey: string, phone: string): string {
+  const secret =
+    process.env.RAZORPAY_KEY_SECRET ||
+    process.env.RAZORPAY_SECRET ||
+    process.env.SUPABASE_SECRET_KEY ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    '';
+  const digest = createHmac('sha256', `treel-cod-ref:${secret}`).update(`${idempotencyKey}|${phone}`).digest('hex');
+  return `TRL-COD-${digest.slice(0, 12).toUpperCase()}`;
+}
+
+/** Returns the stored status of an order, or null if it does not exist. `error` is set if the lookup failed. */
+export async function getOrderStatus(orderRef: string): Promise<{ exists: boolean; status?: string; error?: string }> {
+  try {
+    const { data, error } = await getSupabaseAdminClient()
+      .from('TreelEcommerce.checkouts')
+      .select('_id, status')
+      .eq('_id', orderRef)
+      .maybeSingle();
+    if (error) return { exists: false, error: error.message };
+    return data ? { exists: true, status: data.status ?? undefined } : { exists: false };
+  } catch (err: any) {
+    return { exists: false, error: err?.message || 'Order lookup failed' };
+  }
+}
+
+/**
  * Fingerprint of the server-priced cart. Stored in the Razorpay order notes when the
  * order is created and re-checked at verification, so a different cart with the same
  * total cannot be substituted after payment.
@@ -155,6 +187,40 @@ export interface CheckoutPayload {
   discountInr?: number;
   totalInr: number;
   couponCode?: string;
+}
+
+/**
+ * Looks up whether an order was already recorded for a Razorpay payment (payment row by
+ * payment_id, or the checkout row whose ID is derived from the payment ID).
+ * `error` is set when the lookup itself failed, so callers can treat it as "unknown".
+ */
+export async function findRecordedOrderForPayment(
+  razorpayPaymentId: string
+): Promise<{ found: boolean; orderId?: string; error?: string }> {
+  try {
+    const supabase = getSupabaseAdminClient();
+    const derivedRef = orderRefForPayment(razorpayPaymentId);
+
+    const { data: payment, error: payError } = await supabase
+      .from('TreelEcommerce.payments')
+      .select('_id, order_id')
+      .eq('payment_id', razorpayPaymentId)
+      .maybeSingle();
+    if (payError) return { found: false, error: payError.message };
+    if (payment) {
+      return { found: true, orderId: payment._id === `PAY-${razorpayPaymentId}` ? derivedRef : payment.order_id };
+    }
+
+    const { data: checkout, error: chkError } = await supabase
+      .from('TreelEcommerce.checkouts')
+      .select('_id')
+      .eq('_id', derivedRef)
+      .maybeSingle();
+    if (chkError) return { found: false, error: chkError.message };
+    return checkout ? { found: true, orderId: derivedRef } : { found: false };
+  } catch (err: any) {
+    return { found: false, error: err?.message || 'Order lookup failed' };
+  }
 }
 
 export async function persistOrderToSupabase(params: {

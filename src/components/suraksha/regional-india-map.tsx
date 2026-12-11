@@ -217,7 +217,7 @@ export default function RegionalIndiaMap() {
               viewBox={INDIA_MAP_VIEWBOX}
               className="w-full h-full drop-shadow-sm transition-all"
               xmlns="http://www.w3.org/2000/svg"
-              role="img"
+              role="group"
               aria-label="Interactive map of India showing six Suraksha regional clusters"
             >
               {/* States Paths Layer */}

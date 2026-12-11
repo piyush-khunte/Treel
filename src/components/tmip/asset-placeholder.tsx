@@ -161,7 +161,7 @@ export function TmipAssetPlaceholder({
               {asset.name}
             </span>
           </div>
-          <div className="flex items-center gap-2 text-[10px] text-slate-500 shrink-0">
+          <div className="flex items-center gap-2 text-[10px] text-slate-400 shrink-0">
             <span className="hidden sm:inline text-blue-400/80">SCHEMATIC SPEC</span>
             <span className="px-1.5 py-0.5 rounded bg-slate-900/80 border border-slate-800 text-slate-400">
               {asset.dims} PX
@@ -183,12 +183,12 @@ export function TmipAssetPlaceholder({
       </div>
 
       {/* Standardized Footer Blueprint Tag */}
-      <div className="flex items-center justify-between px-3.5 h-8 bg-[#050A14] border-t border-slate-900 font-mono text-[10px] text-slate-500 shrink-0">
+      <div className="flex items-center justify-between px-3.5 h-8 bg-[#050A14] border-t border-slate-900 font-mono text-[10px] text-slate-400 shrink-0">
         <span className="flex items-center gap-1.5 text-slate-400 truncate">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
           <span className="truncate">CALIBRATED TMIP V3.1 ASSET SPECIFICATION</span>
         </span>
-        <span className="text-slate-600 hidden sm:inline shrink-0 ml-2">REF: {asset.source}</span>
+        <span className="text-slate-400 hidden sm:inline shrink-0 ml-2">REF: {asset.source}</span>
       </div>
     </div>
   );

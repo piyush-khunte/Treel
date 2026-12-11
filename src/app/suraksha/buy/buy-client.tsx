@@ -199,6 +199,7 @@ export default function SurakshaBuyClient() {
                         <Minus className="w-5 h-5" />
                       </button>
                       <input
+                        aria-label="Exact tyre count"
                         type="number"
                         min={1}
                         max={36}

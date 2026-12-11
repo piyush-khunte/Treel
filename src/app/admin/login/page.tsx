@@ -81,12 +81,14 @@ function LoginForm() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <label className="block text-xs font-mono font-medium text-slate-300">
+            <label htmlFor="admin-username" className="block text-xs font-mono font-medium text-slate-300">
               Username / Identifier
             </label>
             <div className="relative">
-              <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+              <User aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
               <input
+                id="admin-username"
+                autoComplete="username"
                 type="text"
                 required
                 placeholder="Enter administrator username"
@@ -98,12 +100,14 @@ function LoginForm() {
           </div>
 
           <div className="space-y-2">
-            <label className="block text-xs font-mono font-medium text-slate-300">
+            <label htmlFor="admin-password" className="block text-xs font-mono font-medium text-slate-300">
               Password
             </label>
             <div className="relative">
-              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+              <Lock aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
               <input
+                id="admin-password"
+                autoComplete="current-password"
                 type={showPassword ? "text" : "password"}
                 required
                 placeholder="Enter administrator password"
@@ -113,11 +117,13 @@ function LoginForm() {
               />
               <button
                 type="button"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                aria-controls="admin-password"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
-                tabIndex={-1}
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded text-slate-400 hover:text-slate-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
               >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                {showPassword ? <EyeOff aria-hidden="true" className="w-4 h-4" /> : <Eye aria-hidden="true" className="w-4 h-4" />}
               </button>
             </div>
           </div>
@@ -133,7 +139,7 @@ function LoginForm() {
           </div>
         </form>
 
-        <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono pt-2 border-t border-slate-800">
+        <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono pt-2 border-t border-slate-800">
           <span className="flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> 256-Bit Encrypted
           </span>
@@ -158,7 +164,7 @@ export default function AdminLoginPage() {
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col justify-center items-center p-6 text-slate-100 font-sans selection:bg-emerald-500/30">
       <Suspense fallback={
-        <div className="text-center font-mono text-xs text-slate-500">
+        <div className="text-center font-mono text-xs text-slate-400">
           Loading Console Authentication...
         </div>
       }>

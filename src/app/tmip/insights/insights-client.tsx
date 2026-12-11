@@ -146,7 +146,7 @@ export function InsightsClient() {
                 >
                   {article.author}
                 </Link>
-                <span className="text-slate-600">·</span>
+                <span className="text-slate-400">·</span>
                 <span>{article.date}</span>
               </div>
               <Link

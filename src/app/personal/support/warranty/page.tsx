@@ -21,6 +21,8 @@ export default function PersonalSupportWarrantyPage() {
   const [regLoading, setRegLoading] = useState(false);
   const [verifiedProduct, setVerifiedProduct] = useState("Personal TPMS (4-Tyre Kit)");
   const [verifiedCustomerName, setVerifiedCustomerName] = useState("");
+  // True when the order is not an online order (e.g. bought from a dealer): submitted for manual review.
+  const [regManualReview, setRegManualReview] = useState(false);
   const [generatedRegId, setGeneratedRegId] = useState("");
   const [isDuplicateReg, setIsDuplicateReg] = useState(false);
 
@@ -67,9 +69,10 @@ export default function PersonalSupportWarrantyPage() {
       });
       const data = await res.json();
 
-      if (data.success && data.verified) {
+      if (data.success && (data.verified || data.manualReview)) {
         setVerifiedProduct(data.productTitle || "Personal TPMS (4-Tyre Kit)");
         setVerifiedCustomerName(data.customerName || "");
+        setRegManualReview(!data.verified);
         setRegStep("verified");
       } else {
         setRegError(data.error || "Unable to verify order. Please check your Order ID and Email.");
@@ -137,7 +140,7 @@ export default function PersonalSupportWarrantyPage() {
       });
       const data = await res.json();
 
-      if (data.success && data.verified) {
+      if (data.success && (data.verified || data.manualReview)) {
         setClaimStep("verified");
       } else {
         setClaimError(data.error || "Unable to verify order. Please check your Order ID and Email.");
@@ -410,7 +413,9 @@ export default function PersonalSupportWarrantyPage() {
                     </div>
                   )}
                   <div className="p-5 rounded-2xl bg-[#2563EB]/10 border border-[#2563EB]/20 space-y-2">
-                    <div className="text-xs font-bold text-blue-900">Order Verified: {regOrderId}</div>
+                    <div className="text-xs font-bold text-blue-900">
+                      {regManualReview ? `Order submitted for review: ${regOrderId}` : `Order Verified: ${regOrderId}`}
+                    </div>
                     <div className="text-xs text-blue-800 leading-relaxed">
                       Product: <strong>{verifiedProduct}</strong><br />
                       Registered to: <strong>{regEmail}</strong><br />
@@ -419,7 +424,11 @@ export default function PersonalSupportWarrantyPage() {
                           Customer Name: <strong>{verifiedCustomerName}</strong><br />
                         </>
                       )}
-                      Standard 1-Year Coverage: <strong>Active (12 Months Full Replacement)</strong>
+                      {regManualReview ? (
+                        <>We couldn't match this order to an online purchase, so our team will verify your proof of purchase and confirm your 1-year coverage by email.</>
+                      ) : (
+                        <>Standard 1-Year Coverage: <strong>Active (12 Months Full Replacement)</strong></>
+                      )}
                     </div>
                   </div>
 

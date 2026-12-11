@@ -5,6 +5,7 @@ import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React, { useRef, useState } from "react";
 import { HoneypotField } from "@/components/forms/honeypot-field";
+import { isValidEmail } from "@/lib/validation/email";
 
 export default function TMIPDemoPage() {
   const router = useRouter();
@@ -29,7 +30,7 @@ export default function TMIPDemoPage() {
     if (isSubmitting) return;
     setErrorMessage("");
 
-    if (!/^[^s@]+@[^s@]+.[^s@]{2,}$/.test(formData.workEmail.trim())) {
+    if (!isValidEmail(formData.workEmail)) {
       setErrorMessage("Please enter a valid work email address, for example you@company.com.");
       document.getElementById("workEmail")?.focus();
       return;

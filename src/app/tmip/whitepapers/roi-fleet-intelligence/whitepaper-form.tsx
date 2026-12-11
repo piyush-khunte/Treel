@@ -141,7 +141,7 @@ export function WhitepaperForm() {
           </a>
         </div>
 
-        <p className="text-[11px] text-slate-500 font-jetbrains">
+        <p className="text-[11px] text-slate-400 font-jetbrains">
           Authenticated link valid for 48 hours. If you requested email delivery, check your inbox at{" "}
           <strong className="text-slate-300 font-normal">{formData.email}</strong>.
         </p>

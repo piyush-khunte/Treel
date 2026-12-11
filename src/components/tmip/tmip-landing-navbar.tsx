@@ -160,7 +160,7 @@ export function TmipLandingNavbar({ onDemoClick }: TmipLandingNavbarProps) {
               className="py-2.5 px-3 rounded-md hover:bg-slate-900/80 hover:text-white transition-colors border-b border-slate-800/50 flex items-center justify-between text-sm"
             >
               <span>Features</span>
-              <span className="text-xs text-slate-500 font-mono">01</span>
+              <span className="text-xs text-slate-400 font-mono">01</span>
             </a>
             <a
               href="#platform"
@@ -168,7 +168,7 @@ export function TmipLandingNavbar({ onDemoClick }: TmipLandingNavbarProps) {
               className="py-2.5 px-3 rounded-md hover:bg-slate-900/80 hover:text-white transition-colors border-b border-slate-800/50 flex items-center justify-between text-sm"
             >
               <span>Platform</span>
-              <span className="text-xs text-slate-500 font-mono">02</span>
+              <span className="text-xs text-slate-400 font-mono">02</span>
             </a>
             <a
               href="#compare"
@@ -176,7 +176,7 @@ export function TmipLandingNavbar({ onDemoClick }: TmipLandingNavbarProps) {
               className="py-2.5 px-3 rounded-md hover:bg-slate-900/80 hover:text-white transition-colors border-b border-slate-800/50 flex items-center justify-between text-sm"
             >
               <span>Before &amp; after</span>
-              <span className="text-xs text-slate-500 font-mono">03</span>
+              <span className="text-xs text-slate-400 font-mono">03</span>
             </a>
             <a
               href="#live-twin"
@@ -184,7 +184,7 @@ export function TmipLandingNavbar({ onDemoClick }: TmipLandingNavbarProps) {
               className="py-2.5 px-3 rounded-md hover:bg-slate-900/80 hover:text-white transition-colors border-b border-slate-800/50 flex items-center justify-between text-sm"
             >
               <span>Live demo</span>
-              <span className="text-xs text-slate-500 font-mono">04</span>
+              <span className="text-xs text-slate-400 font-mono">04</span>
             </a>
             <a
               href="#faq"
@@ -192,7 +192,7 @@ export function TmipLandingNavbar({ onDemoClick }: TmipLandingNavbarProps) {
               className="py-2.5 px-3 rounded-md hover:bg-slate-900/80 hover:text-white transition-colors border-b border-slate-800/50 flex items-center justify-between text-sm"
             >
               <span>FAQ</span>
-              <span className="text-xs text-slate-500 font-mono">05</span>
+              <span className="text-xs text-slate-400 font-mono">05</span>
             </a>
 
             {/* Direct Phone Call Row */}

@@ -1,4 +1,4 @@
-import { getAllCoupons, getCouponByCode } from "./coupon-storage";
+import { getAllCoupons, getCouponByCode, isCouponPublic } from "./coupon-storage";
 import { AdminCoupon, CouponCategory } from "@/types/admin";
 
 /** Date-only values ("2026-12-31") are treated as whole days in IST. */
@@ -433,6 +433,7 @@ export async function validateCouponServer(params: {
 /**
  * Returns available coupons for the specified brand, strictly filtered by cart item eligibility.
  * Product-specific coupons ONLY appear if at least one eligible product is in the cart.
+ * Private coupons (isPublic === false) are never listed; they can still be redeemed by code.
  */
 export async function getAvailableCouponsServer(params: {
   brand: "personal" | "suraksha";
@@ -444,7 +445,11 @@ export async function getAvailableCouponsServer(params: {
 
   const allCoupons = await getAllCoupons(targetCategory);
   const activeCoupons = allCoupons.filter(
-    (c) => c.status === "Active" && c.category === targetCategory && !getCouponUnavailableReason(c)
+    (c) =>
+      c.status === "Active" &&
+      c.category === targetCategory &&
+      isCouponPublic(c) &&
+      !getCouponUnavailableReason(c)
   );
 
   const eligibleCoupons: AvailableCouponItem[] = [];

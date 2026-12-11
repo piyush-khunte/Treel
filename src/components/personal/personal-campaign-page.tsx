@@ -620,7 +620,7 @@ export function PersonalCampaignPage() {
         )}
       </header>
 
-      <main id="main">
+      <div id="main">
         {/* =========================================================================
             SECTION 1: HERO (ABOVE THE FOLD)
             ========================================================================= */}
@@ -1454,13 +1454,11 @@ export function PersonalCampaignPage() {
                       <div className="card-s msg">
                         Pressure has dropped 4 psi since Monday. Top up when you can, and have it checked at a tyre shop.
                       </div>
-                      <Link
+                      <span
                         className="app-cta"
-                        href="/suraksha/centres"
-                        onClick={() => handleCtaClick("app_mockup_find_tyre_shop")}
                       >
                         <Icon id="i-map-pin" /> Find a tyre shop
-                      </Link>
+                      </span>
                       <div className="tabbar">
                         <Icon id="i-gauge" />
                         <Icon id="i-bell" className="ic on" />
@@ -1908,7 +1906,7 @@ export function PersonalCampaignPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
 
       {/* APPROVED PERSONAL TPMS FOOTER */}
       <TpmsLandingFooter />

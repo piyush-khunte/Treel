@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 interface FAQItem {
@@ -79,6 +79,7 @@ const FAQ_ITEMS: FAQItem[] = [
 
 export function SupportFaqAccordion() {
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({ "faq-1": true });
+  const idPrefix = useId();
 
   const toggle = (id: string) => {
     setOpenIds((prev) => ({
@@ -100,7 +101,7 @@ export function SupportFaqAccordion() {
               type="button"
               onClick={() => toggle(item.id)}
               aria-expanded={isOpen}
-              aria-controls={`faq-answer-${item.id}`}
+              aria-controls={`${idPrefix}-faq-answer-${item.id}`}
               className="w-full p-6 text-left flex items-start justify-between gap-4 transition-colors hover:bg-white/[0.02]"
             >
               <div className="space-y-1.5 pr-2">
@@ -108,8 +109,8 @@ export function SupportFaqAccordion() {
                   <span className="text-[10px] font-jetbrains uppercase tracking-wider text-[#3B82F6] font-semibold">
                     {item.category}
                   </span>
-                  <span className="text-slate-600 text-xs font-jetbrains">•</span>
-                  <span className="text-slate-500 text-xs font-jetbrains">
+                  <span className="text-slate-400 text-xs font-jetbrains">•</span>
+                  <span className="text-slate-400 text-xs font-jetbrains">
                     #{String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
@@ -126,14 +127,13 @@ export function SupportFaqAccordion() {
               </div>
             </button>
             <div
-              id={`faq-answer-${item.id}`}
+              id={`${idPrefix}-faq-answer-${item.id}`}
               className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
                 isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               }`}
             >
               <div className="overflow-hidden">
               <div
-                id={`faq-answer-${item.id}`}
                 className="px-6 pb-6 pt-1 text-sm text-[#94A3B8] leading-relaxed font-ibm-plex border-t border-slate-400/5"
               >
                 {item.answer}

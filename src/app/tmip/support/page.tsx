@@ -174,7 +174,7 @@ export default function TmipSupportPage() {
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-slate-500 pt-1 border-t border-slate-400/10 leading-snug">
+                    <p className="text-[11px] text-slate-400 pt-1 border-t border-slate-400/10 leading-snug">
                       {tier.sla}
                     </p>
                   </div>
@@ -182,7 +182,7 @@ export default function TmipSupportPage() {
                   {/* Channels & Coverage */}
                   <div className="space-y-3 text-xs font-ibm-plex">
                     <div className="space-y-1">
-                      <div className="text-slate-500 font-jetbrains uppercase text-[10px] tracking-wider">
+                      <div className="text-slate-400 font-jetbrains uppercase text-[10px] tracking-wider">
                         Channels
                       </div>
                       <div className="text-[#CBD5E1] font-medium flex items-start gap-2">
@@ -192,7 +192,7 @@ export default function TmipSupportPage() {
                     </div>
 
                     <div className="space-y-1">
-                      <div className="text-slate-500 font-jetbrains uppercase text-[10px] tracking-wider">
+                      <div className="text-slate-400 font-jetbrains uppercase text-[10px] tracking-wider">
                         Coverage
                       </div>
                       <div className="text-[#CBD5E1] font-medium flex items-start gap-2">
@@ -204,7 +204,7 @@ export default function TmipSupportPage() {
 
                   {/* Included Features */}
                   <div className="space-y-2 pt-2 border-t border-slate-400/10">
-                    <div className="text-slate-500 font-jetbrains uppercase text-[10px] tracking-wider">
+                    <div className="text-slate-400 font-jetbrains uppercase text-[10px] tracking-wider">
                       Included In Tier
                     </div>
                     <ul className="space-y-1.5">

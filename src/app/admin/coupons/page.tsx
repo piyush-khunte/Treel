@@ -99,6 +99,9 @@ const PERSONAL_DEFAULT_PRODUCTS = PERSONAL_PRODUCTS.map((p) => ({
   category: p.category,
 }));
 
+/** Coupon being edited; `isPublic` (missing = public) controls listing in available offers. */
+type EditableCoupon = AdminCoupon & { isPublic?: boolean };
+
 export default function AdminCouponsPage() {
   const [activeCategory, setActiveCategory] = useState<CouponCategory>("PERSONAL_TPMS");
   const [allCoupons, setAllCoupons] = useState<AdminCoupon[]>([]);
@@ -107,7 +110,7 @@ export default function AdminCouponsPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "Active" | "Inactive">("all");
   const [scopeFilter, setScopeFilter] = useState<"all" | "product" | "sitewide">("all");
-  const [editingCoupon, setEditingCoupon] = useState<AdminCoupon | null>(null);
+  const [editingCoupon, setEditingCoupon] = useState<EditableCoupon | null>(null);
   const [isNewCoupon, setIsNewCoupon] = useState(false);
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -227,6 +230,7 @@ export default function AdminCouponsPage() {
       minOrderValue: 0,
       status: "Active",
       description: "",
+      isPublic: true,
     });
     setIsNewCoupon(true);
     setErrorMsg(null);
@@ -327,6 +331,7 @@ export default function AdminCouponsPage() {
       maxDiscount: editingCoupon.maxDiscount,
       status: editingCoupon.status,
       description: editingCoupon.description,
+      isPublic: editingCoupon.isPublic !== false,
     });
 
     if (res.success) {
@@ -1265,6 +1270,27 @@ export default function AdminCouponsPage() {
                     }
                     className="bg-slate-950 border-slate-800 text-white"
                   />
+                </div>
+
+                {/* Visibility in the storefront's available offers list */}
+                <div className="sm:col-span-2 space-y-1">
+                  <label className="flex items-center gap-3 text-slate-300 font-bold cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={editingCoupon.isPublic !== false}
+                      onChange={(e) =>
+                        setEditingCoupon({
+                          ...editingCoupon,
+                          isPublic: e.target.checked,
+                        })
+                      }
+                      className="w-4 h-4 rounded border-slate-700 bg-slate-950 text-amber-600 focus:ring-0 cursor-pointer"
+                    />
+                    Show in available offers
+                  </label>
+                  <p className="text-[11px] text-slate-400">
+                    Unchecked coupons are hidden from the offers list at checkout but can still be redeemed by customers who know the code.
+                  </p>
                 </div>
               </div>
 

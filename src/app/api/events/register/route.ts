@@ -77,45 +77,60 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 1. Persist to Supabase leads table
+    // 1. Persist to Supabase leads table. Never report success unless the row was saved.
+    const saveFailedResponse = () =>
+      NextResponse.json(
+        {
+          success: false,
+          error: "We couldn't complete your registration right now. Please try again in a few minutes.",
+        },
+        { status: 503 }
+      );
+
     const supabase = getSupabaseClient();
-    let leadId: string | null = null;
+    if (!supabase) {
+      console.error("[Event Registration] Supabase is not configured; registration not saved.");
+      return saveFailedResponse();
+    }
 
-    if (supabase) {
-      try {
-        const { data: insertData } = await supabase
-          .from("leads")
-          .insert({
-            full_name: fullName,
-            work_email: email,
-            company: company || null,
-            lead_source: "event_registration",
-            form_id: eventSlug ? `event_${eventSlug}` : "event_registration",
-            campaign_type: "events",
-            landing_page: eventSlug ? `https://treel.in/resources/events/${eventSlug}` : "https://treel.in/resources/events",
-            page_path: eventSlug ? `/resources/events/${eventSlug}` : "/resources/events",
-            status: "new",
-            attribution_metadata: {
-              eventName,
-              eventSlug,
-              dateTime,
-              location,
-              isOnline,
-              role,
-            },
-          })
-          .select("id")
-          .single();
+    let leadId: string;
+    try {
+      const { data: insertData, error: insertError } = await supabase
+        .from("leads")
+        .insert({
+          full_name: fullName,
+          work_email: email,
+          company: company || null,
+          lead_source: "event_registration",
+          form_id: eventSlug ? `event_${eventSlug}` : "event_registration",
+          campaign_type: "events",
+          landing_page: eventSlug ? `https://treel.in/resources/events/${eventSlug}` : "https://treel.in/resources/events",
+          page_path: eventSlug ? `/resources/events/${eventSlug}` : "/resources/events",
+          status: "new",
+          attribution_metadata: {
+            eventName,
+            eventSlug,
+            dateTime,
+            location,
+            isOnline,
+            role,
+          },
+        })
+        .select("id")
+        .single();
 
-        if (insertData?.id) {
-          leadId = insertData.id;
-        }
-      } catch (dbErr) {
-        console.warn("[Event Registration] Database persistence warning:", dbErr);
+      if (insertError || !insertData?.id) {
+        console.error("[Event Registration] Database insert failed:", insertError);
+        return saveFailedResponse();
       }
+      leadId = String(insertData.id);
+    } catch (dbErr) {
+      console.error("[Event Registration] Database insert failed:", dbErr);
+      return saveFailedResponse();
     }
 
     // 2. Dispatch confirmation email from hello@treel.in to the attendee
+    let confirmationSent = false;
     if (isSesConfigured()) {
       try {
         await sendEventRegistrationConfirmationEmail({
@@ -130,6 +145,7 @@ export async function POST(req: NextRequest) {
           googleCalendarUrl,
           outlookCalendarUrl,
         });
+        confirmationSent = true;
 
         // Also notify internal team
         const internalRecipient = process.env.SES_LEADS_EMAIL || "events@treel.in";
@@ -148,8 +164,10 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      leadId: leadId || `EVT-${Date.now()}`,
-      message: "You are successfully registered. Confirmation email sent.",
+      leadId,
+      message: confirmationSent
+        ? "You are successfully registered. Confirmation email sent."
+        : "You are successfully registered.",
     });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "Failed to process registration";

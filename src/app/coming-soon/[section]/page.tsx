@@ -38,6 +38,9 @@ const KNOWN_SECTIONS: Record<string, SectionConfig> = {
   },
 };
 
+// Only the known roadmap sections exist; any other slug returns 404 (TREEL-QA-014).
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return [
     { section: "tmip-europe" },

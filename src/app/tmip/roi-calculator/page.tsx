@@ -327,6 +327,7 @@ export default function TMIPROICalculatorPage() {
                 </label>
                 <div className="flex items-center gap-2">
                   <input
+                    aria-label={`Dynamic FX rate (1 ${currency.code} in INR)`}
                     type="number"
                     step="0.1"
                     value={customRate}
@@ -399,6 +400,7 @@ export default function TMIPROICalculatorPage() {
                   </div>
                   <div className="flex items-center gap-4">
                     <input
+                      aria-label="Total fleet size (vehicles) slider"
                       type="range"
                       min="10"
                       max="1000"
@@ -408,6 +410,7 @@ export default function TMIPROICalculatorPage() {
                       className="w-full accent-[#3B82F6] bg-slate-800 h-2 rounded cursor-pointer"
                     />
                     <input
+                      aria-label="Total fleet size (vehicles)"
                       type="number"
                       min="5"
                       max="10000"
@@ -440,6 +443,7 @@ export default function TMIPROICalculatorPage() {
                     Commercial Vehicle Application
                   </label>
                   <select
+                    aria-label="Commercial vehicle application"
                     value={vehicleType}
                     onChange={(e) => {
                       const selected = VEHICLE_TYPES.find((v) => v.label === e.target.value);
@@ -492,6 +496,7 @@ export default function TMIPROICalculatorPage() {
                   <div className="flex items-center gap-3">
                     <span className="text-xs text-[#94A3B8] font-jetbrains">Custom tyre positions per vehicle:</span>
                     <input
+                      aria-label="Custom tyre positions per vehicle"
                       type="number"
                       min="2"
                       max="48"
@@ -526,6 +531,7 @@ export default function TMIPROICalculatorPage() {
                       </span>
                     </div>
                     <input
+                      aria-label="Distance (km per truck per month)"
                       type="number"
                       step="500"
                       min="1000"
@@ -562,6 +568,7 @@ export default function TMIPROICalculatorPage() {
                       </span>
                     </div>
                     <input
+                      aria-label="Fuel economy (km per litre)"
                       type="number"
                       step="0.1"
                       min="1.0"
@@ -599,6 +606,7 @@ export default function TMIPROICalculatorPage() {
                         {currency.symbol}
                       </span>
                       <input
+                        aria-label={`Fuel price (${currency.symbol} per ${currency.fuelUnit})`}
                         type="number"
                         step="0.05"
                         min="0.1"
@@ -619,6 +627,7 @@ export default function TMIPROICalculatorPage() {
                         {currency.symbol}
                       </span>
                       <input
+                        aria-label={`Average cost per tyre (${currency.symbol})`}
                         type="number"
                         step="10"
                         min="10"
@@ -672,6 +681,7 @@ export default function TMIPROICalculatorPage() {
 
                     <div className="flex items-center gap-3">
                       <input
+                        aria-label="Tyre life extension (%)"
                         type="range"
                         min="5.0"
                         max="12.0"
@@ -718,6 +728,7 @@ export default function TMIPROICalculatorPage() {
 
                     <div className="flex items-center gap-3">
                       <input
+                        aria-label="Fuel efficiency gain (%)"
                         type="range"
                         min="0.50"
                         max="1.00"

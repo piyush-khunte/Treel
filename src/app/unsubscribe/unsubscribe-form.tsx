@@ -65,6 +65,7 @@ export function UnsubscribeForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showUnsubscribeModal, setShowUnsubscribeModal] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (emailParam && !emailInput) {
@@ -99,12 +100,16 @@ export function UnsubscribeForm() {
         }),
       });
       const data = await res.json().catch(() => null);
-      setStatusMessage(data?.message || "Your email communication preferences have been saved.");
+      if (!res.ok || !data?.success) {
+        setErrorMessage(data?.error || "We could not save your preferences. Please try again.");
+        return;
+      }
+      setErrorMessage("");
+      setStatusMessage(data.message || "Your email communication preferences have been saved.");
       setSavedStatus("saved");
     } catch (err) {
       console.warn("Preference update error:", err);
-      setStatusMessage("Your email communication preferences have been saved.");
-      setSavedStatus("saved");
+      setErrorMessage("We could not save your preferences. Please check your connection and try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -125,6 +130,11 @@ export function UnsubscribeForm() {
         }),
       });
       const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.success) {
+        setErrorMessage(data?.error || "We could not process your request. Please try again.");
+        return;
+      }
+      setErrorMessage("");
       setPreferences({
         product_updates: false,
         insights: false,
@@ -136,8 +146,7 @@ export function UnsubscribeForm() {
       setSavedStatus("unsubscribed_all");
     } catch (err) {
       console.warn("Unsubscribe all error:", err);
-      setStatusMessage("You have been unsubscribed from all Treel Insights communications.");
-      setSavedStatus("unsubscribed_all");
+      setErrorMessage("We could not process your request. Please check your connection and try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -166,6 +175,12 @@ export function UnsubscribeForm() {
               </Button>
             </div>
           </div>
+        </div>
+      )}
+
+      {errorMessage && (
+        <div role="alert" className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-sm text-red-200">
+          {errorMessage}
         </div>
       )}
 

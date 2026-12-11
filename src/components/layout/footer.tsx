@@ -101,7 +101,7 @@ export function Footer({ variant, className }: FooterProps) {
       gridBorder: "border-b border-[#451A03]/10",
       tagline: "font-rubik text-[15px] text-[#78350F] font-medium leading-relaxed max-w-sm",
       subtext: "text-xs text-[#92400E] font-semibold font-rubik pt-2",
-      header: "font-anton text-sm uppercase tracking-wider text-[#DC2626] font-normal",
+      header: "font-anton text-sm uppercase tracking-wider text-[#B91C1C] font-normal",
       link: "inline-flex items-center min-h-[24px] text-xs text-[#78350F] font-medium font-rubik hover:text-[#DC2626] transition-colors",
       ownershipPrimary: "text-[#451A03] font-bold font-rubik",
       ownershipSecondary: "text-xs text-[#78350F] font-medium font-rubik",

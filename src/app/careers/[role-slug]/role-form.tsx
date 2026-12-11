@@ -1,7 +1,7 @@
 "use client";
 
 import { normalizePhone } from "@/lib/validation/phone";
-import React, { useRef, useState } from "react";
+import React, { useId, useRef, useState } from "react";
 import { HoneypotField } from "@/components/forms/honeypot-field";
 import Link from "next/link";
 import { CheckCircle2, Loader2, ArrowRight, Upload } from "lucide-react";
@@ -12,6 +12,7 @@ interface RoleApplicationFormProps {
 }
 
 export function RoleApplicationForm({ roleTitle, roleSlug }: RoleApplicationFormProps) {
+  const uid = useId();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -135,10 +136,12 @@ export function RoleApplicationForm({ roleTitle, roleSlug }: RoleApplicationForm
       <div className="space-y-4">
         {/* Full Name */}
         <div className="space-y-1.5">
-          <label className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
+          <label htmlFor={`${uid}-name`} className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
             Full name <span className="text-[#D5573B]">*</span>
           </label>
           <input
+            id={`${uid}-name`}
+            autoComplete="name"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -151,10 +154,12 @@ export function RoleApplicationForm({ roleTitle, roleSlug }: RoleApplicationForm
         {/* Email & Phone Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
+            <label htmlFor={`${uid}-email`} className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
               Email <span className="text-[#D5573B]">*</span>
             </label>
             <input
+              id={`${uid}-email`}
+              autoComplete="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -165,10 +170,12 @@ export function RoleApplicationForm({ roleTitle, roleSlug }: RoleApplicationForm
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
+            <label htmlFor={`${uid}-phone`} className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
               Phone <span className="text-[#D5573B]">*</span>
             </label>
             <input
+              id={`${uid}-phone`}
+              autoComplete="tel-national"
               type="tel"
               inputMode="numeric"
               maxLength={16}
@@ -188,7 +195,7 @@ export function RoleApplicationForm({ roleTitle, roleSlug }: RoleApplicationForm
 
         {/* Resume upload */}
         <div className="space-y-1.5">
-          <label className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
+          <label htmlFor={`${uid}-resume`} className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
             Resume upload (PDF, DOCX, max 4MB) <span className="text-[#D5573B]">*</span>
           </label>
           <div className="relative">
@@ -196,14 +203,14 @@ export function RoleApplicationForm({ roleTitle, roleSlug }: RoleApplicationForm
               type="file"
               accept=".pdf,.docx,.doc"
               onChange={handleFileChange}
-              id="resume-file"
-              className="hidden"
+              id={`${uid}-resume`}
+              className="peer sr-only"
             />
             <label
-              htmlFor="resume-file"
-              className="w-full px-4 py-3 rounded-lg bg-white/[0.05] border border-dashed border-white/20 text-[#FAF7F2] text-sm flex items-center justify-between cursor-pointer hover:border-[#D5573B]/60 transition-colors"
+              htmlFor={`${uid}-resume`}
+              className="w-full px-4 py-3 rounded-lg bg-white/[0.05] border border-dashed border-white/20 text-[#FAF7F2] text-sm flex items-center justify-between cursor-pointer hover:border-[#D5573B]/60 peer-focus-visible:border-[#D5573B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#D5573B]/40 transition-colors"
             >
-              <span className={fileName ? "text-[#FAF7F2]" : "text-[#94A3B8]/60"}>
+              <span className={fileName ? "text-[#FAF7F2]" : "text-[#94A3B8]"}>
                 {fileName || "Choose file to upload (PDF or DOCX)..."}
               </span>
               <span className="px-3 py-1 rounded bg-white/10 text-xs font-mono text-[#FAF7F2] flex items-center gap-1.5">
@@ -216,10 +223,11 @@ export function RoleApplicationForm({ roleTitle, roleSlug }: RoleApplicationForm
 
         {/* LinkedIn Profile */}
         <div className="space-y-1.5">
-          <label className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
+          <label htmlFor={`${uid}-linkedin`} className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
             LinkedIn profile URL (optional)
           </label>
           <input
+            id={`${uid}-linkedin`}
             type="url"
             value={linkedin}
             onChange={(e) => setLinkedin(e.target.value)}
@@ -231,7 +239,7 @@ export function RoleApplicationForm({ roleTitle, roleSlug }: RoleApplicationForm
         {/* Cover letter or introduction */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
+            <label htmlFor={`${uid}-cover`} className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
               Cover letter or introduction (optional)
             </label>
             <span className="text-[10px] font-mono text-[#94A3B8]">
@@ -239,6 +247,7 @@ export function RoleApplicationForm({ roleTitle, roleSlug }: RoleApplicationForm
             </span>
           </div>
           <textarea
+            id={`${uid}-cover`}
             value={coverLetter}
             maxLength={2000}
             rows={4}
@@ -250,10 +259,11 @@ export function RoleApplicationForm({ roleTitle, roleSlug }: RoleApplicationForm
 
         {/* How did you hear about this role? */}
         <div className="space-y-1.5">
-          <label className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
+          <label htmlFor={`${uid}-source`} className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
             How did you hear about this role?
           </label>
           <select
+            id={`${uid}-source`}
             value={source}
             onChange={(e) => setSource(e.target.value)}
             className="w-full px-4 py-3 rounded-lg bg-[#182234] border border-white/15 text-[#FAF7F2] text-sm focus:outline-none focus:border-[#D5573B] transition-all cursor-pointer"

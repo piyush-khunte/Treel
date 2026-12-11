@@ -22,6 +22,20 @@ function getAdminClient() {
 }
 
 const STORE_PATH = path.join(process.cwd(), "src", "lib", "data", "coupons-store.json");
+const COUPONS_TABLE = "TreelEcommerce.t_test";
+const COUPONS_KEY = "treel_coupons";
+
+/**
+ * Stored coupon. `isPublic` controls whether the code is listed in the storefront's
+ * available offers; a missing value means public (backward compatible). Private codes
+ * can still be redeemed by anyone who knows them.
+ */
+export type CouponRecord = AdminCoupon & { isPublic?: boolean };
+
+/** Missing/undefined counts as public. */
+export function isCouponPublic(coupon: CouponRecord): boolean {
+  return coupon.isPublic !== false;
+}
 
 export const SEED_COUPONS: AdminCoupon[] = [
   // =========================================================================
@@ -126,7 +140,7 @@ export const SEED_COUPONS: AdminCoupon[] = [
 /**
  * Normalizes any coupon record ensuring backward compatibility and strict category assignment.
  */
-export function normalizeCoupon(raw: any): AdminCoupon {
+export function normalizeCoupon(raw: any): CouponRecord {
   const code = (raw.code || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
   
   // Backward compatibility migration: determine explicit category if missing or legacy string
@@ -217,13 +231,14 @@ export function normalizeCoupon(raw: any): AdminCoupon {
     maxUses: typeof raw.maxUses === "number" ? raw.maxUses : null,
     usedCount: typeof raw.usedCount === "number" ? raw.usedCount : 0,
     status,
+    isPublic: raw.isPublic !== false,
     description: raw.description || "",
     createdAt: raw.createdAt || now,
     updatedAt: raw.updatedAt || now,
   };
 }
 
-function readLocalStore(): AdminCoupon[] {
+function readLocalStore(): CouponRecord[] {
   try {
     if (fs.existsSync(STORE_PATH)) {
       const raw = fs.readFileSync(STORE_PATH, "utf-8");
@@ -239,7 +254,7 @@ function readLocalStore(): AdminCoupon[] {
   return [...SEED_COUPONS];
 }
 
-function writeLocalStore(items: AdminCoupon[]): void {
+function writeLocalStore(items: CouponRecord[]): void {
   try {
     const dir = path.dirname(STORE_PATH);
     if (isLocalStoreWritable() && !fs.existsSync(dir)) {
@@ -254,19 +269,21 @@ function writeLocalStore(items: AdminCoupon[]): void {
 /**
  * Retrieves all coupons from persistent storage, optionally filtered by category.
  */
-export async function getAllCoupons(category?: CouponCategory): Promise<AdminCoupon[]> {
+export async function getAllCoupons(category?: CouponCategory): Promise<CouponRecord[]> {
   let list = readLocalStore();
   // Try sync with Supabase t_test table if configured
   if (isSupabaseConfigured()) {
     try {
       const supabase = getAdminClient();
       const { data, error } = await supabase
-        .from("TreelEcommerce.t_test")
+        .from(COUPONS_TABLE)
         .select("*")
-        .eq("testKey", "treel_coupons")
+        .eq("testKey", COUPONS_KEY)
         .maybeSingle();
 
-      if (!error && data && data.testValue) {
+      if (error) {
+        console.error("[Coupons] Supabase coupon read failed, using local store:", error.message);
+      } else if (data && data.testValue) {
         try {
           const parsed = JSON.parse(data.testValue);
           if (Array.isArray(parsed) && parsed.length > 0) {
@@ -304,37 +321,80 @@ export async function getAllCoupons(category?: CouponCategory): Promise<AdminCou
 /**
  * Finds a coupon by code (case-insensitive).
  */
-export async function getCouponByCode(code: string): Promise<AdminCoupon | null> {
+export async function getCouponByCode(code: string): Promise<CouponRecord | null> {
   const cleanCode = (code || "").trim().toUpperCase();
   if (!cleanCode) return null;
   const all = await getAllCoupons();
   return all.find((c) => c.code.toUpperCase() === cleanCode) || null;
 }
 
+/** Writes the full coupon list to Supabase. supabase-js returns errors instead of throwing. */
+async function writeCouponsToSupabase(list: CouponRecord[]): Promise<string | null> {
+  const supabase = getAdminClient();
+  const { error } = await supabase
+    .from(COUPONS_TABLE)
+    .upsert({ testKey: COUPONS_KEY, testValue: JSON.stringify(list) }, { onConflict: "testKey" });
+  return error ? error.message || "Supabase coupon write failed" : null;
+}
+
 /**
  * Increments a coupon's usage counter after an order using it has been recorded.
- * Note: coupons are stored as one JSON document, so two simultaneous orders can still
- * race on this counter; it is accurate for normal traffic.
+ * Re-reads the latest stored list right before writing and never increments past maxUses.
+ * Note: coupons are stored as one JSON document (no row-level atomic increment), so two
+ * simultaneous orders can still race on this counter; the window is kept as small as the
+ * storage allows.
  */
-export async function recordCouponUse(code: string): Promise<void> {
+export async function recordCouponUse(code: string): Promise<{ success: boolean; error?: string }> {
   const cleanCode = (code || "").trim().toUpperCase();
-  if (!cleanCode) return;
+  if (!cleanCode) return { success: true };
   try {
-    const all = await getAllCoupons();
+    let all: CouponRecord[];
+    if (isSupabaseConfigured()) {
+      // Read the source of truth directly; never write back a stale local copy.
+      const supabase = getAdminClient();
+      const { data, error } = await supabase
+        .from(COUPONS_TABLE)
+        .select("*")
+        .eq("testKey", COUPONS_KEY)
+        .maybeSingle();
+      if (error) {
+        console.error("[Coupons] Could not read latest coupons before recording use:", { code: cleanCode, error: error.message });
+        return { success: false, error: error.message };
+      }
+      const parsed = data?.testValue ? JSON.parse(data.testValue) : null;
+      all = Array.isArray(parsed) && parsed.length > 0 ? parsed.map(normalizeCoupon) : await getAllCoupons();
+    } else {
+      all = await getAllCoupons();
+    }
+
     const idx = all.findIndex((c) => c.code.toUpperCase() === cleanCode);
-    if (idx < 0) return;
+    if (idx < 0) return { success: false, error: "Coupon not found" };
+
+    const current = all[idx];
+    const usedCount = current.usedCount || 0;
+    if (typeof current.maxUses === "number" && current.maxUses > 0 && usedCount >= current.maxUses) {
+      console.warn("[Coupons] Usage limit already reached; not incrementing past maxUses", {
+        code: cleanCode,
+        usedCount,
+        maxUses: current.maxUses,
+      });
+      return { success: false, error: "Coupon usage limit reached" };
+    }
+
     const list = [...all];
-    list[idx] = { ...list[idx], usedCount: (list[idx].usedCount || 0) + 1, updatedAt: new Date().toISOString() };
+    list[idx] = { ...current, usedCount: usedCount + 1, updatedAt: new Date().toISOString() };
     writeLocalStore(list);
     if (isSupabaseConfigured()) {
-      const supabase = getAdminClient();
-      await supabase.from("TreelEcommerce.t_test").upsert(
-        { testKey: "treel_coupons", testValue: JSON.stringify(list) },
-        { onConflict: "testKey" }
-      );
+      const writeError = await writeCouponsToSupabase(list);
+      if (writeError) {
+        console.error("[Coupons] Failed to persist coupon use to Supabase:", { code: cleanCode, error: writeError });
+        return { success: false, error: writeError };
+      }
     }
+    return { success: true };
   } catch (err) {
     console.error("[Coupons] Failed to record coupon use:", { code: cleanCode, err });
+    return { success: false, error: err instanceof Error ? err.message : "Failed to record coupon use" };
   }
 }
 
@@ -342,8 +402,8 @@ export async function recordCouponUse(code: string): Promise<void> {
  * Persists a coupon with strict server-side validation.
  */
 export async function saveCoupon(
-  coupon: Partial<AdminCoupon> & { code: string; category: CouponCategory }
-): Promise<{ success: boolean; data?: AdminCoupon; error?: string }> {
+  coupon: Partial<CouponRecord> & { code: string; category: CouponCategory }
+): Promise<{ success: boolean; data?: CouponRecord; error?: string }> {
   const cleanCode = (coupon.code || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
   if (!cleanCode || cleanCode.length < 3) {
     return { success: false, error: "Coupon code must be at least 3 alphanumeric characters." };
@@ -390,7 +450,7 @@ export async function saveCoupon(
   const existingIndex = all.findIndex((c) => c.code.toUpperCase() === cleanCode);
   const existing = existingIndex >= 0 ? all[existingIndex] : null;
 
-  const updatedCoupon: AdminCoupon = normalizeCoupon({
+  const updatedCoupon: CouponRecord = normalizeCoupon({
     ...(existing || {}),
     ...coupon,
     _id: existing?._id || `coup_${cleanCode.toLowerCase()}_${Date.now()}`,
@@ -399,13 +459,15 @@ export async function saveCoupon(
     discountType: coupon.discountType || "percent",
     discountValue,
     status: coupon.status || "Active",
+    // Omitted visibility keeps the stored value (new coupons default to public).
+    isPublic: coupon.isPublic ?? existing?.isPublic,
     // Usage is tracked server-side; an admin edit must never overwrite it with a stale value.
     usedCount: existing?.usedCount ?? 0,
     updatedAt: now,
     createdAt: existing?.createdAt || now,
   });
 
-  let newList: AdminCoupon[];
+  let newList: CouponRecord[];
   if (existingIndex >= 0) {
     newList = [...all];
     newList[existingIndex] = updatedCoupon;
@@ -419,13 +481,11 @@ export async function saveCoupon(
   if (isSupabaseConfigured()) {
     try {
       const supabase = getAdminClient();
-      await supabase.from("TreelEcommerce.t_test").upsert(
-        {
-          testKey: "treel_coupons",
-          testValue: JSON.stringify(newList),
-        },
-        { onConflict: "testKey" }
-      );
+      const writeError = await writeCouponsToSupabase(newList);
+      if (writeError) {
+        console.error("[Coupons] Failed to save coupon to Supabase:", { code: cleanCode, error: writeError });
+        return { success: false, error: "Failed to save coupon to the database." };
+      }
 
       // If attached to a product, sync to products table
       if (updatedCoupon.productId) {
@@ -434,13 +494,16 @@ export async function saveCoupon(
             ? `${discountValue}%`
             : String(discountValue);
 
-        await supabase
+        const { error: productError } = await supabase
           .from("TreelEcommerce.products")
           .update({
             couponcode: updatedCoupon.status === "Inactive" ? null : cleanCode,
             couponamount: updatedCoupon.status === "Inactive" ? null : formattedAmount,
           })
           .eq("_id", updatedCoupon.productId);
+        if (productError) {
+          console.warn("[Coupons] Failed to sync coupon to product row:", productError.message);
+        }
       }
     } catch (dbErr) {
       console.warn("Failed to sync coupon to Supabase:", dbErr);
@@ -478,20 +541,21 @@ export async function deleteCoupon(
   if (isSupabaseConfigured()) {
     try {
       const supabase = getAdminClient();
-      await supabase.from("TreelEcommerce.t_test").upsert(
-        {
-          testKey: "treel_coupons",
-          testValue: JSON.stringify(newList),
-        },
-        { onConflict: "testKey" }
-      );
+      const writeError = await writeCouponsToSupabase(newList);
+      if (writeError) {
+        console.error("[Coupons] Failed to delete coupon in Supabase:", { code: cleanCode, error: writeError });
+        return { success: false, error: "Failed to delete coupon from the database." };
+      }
 
       // If product coupon, clear product's couponcode
       if (target.productId) {
-        await supabase
+        const { error: productError } = await supabase
           .from("TreelEcommerce.products")
           .update({ couponcode: null, couponamount: null })
           .eq("_id", target.productId);
+        if (productError) {
+          console.warn("[Coupons] Failed to clear coupon on product row:", productError.message);
+        }
       }
     } catch (err) {
       console.warn("Supabase coupon delete sync warning:", err);

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidEmail } from "@/lib/validation/email";
 import { guardLeadSubmission } from "@/lib/security/lead-guard";
 import { createClient } from "@supabase/supabase-js";
 import { isSesConfigured, sendNewsletterWelcomeEmail } from "@/lib/integrations";
@@ -48,8 +49,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(rawEmail)) {
+    if (!isValidEmail(rawEmail)) {
       return NextResponse.json(
         { success: false, error: "Please enter a valid email address." },
         { status: 400 }

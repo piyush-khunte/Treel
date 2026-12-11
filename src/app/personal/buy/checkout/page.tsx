@@ -1,7 +1,7 @@
 "use client";
 
 import { normalizePhone } from "@/lib/validation/phone";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Lock, CreditCard, AlertCircle } from "lucide-react";
@@ -28,6 +28,12 @@ function loadRazorpayScript(): Promise<boolean> {
   });
 }
 
+/** One idempotency key per COD checkout attempt, so a retry or double submit cannot create two orders. */
+function newCheckoutAttemptKey(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+}
+
 export default function CheckoutPage() {
   const router = useRouter();
   const { items, subtotalInr, discountInr, totalInr, couponCode, clearCart } = useCart();
@@ -43,6 +49,9 @@ export default function CheckoutPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // Synchronous in-flight guard (state updates are async, so a fast double click can slip past isSubmitting).
+  const submittingRef = useRef(false);
+  const codAttemptKeyRef = useRef<string | null>(null);
 
   const validateForm = (): boolean => {
     if (!formData.fullName || formData.fullName.trim().length < 2) {
@@ -80,7 +89,7 @@ export default function CheckoutPage() {
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || submittingRef.current) return;
 
     setErrorMessage(null);
     if (!validateForm()) return;
@@ -90,6 +99,7 @@ export default function CheckoutPage() {
       return;
     }
 
+    submittingRef.current = true;
     setIsSubmitting(true);
 
     try {
@@ -100,6 +110,7 @@ export default function CheckoutPage() {
         const isLoaded = await loadRazorpayScript();
         if (!isLoaded) {
           setErrorMessage("Failed to load Razorpay payment gateway. Please check your internet connection and try again.");
+          submittingRef.current = false;
           setIsSubmitting(false);
           return;
         }
@@ -123,6 +134,7 @@ export default function CheckoutPage() {
           setErrorMessage(
             orderResult.error?.message || "Unable to initiate payment with gateway. Please try again or select Cash on Delivery."
           );
+          submittingRef.current = false;
           setIsSubmitting(false);
           return;
         }
@@ -195,11 +207,13 @@ export default function CheckoutPage() {
                 )}`
               );
             } finally {
+              submittingRef.current = false;
               setIsSubmitting(false);
             }
           },
           modal: {
             ondismiss: function () {
+              submittingRef.current = false;
               setIsSubmitting(false);
             },
           },
@@ -207,6 +221,7 @@ export default function CheckoutPage() {
 
         const rzp = new (window as any).Razorpay(options);
         rzp.on("payment.failed", function (failResponse: any) {
+          submittingRef.current = false;
           setIsSubmitting(false);
           setErrorMessage(failResponse.error?.description || "Payment was declined or cancelled.");
         });
@@ -218,10 +233,13 @@ export default function CheckoutPage() {
       // FLOW B: CASH ON DELIVERY (COD)
       // -------------------------------------------------------------
       if (formData.paymentMethod === "cod") {
+        // Reused if this attempt is retried after a network error; replaced after a definite failure.
+        if (!codAttemptKeyRef.current) codAttemptKeyRef.current = newCheckoutAttemptKey();
         const codRes = await fetch("/api/payments/cod", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
+            idempotencyKey: codAttemptKeyRef.current,
             checkout: {
               ...formData,
               items,
@@ -238,12 +256,15 @@ export default function CheckoutPage() {
           clearCart();
           router.push(`/personal/buy/success?order_id=${codData.data?.orderId}&method=cod`);
         } else {
+          codAttemptKeyRef.current = null;
           setErrorMessage(codData.error?.message || "Failed to place COD order. Please check your details and try again.");
+          submittingRef.current = false;
           setIsSubmitting(false);
         }
       }
     } catch (err: any) {
       setErrorMessage(err?.message || "An unexpected error occurred. Please try again.");
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };

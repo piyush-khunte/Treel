@@ -3,6 +3,7 @@ import { priceCartServer } from '@/lib/commerce/server-pricing';
 import { cartFingerprint, getSupabaseAdminClient, orderRefForPayment, persistOrderToSupabase } from '@/lib/commerce/order-storage';
 import { escapeHtml } from '@/lib/security/escape-html';
 import { recordCouponUse } from '@/lib/commerce/coupon-storage';
+import { flagPaymentForReview } from '@/lib/commerce/payment-review-store';
 import { syncOrderToShiprocket } from '@/lib/commerce/shiprocket-order-sync';
 import { normalizeIndianPhone, normalizeIndianState } from '@/lib/commerce/shipping-rules';
 import {
@@ -32,6 +33,12 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // Set once the payment signature is verified: from then on money has been captured, so
+  // every failure must leave a persisted review record and an ops alert, not just a log line.
+  let flagForReview:
+    | ((reason: string, detail: string, amounts?: { chargedPaise?: number; expectedPaise?: number; currency?: string }) => Promise<void>)
+    | null = null;
+
   try {
     const body = await req.json();
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature, checkout: rawCheckout } = body;
@@ -59,6 +66,36 @@ export async function POST(req: NextRequest) {
     // Our order reference is derived from the payment ID, so a replay maps to the same order.
     const derivedOrderRef = orderRefForPayment(razorpay_payment_id);
 
+    flagForReview = async (reason, detail, amounts = {}) => {
+      let { chargedPaise, currency } = amounts;
+      if (chargedPaise === undefined) {
+        // Best effort: include what Razorpay actually charged in the review record.
+        try {
+          const gw = await fetchRazorpayOrder(razorpay_order_id);
+          if (gw.success && gw.data) {
+            chargedPaise = gw.data.amount;
+            currency = gw.data.currency;
+          }
+        } catch {
+          // amount stays unknown
+        }
+      }
+      await flagPaymentForReview({
+        paymentId: String(razorpay_payment_id),
+        razorpayOrderId: String(razorpay_order_id),
+        orderRef: derivedOrderRef,
+        reason,
+        detail,
+        source: 'verify',
+        chargedPaise,
+        expectedPaise: amounts.expectedPaise,
+        currency,
+        customerName: rawCheckout?.fullName ? String(rawCheckout.fullName) : undefined,
+        customerEmail: rawCheckout?.email ? String(rawCheckout.email) : undefined,
+        customerPhone: rawCheckout?.phone ? String(rawCheckout.phone) : undefined,
+      });
+    };
+
     if (existingPayment) {
       return NextResponse.json(
         {
@@ -76,6 +113,7 @@ export async function POST(req: NextRequest) {
 
     // 3. Re-price the cart server-side and confirm Razorpay charged exactly that amount
     if (!rawCheckout || !Array.isArray(rawCheckout.items) || rawCheckout.items.length === 0) {
+      await flagForReview('MISSING_ORDER_DETAILS', 'Verified payment arrived without cart items.');
       return NextResponse.json(
         {
           success: false,
@@ -88,6 +126,10 @@ export async function POST(req: NextRequest) {
 
     const brandValidation = validateCartBrandServer(rawCheckout.items, body.brand || rawCheckout.brand);
     if (!brandValidation.valid) {
+      await flagForReview(
+        brandValidation.code || 'CART_BRAND_CONTAMINATION',
+        brandValidation.error || 'Cart items do not match the requested storefront brand.'
+      );
       return NextResponse.json(
         {
           success: false,
@@ -104,6 +146,7 @@ export async function POST(req: NextRequest) {
     const priced = await priceCartServer(rawCheckout.items, rawCheckout.couponCode || rawCheckout.coupon);
     if (!priced.ok) {
       console.error('[Online Order] Cart re-pricing failed after payment', { razorpay_order_id, razorpay_payment_id, code: priced.code });
+      await flagForReview(`REPRICING_FAILED:${priced.code}`, priced.message);
       return NextResponse.json(
         { success: false, configured: true, error: { code: priced.code, message: priced.message } },
         { status: priced.status }
@@ -113,6 +156,9 @@ export async function POST(req: NextRequest) {
     const gatewayOrder = await fetchRazorpayOrder(razorpay_order_id);
     if (!gatewayOrder.success || !gatewayOrder.data) {
       console.error('[Online Order] Unable to fetch Razorpay order for amount check', { razorpay_order_id, razorpay_payment_id });
+      await flagForReview('GATEWAY_ORDER_FETCH_FAILED', 'Could not fetch the Razorpay order to confirm the charged amount.', {
+        expectedPaise: Math.round(priced.totalInr * 100),
+      });
       return NextResponse.json(
         {
           success: false,
@@ -134,6 +180,11 @@ export async function POST(req: NextRequest) {
         chargedPaise: gatewayOrder.data.amount,
         expectedPaise,
       });
+      await flagForReview('AMOUNT_MISMATCH', 'Amount charged by Razorpay does not match the server-priced cart.', {
+        chargedPaise: gatewayOrder.data.amount,
+        expectedPaise,
+        currency: gatewayOrder.data.currency,
+      });
       return NextResponse.json(
         {
           success: false,
@@ -154,6 +205,11 @@ export async function POST(req: NextRequest) {
       console.error('[Online Order] CART MISMATCH — order not recorded, review/refund required', {
         razorpay_order_id,
         razorpay_payment_id,
+      });
+      await flagForReview('CART_MISMATCH', 'Cart items differ from the items this Razorpay order was created for.', {
+        chargedPaise: gatewayOrder.data.amount,
+        expectedPaise,
+        currency: gatewayOrder.data.currency,
       });
       return NextResponse.json(
         {
@@ -219,18 +275,12 @@ export async function POST(req: NextRequest) {
         razorpay_payment_id,
         error: saveRes.error,
       });
-      const alertTo = process.env.SES_TO_EMAIL || process.env.SES_LEADS_EMAIL;
-      if (isSesConfigured() && alertTo) {
-        try {
-          await sendEmail({
-            to: alertTo,
-            subject: `[ACTION REQUIRED] Paid order not recorded — payment ${razorpay_payment_id}`,
-            html: `<p>A Razorpay payment was verified but the order could not be saved. Nothing was shipped.</p><ul><li>Payment ID: ${escapeHtml(razorpay_payment_id)}</li><li>Razorpay order: ${escapeHtml(razorpay_order_id)}</li><li>Intended order ref: ${escapeHtml(orderRef)}</li><li>Customer email: ${escapeHtml(String(checkout.email || ''))}</li></ul>`,
-          });
-        } catch (alertErr) {
-          console.error('[Online Order] Failed to send unrecorded-order alert:', alertErr);
-        }
-      }
+      // Persists a review record and sends the ops alert email.
+      await flagForReview('ORDER_NOT_RECORDED', `Order save failed: ${saveRes.error || 'unknown error'}`, {
+        chargedPaise: gatewayOrder.data.amount,
+        expectedPaise,
+        currency: gatewayOrder.data.currency,
+      });
       return NextResponse.json(
         {
           success: false,
@@ -243,6 +293,10 @@ export async function POST(req: NextRequest) {
         { status: 500 }
       );
     }
+
+    // The order is recorded; later failures (shipping, email) are handled in place and
+    // must not flag the payment for review.
+    flagForReview = null;
 
     if (priced.couponCode) {
       await recordCouponUse(priced.couponCode);
@@ -353,6 +407,13 @@ export async function POST(req: NextRequest) {
     );
   } catch (error: unknown) {
     console.error('[Online Order] Unexpected verify error:', error);
+    if (flagForReview) {
+      try {
+        await flagForReview('UNEXPECTED_ERROR', error instanceof Error ? error.message : String(error));
+      } catch (flagErr) {
+        console.error('[Online Order] Failed to flag payment for review:', flagErr);
+      }
+    }
     return NextResponse.json(
       {
         success: false,

@@ -96,7 +96,7 @@ export default function CookiesPage() {
           </aside>
 
           {/* Detailed Content */}
-          <main className="lg:col-span-8 space-y-16">
+          <div className="lg:col-span-8 space-y-16">
             {/* Section 1 */}
             <section id="what-are-cookies" className="scroll-mt-28 space-y-6">
               <div className="flex items-center gap-3">
@@ -328,7 +328,7 @@ export default function CookiesPage() {
                 </div>
               </div>
             </section>
-          </main>
+          </div>
         </div>
       </div>
     </div>

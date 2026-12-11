@@ -163,7 +163,7 @@ function ProductDetailContent({ product }: { product: PersonalProduct }) {
                   const mainSrc = images[selectedImgIndex] || getValidImageSrc(product.image);
                   if (!mainSrc) {
                     return (
-                      <div className="w-full h-full flex items-center justify-center text-slate-400 font-mono text-xs">
+                      <div className="w-full h-full flex items-center justify-center text-slate-500 font-mono text-xs">
                         {product.title}
                       </div>
                     );
@@ -222,7 +222,7 @@ function ProductDetailContent({ product }: { product: PersonalProduct }) {
                   {product.description}
                 </p>
                 {product.productsku && (
-                  <div className="text-xs text-[#9CA3AF] mt-1 font-mono">
+                  <div className="text-xs text-[#6B7280] mt-1 font-mono">
                     SKU: {product.productsku}
                   </div>
                 )}
@@ -235,7 +235,7 @@ function ProductDetailContent({ product }: { product: PersonalProduct }) {
                     ₹{product.price.toLocaleString()}
                   </span>
                   {hasDiscount && (
-                    <span className="text-[#9CA3AF] text-lg line-through font-medium">
+                    <span className="text-[#6B7280] text-lg line-through font-medium">
                       ₹{product.saleprice?.toLocaleString()}
                     </span>
                   )}
@@ -445,7 +445,7 @@ function ProductDetailContent({ product }: { product: PersonalProduct }) {
                         className="object-contain p-2 group-hover:scale-105 transition-transform"
                       />
                     ) : (
-                      <div className="text-slate-400 font-mono text-xs">{rel.title}</div>
+                      <div className="text-slate-500 font-mono text-xs">{rel.title}</div>
                     )}
                   </div>
                   <div className="text-[10px] font-semibold text-[#2563EB] uppercase tracking-wider mb-1">

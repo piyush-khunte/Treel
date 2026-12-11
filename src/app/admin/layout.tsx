@@ -221,9 +221,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <AdminSessionWidget />
           </div>
         </header>
-        <main className="flex-1 p-6 sm:p-10 lg:p-12">
+        <div className="flex-1 p-6 sm:p-10 lg:p-12">
           {children}
-        </main>
+        </div>
       </div>
     </div>
   );

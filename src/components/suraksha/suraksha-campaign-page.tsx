@@ -1650,7 +1650,7 @@ export function SurakshaCampaignPage() {
               className="langbtn"
               type="button"
               onClick={() => setLangModalOpen(true)}
-              aria-label={t("lang_change")}
+              aria-label={`${t("lang_change")}: ${LANG_NAMES[currentLang] || "English"}`}
             >
               <Icon id="i-world" />
               <span className="js-lang-name">{LANG_NAMES[currentLang] || "English"}</span>
@@ -1762,7 +1762,7 @@ export function SurakshaCampaignPage() {
         )}
       </header>
 
-      <main id="main">
+      <div id="main">
         {/* HERO */}
         <section className="hero glow" aria-labelledby="hero-title">
           <div className="wrap hero-grid">
@@ -2458,7 +2458,7 @@ export function SurakshaCampaignPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
 
       {/* APPROVED SURAKSHA FOOTER */}
       <SurakshaLandingFooter />

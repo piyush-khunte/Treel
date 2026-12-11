@@ -221,7 +221,7 @@ export default function AccessibilityPage() {
             </aside>
 
             {/* Document Body */}
-            <main id="main-content" className="lg:col-span-8 space-y-16 text-base sm:text-lg text-[#94A3B8] leading-relaxed font-inter">
+            <div className="lg:col-span-8 space-y-16 text-base sm:text-lg text-[#94A3B8] leading-relaxed font-inter">
               {/* Section 1: Our commitment */}
               <section id="commitment" className="space-y-6 scroll-mt-28">
                 <h2 className="font-fraunces text-2xl sm:text-3xl font-medium text-[#FAF7F2] tracking-tight leading-[1.12]">
@@ -433,7 +433,7 @@ export default function AccessibilityPage() {
                   </p>
                 </div>
               </section>
-            </main>
+            </div>
           </div>
         </div>
       </div>

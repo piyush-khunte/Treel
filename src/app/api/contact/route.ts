@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidEmail } from "@/lib/validation/email";
+import { escapeHtml } from "@/lib/security/escape-html";
 import { guardLeadSubmission } from "@/lib/security/lead-guard";
 import { createClient } from "@supabase/supabase-js";
 import { isSesConfigured, sendEmail, sendSupportAcknowledgementEmail } from "@/lib/integrations";
@@ -130,8 +132,7 @@ export async function POST(req: NextRequest) {
     const rawEmail = (
       typeof email === "string" ? email : typeof work_email === "string" ? work_email : ""
     ).trim().toLowerCase();
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!rawEmail || !emailRegex.test(rawEmail)) {
+    if (!rawEmail || !isValidEmail(rawEmail)) {
       return NextResponse.json(
         { success: false, error: "Please provide a valid email address." },
         { status: 400 }
@@ -387,20 +388,20 @@ export async function POST(req: NextRequest) {
 <html>
   <head>
     <meta charset="utf-8">
-    <title>${classificationTag}</title>
+    <title>${escapeHtml(classificationTag)}</title>
   </head>
   <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1e293b; background-color: #f8fafc; margin: 0; padding: 24px;">
     <div style="max-width: 620px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-      <div style="background: #0f172a; padding: 24px; border-bottom: 3px solid ${accentBorder};">
+      <div style="background: #0f172a; padding: 24px; border-bottom: 3px solid ${escapeHtml(accentBorder)};">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-          <span style="font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: ${accentBorder}; font-weight: 700;">
-            ${classificationTag}
+          <span style="font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: ${escapeHtml(accentBorder)}; font-weight: 700;">
+            ${escapeHtml(classificationTag)}
           </span>
-          ${priorityBadge ? `<span style="background: rgba(217, 119, 6, 0.2); color: #f59e0b; border: 1px solid rgba(217, 119, 6, 0.4); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px; font-family: monospace;">${priorityBadge}</span>` : ''}
+          ${priorityBadge ? `<span style="background: rgba(217, 119, 6, 0.2); color: #f59e0b; border: 1px solid rgba(217, 119, 6, 0.4); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px; font-family: monospace;">${escapeHtml(priorityBadge)}</span>` : ''}
         </div>
         <h2 style="margin: 0; font-size: 20px; color: #ffffff; letter-spacing: -0.02em;">Treel — New Web Inquiry</h2>
         <p style="margin: 6px 0 0 0; font-size: 13px; color: #94a3b8; font-family: monospace;">
-          Originating Source: <strong style="color: #ffffff;">${originPath}</strong> · Subject: ${normalizedSubject}
+          Originating Source: <strong style="color: #ffffff;">${escapeHtml(originPath)}</strong> · Subject: ${escapeHtml(normalizedSubject)}
         </p>
       </div>
       
@@ -409,39 +410,39 @@ export async function POST(req: NextRequest) {
         <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 24px;">
           <tr>
             <td style="padding: 8px 0; width: 140px; color: #64748b; font-weight: 500;">Inquiry Type:</td>
-            <td style="padding: 8px 0; color: #0f172a; font-weight: 700;">${classificationTag}</td>
+            <td style="padding: 8px 0; color: #0f172a; font-weight: 700;">${escapeHtml(classificationTag)}</td>
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #64748b; font-weight: 500;">Originating Page:</td>
-            <td style="padding: 8px 0; color: #2563eb; font-family: monospace; font-weight: 600;">${originPath}</td>
+            <td style="padding: 8px 0; color: #2563eb; font-family: monospace; font-weight: 600;">${escapeHtml(originPath)}</td>
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #64748b; font-weight: 500;">Name:</td>
-            <td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${normalizedName}</td>
+            <td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${escapeHtml(normalizedName)}</td>
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #64748b; font-weight: 500;">Email:</td>
-            <td style="padding: 8px 0; color: #0f172a;"><a href="mailto:${rawEmail}" style="color: #0f172a; text-decoration: none;">${rawEmail}</a></td>
+            <td style="padding: 8px 0; color: #0f172a;"><a href="mailto:${escapeHtml(rawEmail)}" style="color: #0f172a; text-decoration: none;">${escapeHtml(rawEmail)}</a></td>
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #64748b; font-weight: 500;">Mobile:</td>
-            <td style="padding: 8px 0; color: #2563eb; font-weight: 600;">${normalizedPhone}</td>
+            <td style="padding: 8px 0; color: #2563eb; font-weight: 600;">${escapeHtml(normalizedPhone)}</td>
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #64748b; font-weight: 500;">Company:</td>
-            <td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${normalizedCompany}</td>
+            <td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${escapeHtml(normalizedCompany)}</td>
           </tr>
-          ${normalizedRegion ? `<tr><td style="padding: 8px 0; color: #64748b; font-weight: 500;">Target Region/Country:</td><td style="padding: 8px 0; color: #d97706; font-weight: 700;">${normalizedRegion}</td></tr>` : ''}
-          ${parsedFleetSize ? `<tr><td style="padding: 8px 0; color: #64748b; font-weight: 500;">Fleet Size:</td><td style="padding: 8px 0; color: #059669; font-weight: 600;">${parsedFleetSize} Vehicles</td></tr>` : ''}
+          ${normalizedRegion ? `<tr><td style="padding: 8px 0; color: #64748b; font-weight: 500;">Target Region/Country:</td><td style="padding: 8px 0; color: #d97706; font-weight: 700;">${escapeHtml(normalizedRegion)}</td></tr>` : ''}
+          ${parsedFleetSize ? `<tr><td style="padding: 8px 0; color: #64748b; font-weight: 500;">Fleet Size:</td><td style="padding: 8px 0; color: #059669; font-weight: 600;">${escapeHtml(parsedFleetSize)} Vehicles</td></tr>` : ''}
           <tr>
             <td style="padding: 8px 0; color: #64748b; font-weight: 500;">Subject:</td>
-            <td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${normalizedSubject}</td>
+            <td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${escapeHtml(normalizedSubject)}</td>
           </tr>
-          ${insertedLeadId ? `<tr><td style="padding: 8px 0; color: #64748b; font-weight: 500;">Lead ID:</td><td style="padding: 8px 0; color: #64748b; font-family: monospace;">${insertedLeadId}</td></tr>` : ''}
+          ${insertedLeadId ? `<tr><td style="padding: 8px 0; color: #64748b; font-weight: 500;">Lead ID:</td><td style="padding: 8px 0; color: #64748b; font-family: monospace;">${escapeHtml(insertedLeadId)}</td></tr>` : ''}
         </table>
 
         <h3 style="margin: 0 0 12px 0; font-size: 15px; color: #0f172a;">Message:</h3>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; color: #334155; margin-bottom: 24px;">${rawMessage}</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; color: #334155; margin-bottom: 24px;">${escapeHtml(rawMessage)}</div>
 
         <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #94a3b8; text-align: center;">
           Received on ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST · Treel Mobility Solutions Pvt. Ltd.

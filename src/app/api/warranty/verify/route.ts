@@ -1,19 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
-import { verifyOrderForWarranty } from "@/lib/content/warranty-storage";
+import { ORDER_NOT_MATCHED_MESSAGE, verifyOrderForWarranty } from "@/lib/content/warranty-storage";
 import { consumeLeadRateLimit, getRequestIp } from "@/lib/security/lead-guard";
+
+/** Returns the trimmed string, or "" for anything that is not a string (never throws). */
+function str(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => null);
-    if (!body || typeof body !== "object") {
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
       return NextResponse.json(
         { success: false, error: "Invalid JSON request payload." },
         { status: 400 }
       );
     }
 
-    const orderId = (body.orderId || body.order_id || "").trim();
-    const email = (body.email || body.customerEmail || "").trim().toLowerCase();
+    const orderId = str(body.orderId) || str(body.order_id);
+    const email = (str(body.email) || str(body.customerEmail)).toLowerCase();
 
     if (!orderId) {
       return NextResponse.json(
@@ -22,7 +27,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!email || !email.includes("@")) {
+    if (!email || !email.includes("@") || email.length > 254 || orderId.length > 64) {
       return NextResponse.json(
         { success: false, error: "Please enter a valid email address." },
         { status: 400 }
@@ -43,13 +48,15 @@ export async function POST(req: NextRequest) {
       success: true,
       verified: verification.verified,
       orderFound: verification.orderFound,
+      // Offline purchases are not in the online order table: allow submission for manual review.
+      manualReview: !verification.verified && verification.message === ORDER_NOT_MATCHED_MESSAGE,
       productTitle: verification.productTitle,
       customerName: verification.customerName,
       orderDate: verification.orderDate,
       message: verification.message,
       ...(verification.verified ? {} : { error: verification.message }),
     });
-  } catch (err: any) {
+  } catch (err) {
     console.error("[Warranty Verify Route] error:", err);
     return NextResponse.json(
       { success: false, error: "Failed to verify order." },

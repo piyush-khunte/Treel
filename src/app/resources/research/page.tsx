@@ -1,6 +1,6 @@
 import { DEFAULT_OG_IMAGES } from "@/lib/seo/metadata";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { getPublishedWhitepapers } from "@/lib/content/whitepapers-storage";
+import { getPublishedWhitepapers, toPublicWhitepaper } from "@/lib/content/whitepapers-storage";
 import { ArrowRight,Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function ResearchPage() {
-  const publishedWhitepapers = await getPublishedWhitepapers("research");
+  const publishedWhitepapers = (await getPublishedWhitepapers("research")).map(toPublicWhitepaper);
   return (
     <div className="space-y-0 bg-[#0F1419] text-[#FAF7F2] font-inter">
       {/* Hero Section */}

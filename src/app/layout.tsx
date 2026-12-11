@@ -171,10 +171,7 @@ export default function RootLayout({
                 if (f && !f.title) f.title = 'Treel chat assistant';
                 return !!f;
               }
-              function loadChatbot() {
-                if (loaded) return;
-                loaded = true;
-                events.forEach(function (ev) { window.removeEventListener(ev, loadChatbot); });
+              function injectScript(attempt) {
                 var s = document.createElement('script');
                 s.src = 'https://www.magicflowai.io/chatbot.js';
                 s.async = true;
@@ -184,7 +181,18 @@ export default function RootLayout({
                   mo.observe(document.body, { childList: true });
                   setTimeout(function () { mo.disconnect(); }, 15000);
                 };
+                // The vendor script intermittently fails to load (TREEL-QA-016): retry once after 8s.
+                s.onerror = function () {
+                  if (s.parentNode) s.parentNode.removeChild(s);
+                  if (attempt < 1) setTimeout(function () { injectScript(attempt + 1); }, 8000);
+                };
                 document.body.appendChild(s);
+              }
+              function loadChatbot() {
+                if (loaded) return;
+                loaded = true;
+                events.forEach(function (ev) { window.removeEventListener(ev, loadChatbot); });
+                injectScript(0);
               }
               events.forEach(function (ev) { window.addEventListener(ev, loadChatbot, { once: true, passive: true }); });
             })();

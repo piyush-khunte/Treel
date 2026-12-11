@@ -19,8 +19,11 @@ function getSupabaseClient() {
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
-const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 10MB
-const MAX_VIDEO_SIZE = 50 * 1024 * 1024; // 50MB
+// Vercel rejects request bodies over 4.5 MB before they reach this route, so keep every
+// file (image or short video clip) at or below 4 MB, leaving room for multipart overhead.
+const MAX_MEDIA_SIZE = 4 * 1024 * 1024; // 4MB
+const MULTIPART_OVERHEAD = 64 * 1024;
+const SIZE_LIMIT_MESSAGE = "Photos and videos must be 4MB or smaller.";
 
 type DetectedMedia = { mime: string; ext: string; kind: "image" | "video" };
 
@@ -53,8 +56,8 @@ export async function POST(req: NextRequest) {
   try {
     // Reject oversized bodies before parsing them.
     const contentLength = Number(req.headers.get("content-length") || 0);
-    if (contentLength > MAX_VIDEO_SIZE + 1024 * 1024) {
-      return NextResponse.json({ error: "File size exceeds the 50MB limit." }, { status: 413 });
+    if (contentLength > MAX_MEDIA_SIZE + MULTIPART_OVERHEAD) {
+      return NextResponse.json({ error: SIZE_LIMIT_MESSAGE }, { status: 413 });
     }
 
     const wait = await consumeLeadRateLimit("review-upload", getRequestIp(req.headers));
@@ -72,10 +75,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No media file provided." }, { status: 400 });
     }
 
-    if (file.size > MAX_VIDEO_SIZE) {
+    if (file.size > MAX_MEDIA_SIZE) {
       return NextResponse.json(
-        { error: `File size exceeds the 50MB limit (${(file.size / (1024 * 1024)).toFixed(1)}MB).` },
-        { status: 400 }
+        { error: `${SIZE_LIMIT_MESSAGE} (This file is ${(file.size / (1024 * 1024)).toFixed(1)}MB.)` },
+        { status: 413 }
       );
     }
 
@@ -89,11 +92,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (media.kind === "image" && buffer.length > MAX_IMAGE_SIZE) {
-      return NextResponse.json(
-        { error: `Images must be 10MB or smaller (${(buffer.length / (1024 * 1024)).toFixed(1)}MB).` },
-        { status: 400 }
-      );
+    if (buffer.length > MAX_MEDIA_SIZE) {
+      return NextResponse.json({ error: SIZE_LIMIT_MESSAGE }, { status: 413 });
     }
 
     // Server-chosen name and extension; nothing from the client's file name is kept.

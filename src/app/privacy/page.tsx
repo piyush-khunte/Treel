@@ -94,7 +94,7 @@ export default function PrivacyPage() {
             </aside>
 
             {/* Document Body */}
-            <main className="lg:col-span-8 space-y-16 text-base sm:text-lg text-[#94A3B8] leading-relaxed font-inter">
+            <div className="lg:col-span-8 space-y-16 text-base sm:text-lg text-[#94A3B8] leading-relaxed font-inter">
               {/* Section 1 */}
               <section id="introduction" className="space-y-4 scroll-mt-28">
                 <h2 className="font-fraunces text-2xl sm:text-3xl font-medium text-[#FAF7F2] tracking-tight leading-[1.12]">
@@ -444,7 +444,7 @@ export default function PrivacyPage() {
                   </div>
                 </div>
               </section>
-            </main>
+            </div>
           </div>
         </div>
       </div>

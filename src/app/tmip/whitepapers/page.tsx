@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { WhitepapersClient } from "./whitepapers-client";
-import { getPublishedWhitepapers } from "@/lib/content/whitepapers-storage";
+import { getPublishedWhitepapers, toPublicWhitepaper } from "@/lib/content/whitepapers-storage";
 
 export const metadata: Metadata = {
   title: "Whitepapers · TMIP Research Library",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function TmipWhitepapersPage() {
-  const publishedWhitepapers = await getPublishedWhitepapers("tmip");
+  const publishedWhitepapers = (await getPublishedWhitepapers("tmip")).map(toPublicWhitepaper);
 
   return (
     <div className="relative bg-[#050A17] text-[#F1F5F9] font-ibm-plex overflow-x-hidden min-h-screen">

@@ -112,17 +112,17 @@ export default function TermsPage() {
                 </nav>
                 <div className="pt-4 border-t border-white/[0.08] text-xs text-[#94A3B8] space-y-2 font-mono">
                   <p>Related Legal Documents:</p>
-                  <div className="flex flex-col gap-1.5 font-sans text-xs">
-                    <Link href="/privacy" className="text-[#D5573B] hover:underline flex items-center gap-1">
+                  <div className="flex flex-col gap-0 font-sans text-xs">
+                    <Link href="/privacy" className="text-[#D5573B] hover:underline flex items-center gap-1 py-1 min-h-6">
                       <ChevronRight className="w-3 h-3" /> Privacy Policy
                     </Link>
-                    <Link href="/cookies" className="text-[#D5573B] hover:underline flex items-center gap-1">
+                    <Link href="/cookies" className="text-[#D5573B] hover:underline flex items-center gap-1 py-1 min-h-6">
                       <ChevronRight className="w-3 h-3" /> Cookie Policy
                     </Link>
-                    <Link href="/gdpr" className="text-[#D5573B] hover:underline flex items-center gap-1">
+                    <Link href="/gdpr" className="text-[#D5573B] hover:underline flex items-center gap-1 py-1 min-h-6">
                       <ChevronRight className="w-3 h-3" /> GDPR Compliance
                     </Link>
-                    <Link href="/personal/support/warranty" className="text-[#D5573B] hover:underline flex items-center gap-1">
+                    <Link href="/personal/support/warranty" className="text-[#D5573B] hover:underline flex items-center gap-1 py-1 min-h-6">
                       <ChevronRight className="w-3 h-3" /> Warranty Policy
                     </Link>
                   </div>
@@ -131,7 +131,7 @@ export default function TermsPage() {
             </aside>
 
             {/* Document Body */}
-            <main className="lg:col-span-8 space-y-16 text-base sm:text-lg text-[#94A3B8] leading-relaxed font-inter">
+            <div className="lg:col-span-8 space-y-16 text-base sm:text-lg text-[#94A3B8] leading-relaxed font-inter">
               
               {/* Section 1 */}
               <section id="acceptance" className="space-y-4 scroll-mt-28">
@@ -436,7 +436,7 @@ export default function TermsPage() {
                 </div>
               </section>
 
-            </main>
+            </div>
           </div>
         </div>
       </div>

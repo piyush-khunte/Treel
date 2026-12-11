@@ -108,9 +108,10 @@ export function CareersInteractiveRoster({ initialRoles }: CareersInteractiveRos
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 bg-white/[0.03] border border-white/[0.08] p-4 rounded-lg">
         {/* Search box */}
         <div className="sm:col-span-6 relative">
-          <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-3" />
+          <Search aria-hidden="true" className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-3" />
           <input
-            type="text"
+            type="search"
+            aria-label="Search roles"
             placeholder="Search roles by title or keyword..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -121,6 +122,7 @@ export function CareersInteractiveRoster({ initialRoles }: CareersInteractiveRos
         {/* Team filter dropdown */}
         <div className="sm:col-span-3">
           <select
+            aria-label="Filter by team"
             value={selectedTeam}
             onChange={(e) => setSelectedTeam(e.target.value)}
             className="w-full px-3 py-2 rounded-md bg-[#141B22] border border-white/15 text-[#FAF7F2] text-xs sm:text-sm outline-none focus:border-[#D5573B] transition-all cursor-pointer"
@@ -136,6 +138,7 @@ export function CareersInteractiveRoster({ initialRoles }: CareersInteractiveRos
         {/* Location filter dropdown */}
         <div className="sm:col-span-3">
           <select
+            aria-label="Filter by location"
             value={selectedLocation}
             onChange={(e) => setSelectedLocation(e.target.value)}
             className="w-full px-3 py-2 rounded-md bg-[#141B22] border border-white/15 text-[#FAF7F2] text-xs sm:text-sm outline-none focus:border-[#D5573B] transition-all cursor-pointer"

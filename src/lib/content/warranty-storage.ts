@@ -3,6 +3,30 @@ import { isLocalStoreWritable, writeLocalStoreFile } from "@/lib/data/local-stor
 import path from "path";
 import { WarrantyRecord, WarrantyStatus } from "@/types/content";
 import { createClient } from "@supabase/supabase-js";
+import { randomBytes } from "crypto";
+
+function isSupabaseConfigured(): boolean {
+  const url = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/^['"]|['"]$/g, "");
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+  return !!url && !url.includes("placeholder") && !!key;
+}
+
+/**
+ * Collision-safe, human-readable reference, e.g. WR-2026-MJ4K2QZ8-7F3A9C.
+ * Millisecond timestamp (base36) + 24 random bits from the CSPRNG.
+ */
+export function generateWarrantyReference(prefix: "WR" | "CLM"): string {
+  const year = new Date().getFullYear();
+  const ts = Date.now().toString(36).toUpperCase();
+  const rand = randomBytes(3).toString("hex").toUpperCase();
+  return `${prefix}-${year}-${ts}-${rand}`;
+}
+
+/** Shown for both "order not found" and "email does not match" so lookups can't enumerate orders. */
+export const ORDER_NOT_MATCHED_MESSAGE =
+  "We couldn't match that order number and email. Please check your order confirmation or contact support.";
+const ORDER_CHECK_UNAVAILABLE_MESSAGE =
+  "We couldn't verify your order right now. Please try again shortly or contact support.";
 
 function getAdminClient() {
   const url = (
@@ -126,11 +150,11 @@ function normalizeWarranty(item: any): WarrantyRecord {
   const regId =
     item.registrationId ||
     (type === "claim"
-      ? `CLM-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`
-      : `WR-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`);
+      ? generateWarrantyReference("CLM")
+      : generateWarrantyReference("WR"));
 
   return {
-    _id: item._id || item.id || `wr_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+    _id: item._id || item.id || `wr_${Date.now()}_${randomBytes(6).toString("hex")}`,
     registrationId: regId,
     type,
     orderId: (item.orderId || item.order_id || "").trim(),
@@ -238,6 +262,19 @@ export async function verifyOrderForWarranty(
     };
   }
 
+  const failure = (message: string) => ({
+    verified: false,
+    orderFound: false,
+    productTitle: "Personal TPMS (4-Tyre Kit)",
+    message,
+  });
+
+  // Fail closed: without the order database nothing can be verified.
+  if (!isSupabaseConfigured()) {
+    console.warn("verifyOrderForWarranty: Supabase is not configured; cannot verify orders.");
+    return failure(ORDER_CHECK_UNAVAILABLE_MESSAGE);
+  }
+
   try {
     const supabase = getAdminClient();
     // Look up by order ID only (parameterised .eq — never interpolate input into .or()),
@@ -248,48 +285,34 @@ export async function verifyOrderForWarranty(
       .eq("_id", cleanOrderId)
       .limit(1);
 
-    if (!res.error && res.data && res.data.length > 0) {
-      const order = res.data[0];
-      const emailMatches =
-        typeof order.contact === "string" && order.contact.trim().toLowerCase() === cleanEmail;
-
-      if (!emailMatches) {
-        return {
-          verified: false,
-          orderFound: false,
-          productTitle: "Personal TPMS (4-Tyre Kit)",
-          message: "The email address does not match this order. Please use the email you checked out with.",
-        };
-      }
-
-      const exactMatch = order;
-      if (exactMatch) {
-        const title =
-          exactMatch["cartData[0].title"] ||
-          exactMatch["cartData[1].title"] ||
-          "Personal TPMS (4-Tyre Kit)";
-        const customerName = `${exactMatch.firstname || ""} ${exactMatch.lastname || ""}`.trim() || undefined;
-        return {
-          verified: true,
-          orderFound: true,
-          productTitle: title,
-          customerName,
-          orderDate: exactMatch.date,
-          message: "Order verified from Treel purchase records.",
-        };
-      }
+    if (res.error) {
+      console.error("verifyOrderForWarranty lookup error:", res.error);
+      return failure(ORDER_CHECK_UNAVAILABLE_MESSAGE);
     }
-  } catch (err) {
-    console.warn("verifyOrderForWarranty lookup warning:", err);
-  }
 
-  // If not found in online ecommerce, accept as valid dealer/retail order
-  return {
-    verified: true,
-    orderFound: false,
-    productTitle: "Personal TPMS (4-Tyre Kit)",
-    message: "Order ID recognized for registration.",
-  };
+    const order = res.data && res.data.length > 0 ? res.data[0] : null;
+    const emailMatches =
+      !!order && typeof order.contact === "string" && order.contact.trim().toLowerCase() === cleanEmail;
+
+    // Same response for "no such order" and "wrong email" so this can't be used to enumerate orders.
+    if (!order || !emailMatches) {
+      return failure(ORDER_NOT_MATCHED_MESSAGE);
+    }
+
+    const title = order["cartData[0].title"] || order["cartData[1].title"];
+    const customerName = `${order.firstname || ""} ${order.lastname || ""}`.trim() || undefined;
+    return {
+      verified: true,
+      orderFound: true,
+      productTitle: typeof title === "string" && title.trim() ? title : "Personal TPMS (4-Tyre Kit)",
+      customerName,
+      orderDate: order.date,
+      message: "Order verified from Treel purchase records.",
+    };
+  } catch (err) {
+    console.error("verifyOrderForWarranty lookup error:", err);
+    return failure(ORDER_CHECK_UNAVAILABLE_MESSAGE);
+  }
 }
 
 /**
@@ -310,7 +333,7 @@ export async function saveWarranty(
 
   const all = await getAllWarranties();
   const now = new Date().toISOString();
-  const id = data._id || `wr_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+  const id = data._id || `wr_${Date.now()}_${randomBytes(6).toString("hex")}`;
   const existing = all.find((w) => w._id === id || (w.registrationId && w.registrationId === data.registrationId));
 
   const normalized = normalizeWarranty({
@@ -324,27 +347,45 @@ export async function saveWarranty(
     registeredAt: existing?.registeredAt || now,
   });
 
-  // 1. Local Store Update
-  const localList = readLocalStore();
-  const idx = localList.findIndex((w) => w._id === id);
-  if (idx >= 0) {
-    localList[idx] = normalized;
-  } else {
-    localList.unshift(normalized);
-  }
-  writeLocalStore(localList);
+  const saveFailed = { success: false, error: "We couldn't save your warranty record. Please try again." };
 
-  // 2. Supabase Sync (TreelEcommerce.t_test)
+  // 1. Supabase (source of truth). supabase-js reports failures via `error`; it does not throw.
+  if (isSupabaseConfigured()) {
+    try {
+      const supabase = getAdminClient();
+      const { error } = await supabase.from("TreelEcommerce.t_test").upsert({
+        _id: normalized._id,
+        testKey: "treel_warranty",
+        item: JSON.stringify(normalized),
+        qty: normalized.status,
+      });
+      if (error) {
+        console.error("saveWarranty Supabase error:", error);
+        return saveFailed;
+      }
+    } catch (err) {
+      console.error("saveWarranty Supabase error:", err);
+      return saveFailed;
+    }
+  } else if (!isLocalStoreWritable()) {
+    // No database and a read-only filesystem: nothing would actually be persisted.
+    console.error("saveWarranty: Supabase not configured and local store is read-only.");
+    return saveFailed;
+  }
+
+  // 2. Local store mirror (also the only store when Supabase is not configured).
   try {
-    const supabase = getAdminClient();
-    await supabase.from("TreelEcommerce.t_test").upsert({
-      _id: normalized._id,
-      testKey: "treel_warranty",
-      item: JSON.stringify(normalized),
-      qty: normalized.status,
-    });
+    const localList = readLocalStore();
+    const idx = localList.findIndex((w) => w._id === id);
+    if (idx >= 0) {
+      localList[idx] = normalized;
+    } else {
+      localList.unshift(normalized);
+    }
+    writeLocalStore(localList);
   } catch (err) {
-    console.warn("saveWarranty Supabase sync warning:", err);
+    console.error("saveWarranty local store error:", err);
+    if (!isSupabaseConfigured()) return saveFailed;
   }
 
   return { success: true, data: normalized };
@@ -365,12 +406,24 @@ export async function registerWarrantySubmission(payload: {
   data?: WarrantyRecord;
   error?: string;
   isDuplicate?: boolean;
+  /** True when the order/email could not be verified (route should answer 4xx, not 5xx). */
+  unverified?: boolean;
 }> {
   const orderId = (payload.orderId || "").trim();
   const email = (payload.customerEmail || "").trim().toLowerCase();
 
   if (!orderId) return { success: false, error: "Order ID is required." };
   if (!email || !email.includes("@")) return { success: false, error: "A valid email address is required." };
+
+  // Server-side order verification (the client-side verify step alone is not trusted).
+  // Orders bought offline (dealers, fitment centres, marketplaces) are not in the online checkout
+  // table, so an unmatched order is accepted for manual review instead of being rejected. Only
+  // online orders that match on order ID + email are auto-approved (TREEL-QA-004). If the order
+  // database itself is unavailable, the customer is asked to retry.
+  const verification = await verifyOrderForWarranty(orderId, email);
+  if (!verification.verified && verification.message !== ORDER_NOT_MATCHED_MESSAGE) {
+    return { success: false, unverified: true, error: verification.message || ORDER_CHECK_UNAVAILABLE_MESSAGE };
+  }
 
   // Check duplicate registration for the exact same orderId and email
   const all = await getAllWarranties();
@@ -389,24 +442,33 @@ export async function registerWarrantySubmission(payload: {
     };
   }
 
-  const year = new Date().getFullYear();
-  const randCode = Math.floor(10000 + Math.random() * 90000);
-  const registrationId = `WR-${year}-${randCode}`;
+  const registrationId = generateWarrantyReference("WR");
+  // Auto-approve only when the order was found and the email matched; otherwise leave for review.
+  const autoApproved = verification.verified && verification.orderFound;
+  const orderDate =
+    typeof verification.orderDate === "string" && !Number.isNaN(Date.parse(verification.orderDate))
+      ? new Date(verification.orderDate).toISOString().split("T")[0]
+      : undefined;
 
   return await saveWarranty({
     type: "registration",
     registrationId,
     orderId,
     customerEmail: email,
-    customerName: payload.customerName || email.split("@")[0],
+    customerName: payload.customerName || verification.customerName || email.split("@")[0],
     customerPhone: payload.customerPhone,
-    productName: payload.productName || "Personal TPMS (4-Tyre Kit)",
+    // Prefer the product on the verified order over the client-supplied name.
+    productName: verification.orderFound
+      ? verification.productTitle
+      : payload.productName || "Personal TPMS (4-Tyre Kit)",
     productCategory: "Personal TPMS",
     coverageDuration: "12 Months (1 Year)",
     coverageStatus: "Active",
-    purchaseDate: payload.purchaseDate || new Date().toISOString().split("T")[0],
-    status: "Approved",
-    adminNotes: "Customer registered warranty via personal support portal.",
+    purchaseDate: payload.purchaseDate || orderDate || new Date().toISOString().split("T")[0],
+    status: autoApproved ? "Approved" : "Pending Review",
+    adminNotes: autoApproved
+      ? `Auto-verified against online order #${orderId}.`
+      : "Order not matched to an online order (order ID + email). Verify proof of purchase before approving.",
   });
 }
 
@@ -425,6 +487,8 @@ export async function submitWarrantyClaimSubmission(payload: {
   success: boolean;
   data?: WarrantyRecord;
   error?: string;
+  /** True when the order/email could not be verified (route should answer 4xx, not 5xx). */
+  unverified?: boolean;
 }> {
   const orderId = (payload.orderId || "").trim();
   const email = (payload.customerEmail || "").trim().toLowerCase();
@@ -435,18 +499,23 @@ export async function submitWarrantyClaimSubmission(payload: {
   if (!email || !email.includes("@")) return { success: false, error: "A valid email address is required." };
   if (!desc) return { success: false, error: "Issue description is required." };
 
-  const year = new Date().getFullYear();
-  const randCode = Math.floor(10000 + Math.random() * 90000);
-  const registrationId = `CLM-${year}-${randCode}`;
+  // Server-side order verification (the client-side verify step alone is not trusted).
+  // Claims are always reviewed manually; unmatched (offline) orders are flagged for staff.
+  const verification = await verifyOrderForWarranty(orderId, email);
+  if (!verification.verified && verification.message !== ORDER_NOT_MATCHED_MESSAGE) {
+    return { success: false, unverified: true, error: verification.message || ORDER_CHECK_UNAVAILABLE_MESSAGE };
+  }
+
+  const registrationId = generateWarrantyReference("CLM");
 
   return await saveWarranty({
     type: "claim",
     registrationId,
     orderId,
     customerEmail: email,
-    customerName: payload.customerName || email.split("@")[0],
+    customerName: payload.customerName || verification.customerName || email.split("@")[0],
     customerPhone: payload.customerPhone,
-    productName: "Personal TPMS (4-Tyre Kit)",
+    productName: verification.productTitle || "Personal TPMS (4-Tyre Kit)",
     productCategory: "Personal TPMS",
     coverageDuration: "12 Months (1 Year)",
     coverageStatus: "Active",
@@ -454,7 +523,9 @@ export async function submitWarrantyClaimSubmission(payload: {
     claimDescription: desc,
     claimResolution: payload.claimResolution || "Replacement",
     status: "Pending Review",
-    adminNotes: "New claim submitted through personal support portal.",
+    adminNotes: verification.verified
+      ? "New claim submitted through personal support portal (order verified)."
+      : "New claim submitted through personal support portal. Order not matched to an online order; verify proof of purchase.",
   });
 }
 

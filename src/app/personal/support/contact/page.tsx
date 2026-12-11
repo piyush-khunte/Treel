@@ -140,7 +140,7 @@ export default function PersonalSupportContactPage() {
                       <div className="w-10 h-10 rounded-full bg-[#2563EB]/10 text-[#2563EB] flex items-center justify-center">
                         <IconComp className="w-5 h-5" />
                       </div>
-                      <span className="text-[10px] font-bold text-[#9CA3AF] uppercase tracking-wider bg-black/[0.04] px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-bold text-[#4B5563] uppercase tracking-wider bg-black/[0.04] px-2 py-0.5 rounded-full">
                         {opt.badge}
                       </span>
                     </div>
@@ -260,7 +260,7 @@ export default function PersonalSupportContactPage() {
                     placeholder="Please describe what's happening in detail. If you can include screenshots, that helps us diagnose faster."
                     className="w-full px-4 py-3 rounded-xl border border-black/[0.12] text-sm font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
-                  <div className="text-[11px] text-[#9CA3AF] text-right mt-1">
+                  <div className="text-[11px] text-[#6B7280] text-right mt-1">
                     {description.length}/2000 characters
                   </div>
                 </div>

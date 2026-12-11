@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidEmail } from "@/lib/validation/email";
+import { escapeHtml } from "@/lib/security/escape-html";
 import { guardLeadSubmission } from "@/lib/security/lead-guard";
 import { createClient } from "@supabase/supabase-js";
 import { isSesConfigured, sendEmail, sendTmipLeadConfirmationEmail } from "@/lib/integrations";
@@ -145,8 +147,7 @@ export async function POST(req: NextRequest) {
     const rawEmail = (
       typeof workEmail === "string" ? workEmail : typeof work_email === "string" ? work_email : typeof email === "string" ? email : ""
     ).trim().toLowerCase();
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!rawEmail || !emailRegex.test(rawEmail)) {
+    if (!rawEmail || !isValidEmail(rawEmail)) {
       return NextResponse.json(
         { success: false, error: "Please provide a valid work email address." },
         { status: 400 }
@@ -379,21 +380,21 @@ export async function POST(req: NextRequest) {
 <html>
   <head>
     <meta charset="utf-8">
-    <title>${formDisplayName}</title>
+    <title>${escapeHtml(formDisplayName)}</title>
   </head>
   <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1e293b; background-color: #f8fafc; margin: 0; padding: 24px;">
     <div style="max-width: 620px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
       <div style="background: #050a17; padding: 24px; border-bottom: 3px solid #3b82f6;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
           <span style="font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #38bdf8; font-weight: 700;">
-            ${tag}
+            ${escapeHtml(tag)}
           </span>
           <span style="background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px; font-family: monospace;">
             FLEET DEMO
           </span>
         </div>
         <h2 style="margin: 0; font-size: 20px; color: #ffffff; letter-spacing: -0.02em;">Treel Mobility — New TMIP Fleet Lead</h2>
-        <p style="margin: 6px 0 0 0; font-size: 13px; color: #94a3b8; font-family: monospace;">Originating Page: <strong style="color: #ffffff;">${originPath}</strong> · Form: ${formDisplayName}</p>
+        <p style="margin: 6px 0 0 0; font-size: 13px; color: #94a3b8; font-family: monospace;">Originating Page: <strong style="color: #ffffff;">${escapeHtml(originPath)}</strong> · Form: ${escapeHtml(formDisplayName)}</p>
       </div>
       
       <div style="padding: 24px;">
@@ -401,27 +402,27 @@ export async function POST(req: NextRequest) {
         <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 24px;">
           <tr>
             <td style="padding: 8px 0; width: 140px; color: #64748b; font-weight: 500;">Lead Name:</td>
-            <td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${normalizedName}</td>
+            <td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${escapeHtml(normalizedName)}</td>
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #64748b; font-weight: 500;">Mobile:</td>
-            <td style="padding: 8px 0; color: #2563eb; font-weight: 600;"><a href="tel:${normalizedPhone}" style="color: #2563eb; text-decoration: none;">${normalizedPhone}</a></td>
+            <td style="padding: 8px 0; color: #2563eb; font-weight: 600;"><a href="tel:${escapeHtml(normalizedPhone)}" style="color: #2563eb; text-decoration: none;">${escapeHtml(normalizedPhone)}</a></td>
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #64748b; font-weight: 500;">Work Email:</td>
-            <td style="padding: 8px 0; color: #0f172a;"><a href="mailto:${normalizedEmail}" style="color: #0f172a; text-decoration: none;">${normalizedEmail}</a></td>
+            <td style="padding: 8px 0; color: #0f172a;"><a href="mailto:${escapeHtml(normalizedEmail)}" style="color: #0f172a; text-decoration: none;">${escapeHtml(normalizedEmail)}</a></td>
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #64748b; font-weight: 500;">Company:</td>
-            <td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${normalizedCompany}</td>
+            <td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${escapeHtml(normalizedCompany)}</td>
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #64748b; font-weight: 500;">Fleet Scale:</td>
-            <td style="padding: 8px 0; color: #059669; font-weight: 700;">${parsedFleetSize ? `${parsedFleetSize} Vehicles` : rawFleet || "Not specified"}</td>
+            <td style="padding: 8px 0; color: #059669; font-weight: 700;">${parsedFleetSize ? `${escapeHtml(parsedFleetSize)} Vehicles` : escapeHtml(rawFleet || "Not specified")}</td>
           </tr>
           <tr>
             <td style="padding: 8px 0; color: #64748b; font-weight: 500;">Lead Record ID:</td>
-            <td style="padding: 8px 0; color: #64748b; font-family: monospace;">${insertedLeadId}</td>
+            <td style="padding: 8px 0; color: #64748b; font-family: monospace;">${escapeHtml(insertedLeadId)}</td>
           </tr>
         </table>
 
@@ -429,51 +430,51 @@ export async function POST(req: NextRequest) {
         <table style="width: 100%; border-collapse: collapse; font-size: 13px; font-family: monospace; background: #f8fafc; border-radius: 6px; padding: 12px;">
           <tr>
             <td style="padding: 6px 12px; color: #64748b; width: 140px;">Form ID:</td>
-            <td style="padding: 6px 12px; color: #0f172a; font-weight: 600;">${finalFormId}</td>
+            <td style="padding: 6px 12px; color: #0f172a; font-weight: 600;">${escapeHtml(finalFormId)}</td>
           </tr>
           <tr>
             <td style="padding: 6px 12px; color: #64748b;">Ad Group:</td>
-            <td style="padding: 6px 12px; color: #0f172a; font-weight: 600;">${ad_group || "default"}</td>
+            <td style="padding: 6px 12px; color: #0f172a; font-weight: 600;">${escapeHtml(ad_group || "default")}</td>
           </tr>
           <tr>
             <td style="padding: 6px 12px; color: #64748b;">UTM Source:</td>
-            <td style="padding: 6px 12px; color: #0f172a;">${utm_source || "direct / organic"}</td>
+            <td style="padding: 6px 12px; color: #0f172a;">${escapeHtml(utm_source || "direct / organic")}</td>
           </tr>
           <tr>
             <td style="padding: 6px 12px; color: #64748b;">UTM Medium:</td>
-            <td style="padding: 6px 12px; color: #0f172a;">${utm_medium || "none"}</td>
+            <td style="padding: 6px 12px; color: #0f172a;">${escapeHtml(utm_medium || "none")}</td>
           </tr>
           <tr>
             <td style="padding: 6px 12px; color: #64748b;">UTM Campaign:</td>
-            <td style="padding: 6px 12px; color: #0f172a;">${utm_campaign || "none"}</td>
+            <td style="padding: 6px 12px; color: #0f172a;">${escapeHtml(utm_campaign || "none")}</td>
           </tr>
           <tr>
             <td style="padding: 6px 12px; color: #64748b;">UTM Term:</td>
-            <td style="padding: 6px 12px; color: #0f172a;">${utm_term || "none"}</td>
+            <td style="padding: 6px 12px; color: #0f172a;">${escapeHtml(utm_term || "none")}</td>
           </tr>
           <tr>
             <td style="padding: 6px 12px; color: #64748b;">UTM Content:</td>
-            <td style="padding: 6px 12px; color: #0f172a;">${utm_content || "none"}</td>
+            <td style="padding: 6px 12px; color: #0f172a;">${escapeHtml(utm_content || "none")}</td>
           </tr>
           <tr>
             <td style="padding: 6px 12px; color: #64748b;">Google GCLID:</td>
-            <td style="padding: 6px 12px; color: #0f172a;">${gclid || "none"}</td>
+            <td style="padding: 6px 12px; color: #0f172a;">${escapeHtml(gclid || "none")}</td>
           </tr>
           <tr>
             <td style="padding: 6px 12px; color: #64748b;">Meta FBCLID:</td>
-            <td style="padding: 6px 12px; color: #0f172a;">${fbclid || "none"}</td>
+            <td style="padding: 6px 12px; color: #0f172a;">${escapeHtml(fbclid || "none")}</td>
           </tr>
           <tr>
             <td style="padding: 6px 12px; color: #64748b;">Landing URL:</td>
-            <td style="padding: 6px 12px; color: #0f172a; word-break: break-all;">${landing_page || "https://treel.in/lp-tmip"}</td>
+            <td style="padding: 6px 12px; color: #0f172a; word-break: break-all;">${escapeHtml(landing_page || "https://treel.in/lp-tmip")}</td>
           </tr>
           <tr>
             <td style="padding: 6px 12px; color: #64748b;">First Page:</td>
-            <td style="padding: 6px 12px; color: #0f172a; word-break: break-all;">${first_landing_page || "direct"}</td>
+            <td style="padding: 6px 12px; color: #0f172a; word-break: break-all;">${escapeHtml(first_landing_page || "direct")}</td>
           </tr>
           <tr>
             <td style="padding: 6px 12px; color: #64748b;">Referrer:</td>
-            <td style="padding: 6px 12px; color: #0f172a;">${referrer || "none"}</td>
+            <td style="padding: 6px 12px; color: #0f172a;">${escapeHtml(referrer || "none")}</td>
           </tr>
         </table>
 

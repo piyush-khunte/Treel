@@ -18,6 +18,11 @@ import { AuthorAvatar } from "@/components/authors/author-avatar";
 
 export const revalidate = 60;
 
+/** Unknown slugs must 404 instead of rendering a generated profile (TREEL-QA-014). */
+function isKnownAuthor(slug: string, articleCount: number): boolean {
+  return Object.prototype.hasOwnProperty.call(VERIFIED_AUTHORS, slug) || articleCount > 0;
+}
+
 export async function generateStaticParams() {
   return Object.keys(VERIFIED_AUTHORS).map((slug) => ({ slug }));
 }
@@ -28,12 +33,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const { profile } = await getAuthorProfile(slug);
+  const { profile, articles } = await getAuthorProfile(slug);
 
-  if (!profile) {
+  if (!profile || !isKnownAuthor(slug, articles.length)) {
     return {
       title: "Author Not Found",
       description: "The requested author profile could not be found.",
+      robots: { index: false, follow: false },
     };
   }
 
@@ -70,7 +76,7 @@ export default async function AuthorProfilePage({
   const { slug } = await params;
   const { profile, articles } = await getAuthorProfile(slug);
 
-  if (!profile) {
+  if (!profile || !isKnownAuthor(slug, articles.length)) {
     notFound();
   }
 

@@ -15,9 +15,19 @@ type Counter = { count: number; resetAt: number };
 
 const memory = new Map<string, Counter>();
 
+let warnedMissingRedis = false;
+
 function redisConfig(): { url: string; token: string } | null {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  if ((!url || !token) && process.env.VERCEL && !warnedMissingRedis) {
+    // On serverless, in-memory counters are per instance and reset on cold starts, so
+    // spam/brute-force limits are much weaker than configured (TREEL-QA-013).
+    warnedMissingRedis = true;
+    console.error(
+      "[rate-limit] UPSTASH_REDIS_REST_URL/TOKEN (or KV_REST_API_URL/TOKEN) are not set; rate limits fall back to per-instance memory."
+    );
+  }
   return url && token ? { url: url.replace(/\/$/, ""), token } : null;
 }
 

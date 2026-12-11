@@ -99,7 +99,7 @@ export default function OtrTpmsPage() {
         }}
       />
 
-      <main id="top" className="relative z-10">
+      <div id="top" className="relative z-10">
         {/* ============================================================== */}
         {/* 01 HERO                                                        */}
         {/* ============================================================== */}
@@ -686,7 +686,7 @@ export default function OtrTpmsPage() {
                   Coal, iron ore, and heavy mineral extraction haul fleets.
                 </p>
                 <div className="font-jetbrains text-sm text-[#F59E0B] md:text-right">
-                  <small className="block text-slate-500 text-[11px] mb-0.5">What matters most</small>
+                  <small className="block text-slate-400 text-[11px] mb-0.5">What matters most</small>
                   trips per shift
                 </div>
               </div>
@@ -700,7 +700,7 @@ export default function OtrTpmsPage() {
                   Excavators, wheeled loaders, graders, heavy dumpers, and tipper fleets.
                 </p>
                 <div className="font-jetbrains text-sm text-[#F59E0B] md:text-right">
-                  <small className="block text-slate-500 text-[11px] mb-0.5">What matters most</small>
+                  <small className="block text-slate-400 text-[11px] mb-0.5">What matters most</small>
                   project cycle uptime
                 </div>
               </div>
@@ -714,7 +714,7 @@ export default function OtrTpmsPage() {
                   Aggregate haulers, stone quarries, front-end loaders, and articulated dumpers.
                 </p>
                 <div className="font-jetbrains text-sm text-[#F59E0B] md:text-right">
-                  <small className="block text-slate-500 text-[11px] mb-0.5">What matters most</small>
+                  <small className="block text-slate-400 text-[11px] mb-0.5">What matters most</small>
                   operating cost per hour
                 </div>
               </div>
@@ -728,7 +728,7 @@ export default function OtrTpmsPage() {
                   Terminal tractors, reach stackers, RTG cranes, and container-handling equipment.
                 </p>
                 <div className="font-jetbrains text-sm text-[#F59E0B] md:text-right">
-                  <small className="block text-slate-500 text-[11px] mb-0.5">What matters most</small>
+                  <small className="block text-slate-400 text-[11px] mb-0.5">What matters most</small>
                   berth turnaround time
                 </div>
               </div>
@@ -742,7 +742,7 @@ export default function OtrTpmsPage() {
                   In-plant logistics vehicles.
                 </p>
                 <div className="font-jetbrains text-sm text-[#F59E0B] md:text-right">
-                  <small className="block text-slate-500 text-[11px] mb-0.5">What matters most</small>
+                  <small className="block text-slate-400 text-[11px] mb-0.5">What matters most</small>
                   uptime and safety compliance
                 </div>
               </div>
@@ -990,7 +990,7 @@ export default function OtrTpmsPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

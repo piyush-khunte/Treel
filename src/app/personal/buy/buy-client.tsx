@@ -228,7 +228,7 @@ export default function PersonalBuyClient({
                           className="object-contain p-4 group-hover:scale-105 transition-transform duration-300"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-slate-400 font-mono text-xs">
+                        <div className="w-full h-full flex items-center justify-center text-slate-500 font-mono text-xs">
                           {product.title}
                         </div>
                       )}

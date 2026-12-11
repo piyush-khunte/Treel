@@ -264,6 +264,8 @@ export function InsightsClientView({ initialArticles }: InsightsClientViewProps 
                 {/* Thumbnail Placeholder */}
                 <Link
                   href={`/resources/insights/${article.slug}`}
+                  aria-hidden="true"
+                  tabIndex={-1}
                   className="w-full aspect-[16/9] bg-gradient-to-br from-white/[0.05] to-white/[0.01] border-b border-white/10 flex items-center justify-center text-[#94A3B8] block"
                 >
                   <BookOpen className="w-7 h-7 text-[#D5573B]/50 group-hover:scale-110 transition-transform" />

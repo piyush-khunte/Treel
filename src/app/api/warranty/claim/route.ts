@@ -3,10 +3,15 @@ import { guardLeadSubmission } from "@/lib/security/lead-guard";
 import { submitWarrantyClaimSubmission } from "@/lib/content/warranty-storage";
 import { isSesConfigured, sendWarrantyClaimConfirmationEmail } from "@/lib/integrations";
 
+/** Returns the trimmed string, or "" for anything that is not a string (never throws). */
+function str(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => null);
-    if (!body || typeof body !== "object") {
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
       return NextResponse.json(
         { success: false, error: "Invalid request payload format." },
         { status: 400 }
@@ -17,13 +22,13 @@ export async function POST(req: NextRequest) {
     const blocked = await guardLeadSubmission("warranty-claim", req.headers, body);
     if (blocked) return blocked;
 
-    const orderId = (body.orderId || body.order_id || "").trim();
-    const customerEmail = (body.customerEmail || body.email || "").trim().toLowerCase();
-    const claimIssueType = (body.claimIssueType || body.issueType || "Sensor not working").trim();
-    const claimDescription = (body.claimDescription || body.description || body.message || "").trim();
-    const claimResolution = (body.claimResolution || body.resolution || "Replacement").trim();
-    const customerName = (body.customerName || body.name || "").trim();
-    const customerPhone = (body.customerPhone || body.phone || "").trim();
+    const orderId = str(body.orderId) || str(body.order_id);
+    const customerEmail = (str(body.customerEmail) || str(body.email)).toLowerCase();
+    const claimIssueType = str(body.claimIssueType) || str(body.issueType) || "Sensor not working";
+    const claimDescription = str(body.claimDescription) || str(body.description) || str(body.message);
+    const claimResolution = str(body.claimResolution) || str(body.resolution) || "Replacement";
+    const customerName = str(body.customerName) || str(body.name);
+    const customerPhone = str(body.customerPhone) || str(body.phone);
 
     if (!orderId) {
       return NextResponse.json(
@@ -53,6 +58,7 @@ export async function POST(req: NextRequest) {
       claimResolution.length > 120 ||
       customerName.length > 120 ||
       customerPhone.length > 20 ||
+      customerEmail.length > 254 ||
       orderId.length > 64
     ) {
       return NextResponse.json(
@@ -71,15 +77,22 @@ export async function POST(req: NextRequest) {
       customerPhone: customerPhone || undefined,
     });
 
+    if (res.unverified) {
+      return NextResponse.json(
+        { success: false, verified: false, error: res.error },
+        { status: 422 }
+      );
+    }
+
     if (!res.success || !res.data) {
       return NextResponse.json(
-        { success: false, error: res.error || "Failed to record warranty claim." },
+        { success: false, error: "We couldn't record your warranty claim. Please try again." },
         { status: 500 }
       );
     }
 
-    // Dispatch confirmation email from hello@treel.in to customer
-    if (isSesConfigured() && res.data) {
+    // Dispatch confirmation email only after the claim was actually saved
+    if (isSesConfigured()) {
       try {
         await sendWarrantyClaimConfirmationEmail({
           claimId: res.data.registrationId,
@@ -101,10 +114,10 @@ export async function POST(req: NextRequest) {
       claimId: res.data.registrationId,
       message: "Warranty claim submitted successfully.",
     });
-  } catch (err: any) {
+  } catch (err) {
     console.error("[Warranty Claim Route] error:", err);
     return NextResponse.json(
-      { success: false, error: err.message || "Internal server error during claim submission." },
+      { success: false, error: "Something went wrong while submitting your claim. Please try again." },
       { status: 500 }
     );
   }

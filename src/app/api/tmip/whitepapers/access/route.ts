@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidEmail } from "@/lib/validation/email";
+import { escapeHtml } from "@/lib/security/escape-html";
 import { createClient } from "@supabase/supabase-js";
 import { getWhitepaperById, getWhitepaperBySlug, recordWhitepaperDownload } from "@/lib/content/whitepapers-storage";
 import { createWhitepaperAccessToken } from "@/lib/content/whitepaper-tokens";
@@ -56,8 +58,7 @@ export async function POST(req: NextRequest) {
 
     // 1. Validate Email
     const rawEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!rawEmail || !emailRegex.test(rawEmail)) {
+    if (!rawEmail || !isValidEmail(rawEmail)) {
       return NextResponse.json(
         { success: false, error: "Please provide a valid email address." },
         { status: 400 }
@@ -230,11 +231,11 @@ export async function POST(req: NextRequest) {
                       <p style="margin: 4px 0 0; font-size: 12px; color: #94a3b8; font-family: monospace;">Originating Page: /tmip/whitepapers</p>
                     </div>
                     <div style="padding: 20px;">
-                      <p><strong>Whitepaper:</strong> ${whitepaper.title}</p>
-                      <p><strong>Lead Name:</strong> ${normalizedName}</p>
-                      <p><strong>Email:</strong> ${rawEmail}</p>
-                      <p><strong>Phone:</strong> ${normalizedPhone || "Not provided"}</p>
-                      <p><strong>Company:</strong> ${normalizedCompany}</p>
+                      <p><strong>Whitepaper:</strong> ${escapeHtml(whitepaper.title)}</p>
+                      <p><strong>Lead Name:</strong> ${escapeHtml(normalizedName)}</p>
+                      <p><strong>Email:</strong> ${escapeHtml(rawEmail)}</p>
+                      <p><strong>Phone:</strong> ${escapeHtml(normalizedPhone || "Not provided")}</p>
+                      <p><strong>Company:</strong> ${escapeHtml(normalizedCompany)}</p>
                     </div>
                   </div>
                 </div>

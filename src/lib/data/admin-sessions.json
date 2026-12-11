@@ -1,13 +1,6 @@
 {
-  "totalLogins": 1,
-  "todayLogins": 1,
-  "lastResetDate": "2026-11-27",
-  "sessions": [
-    {
-      "id": "TreelEcosystem@332_1795588871",
-      "username": "TreelEcosystem@332",
-      "loginAt": "2026-11-27T05:34:43.427Z",
-      "lastSeenAt": "2026-11-27T05:37:46.965Z"
-    }
-  ]
+  "totalLogins": 0,
+  "todayLogins": 0,
+  "lastResetDate": "",
+  "sessions": []
 }
